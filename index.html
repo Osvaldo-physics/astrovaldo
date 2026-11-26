@@ -984,11 +984,9 @@ const Galileu = {
    Vis-viva:  v² = GM·(2/r − 1/a)   →   mais rápido no periélio.
    ===================================================================== */
 // Planetas da 3ª lei: valores reais de a (UA), T (anos), excentricidade e e longitude do periélio ϖ (graus)
-const ECC = { "Mercúrio": [0.206, 77.5], "Vênus": [0.007, 131.6], "Terra": [0.017, 102.9], "Marte": [0.094, 336.1], "Júpiter": [0.049, 14.3], "Saturno": [0.052, 92.4], "Urano": [0.047, 170.9], "Netuno": [0.010, 44.0] };
+const ECC = { "Mercúrio": [0.206, 77.5], "Vênus": [0.007, 131.6], "Terra": [0.017, 102.9], "Marte": [0.094, 336.1], "Júpiter": [0.049, 14.3], "Saturno": [0.052, 92.4] };
 const KPL = [
   ...PLANETS,
-  { n: "Urano", a: 19.19, T: 84.01, c: "#9fe3e8", r: 5.5, f: 3.3 },
-  { n: "Netuno", a: 30.07, T: 164.8, c: "#5b7fe8", r: 5.5, f: 0.4 },
 ].map((p) => ({ ...p, e: ECC[p.n][0], w: ECC[p.n][1] * Math.PI / 180 }));
 const Kepler = {
   seed: 53,
@@ -1054,7 +1052,7 @@ const Kepler = {
     const A = wide ? { x: 0, y: 0, w: w * 0.46, h } : { x: 0, y: 0, w, h: h * 0.46 };
     const B = wide ? { x: w * 0.46, y: 0, w: w * 0.54, h } : { x: 0, y: h * 0.46, w, h: h * 0.54 };
     const cx = A.x + A.w / 2, cy = A.y + (A.h - 56) / 2 + 6, R = Math.min(A.w, A.h - 56) * 0.4;
-    const AMAX = 30.07, rs = (a) => R * Math.pow(a / AMAX, 0.3); // escala comprimida só no tamanho; cada elipse mantém a forma real
+    const AMAX = 9.537, rs = (a) => R * Math.pow(a / AMAX, 0.3); // escala comprimida só no tamanho; cada elipse mantém a forma real
     sun(ctx, cx, cy, 4);
     for (const p of KPL) {
       const kk = rs(p.a) / p.a, b = Math.sqrt(1 - p.e * p.e), cw = Math.cos(p.w), sw = Math.sin(p.w);
@@ -1071,14 +1069,14 @@ const Kepler = {
     label(ctx, "Excentricidade e (valores reais) · Sol num foco de cada elipse", A.x + 10, by - 52, "#a0aec8", "left", 9.5, 700);
     label(ctx, "Mercúrio 0,206 (a mais excêntrica) · Vênus 0,007 (quase círculo)", A.x + 10, by - 39, "#e8eef9", "left", 9.5);
     label(ctx, "Terra 0,017 · Marte 0,094 · Júpiter 0,049 · Saturno 0,052", A.x + 10, by - 26, "#e8eef9", "left", 9.5);
-    label(ctx, "Urano 0,047 · Netuno 0,010 · tamanhos comprimidos (raio ∝ a^0,3)", A.x + 10, by - 13, "#8d9cb8", "left", 9.5);
+    label(ctx, "os seis planetas conhecidos por Kepler · raio comprimido (∝ a^0,3)", A.x + 10, by - 13, "#8d9cb8", "left", 9.5);
     // Gráfico log-log:  T² (anos²) × a³ (UA³)
     const pl = { x: B.x + 46, y: B.y + 34, w: B.w - 66, h: B.h - 78 };
     panel(ctx, pl.x, pl.y, pl.w, pl.h, "rgba(10,15,26,0.8)");
-    const lo = -1.6, hi = 4.8;
+    const lo = -1.6, hi = 3.2;
     const gx = (v) => pl.x + (Math.log10(v) - lo) / (hi - lo) * pl.w, gy = (v) => pl.y + pl.h - (Math.log10(v) - lo) / (hi - lo) * pl.h;
     const SUP = ["⁻¹", "⁰", "¹", "²", "³", "⁴"];
-    for (let d = -1; d <= 4; d++) {
+    for (let d = -1; d <= 3; d++) {
       const vv = Math.pow(10, d);
       line(ctx, gx(vv), pl.y, gx(vv), pl.y + pl.h, "rgba(255,255,255,0.06)", 1);
       line(ctx, pl.x, gy(vv), pl.x + pl.w, gy(vv), "rgba(255,255,255,0.06)", 1);
@@ -1086,11 +1084,11 @@ const Kepler = {
       label(ctx, `10${SUP[d + 1]}`, pl.x - 5, gy(vv), "#7f8fab", "right", 9.5);
     }
     line(ctx, gx(Math.pow(10, lo)), gy(Math.pow(10, lo)), gx(Math.pow(10, hi)), gy(Math.pow(10, hi)), "rgba(255,217,138,0.7)", 1.4, [5, 4]);
-    label(ctx, "T² = a³", gx(80), gy(5), "#ffd98a", "left", 10.5);
+    label(ctx, "T² = a³", gx(8), gy(1.5), "#ffd98a", "left", 10.5);
     for (const p of KPL) {
       const x = gx(p.a ** 3), y = gy(p.T ** 2);
       sphere(ctx, x, y, 4, p.c, 2);
-      if (s.names) label(ctx, p.n, x + 6, y - 8, "#e8eef9", "left", 9.5);
+      if (s.names) { const rt = x > pl.x + pl.w - 56; label(ctx, p.n, rt ? x - 7 : x + 6, y - 8, "#e8eef9", rt ? "right" : "left", 9.5); }
     }
     label(ctx, "a³ (UA³) →", pl.x + pl.w, pl.y + pl.h + 26, "#a0aec8", "right", 10);
     label(ctx, "T² (anos²) ↑", pl.x + pl.w, pl.y - 12, "#a0aec8", "right", 10);
@@ -1640,7 +1638,7 @@ const EXPOS = [
     idea: ["<b>1ª lei:</b> a órbita é uma elipse com o Sol num dos focos.", "<b>2ª lei:</b> a reta Sol–planeta varre áreas iguais em tempos iguais, logo o planeta é mais rápido perto do Sol.", "<b>3ª lei:</b> T² / a³ é o mesmo para todos os planetas (T em anos, a em UA)."],
     observeBy: {
       orbita: ["Veja os setores coloridos: todos levam o mesmo tempo (T/8) e têm a mesma área. Perto do Sol o setor é largo e curto; longe, longo e estreito. O planeta é mais rápido no periélio.", "Reduza a excentricidade para 0: a órbita vira círculo e a velocidade passa a ser constante.", "O vetor velocidade é sempre tangente à órbita e é mais longo no periélio."],
-      t3: ["Cada planeta cai sobre a reta T² = a³ no gráfico (anos e UA).", "Os planetas mais distantes são muito mais lentos: Saturno leva quase 30 anos para uma volta e Netuno, cerca de 165.", "As órbitas têm a excentricidade real: Mercúrio (0,206) é a mais alongada e Vênus (0,007) é quase um círculo. Mesmo assim, T² / a³ vale 1 para todos.", "Teste: um corpo com a = 4 UA teria T = √(4³) = 8 anos."],
+      t3: ["Cada planeta cai sobre a reta T² = a³ no gráfico (anos e UA).", "Os planetas mais distantes são muito mais lentos: Saturno leva quase 30 anos para uma volta.", "As órbitas têm a excentricidade real: Mercúrio (0,206) é a mais alongada e Vênus (0,007) é quase um círculo. Mesmo assim, T² / a³ vale 1 para todos.", "Teste: um corpo com a = 4 UA teria T = √(4³) = 8 anos."],
     },
     terms: [["Elipse", "Curva em que a soma das distâncias a dois pontos (os focos) é constante."], ["Periélio e afélio", "Pontos de maior e menor distância ao Sol."], ["Excentricidade", "Mede o quanto a elipse é alongada (0 = círculo)."], ["Período", "Tempo de uma volta completa."]],
     open: "Kepler descreve <b>como</b> os planetas se movem, mas não explica <b>por quê</b>. Por que uma elipse? Qual é a causa? Para ele, o Sol “empurrava” os planetas, sem uma lei matemática para essa força.",
