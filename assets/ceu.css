@@ -53,7 +53,7 @@
 
 @media (max-width:640px){
 .ceu-wrap{padding:56px 20px 88px}
-.ceu-sec{margin-top:48px}
+.ceu-sec{margin-top:48px;scroll-margin-top:280px}
 .eventos li{grid-template-columns:1fr}
 }
 @media (hover:hover) and (pointer:fine){
@@ -96,3 +96,5 @@
 @media (max-width:760px){.atlas{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.a-lines,.a-ov{transition:none}}
 @media (hover:hover) and (pointer:fine){.ver:hover{color:#4CC9F0}.btn-s:hover{background:rgba(76,201,240,.12)}.atlas-tog[aria-pressed="true"]:hover{background:#7bd9f5}}
+.ceu-toc a.em-alta{background:#4CC9F0;border-color:#4CC9F0;color:#0B0D17}
+@media (hover:hover) and (pointer:fine){.ceu-toc a.em-alta:hover{background:#7bd9f5}}

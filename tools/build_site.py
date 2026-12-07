@@ -225,15 +225,15 @@ def ceu():
 <h1 class="ceu-title ff-h">Céu <span>&amp; Glossário</span></h1>
 <p class="ceu-lead">{e(d["abertura"]["texto"])}</p>
 <p class="ceu-note">{e(d["latitude"])}</p>
-<nav class="ceu-toc" aria-label="Nesta página"><a href="#observar">Como observar</a><a href="#direcoes">Direção por direção</a><a href="#atlas">Veja as constelações</a><a href="#dezembro">Destaques do mês</a><a href="#indigena">Céu indígena</a><a href="#glossario">Glossário</a><a href="#professor">Para o professor</a></nav>
+<nav class="ceu-toc" aria-label="Nesta página"><a class="em-alta" href="#eventos">Eventos do mês</a><a href="#observar">Como observar</a><a href="#direcoes">Direção por direção</a><a href="#atlas">Veja as constelações</a><a href="#indigena">Céu indígena</a><a href="#glossario">Glossário</a><a href="#professor">Para o professor</a></nav>
 </header>
+<section id="eventos" class="ceu-sec" aria-labelledby="h-eventos"><h2 id="h-eventos" class="ff-h">Eventos do mês: dezembro de 2026</h2>
+<p>{e(d["eventos"]["intro"])}</p><ul class="eventos">{eventos}</ul><p>{e(d["eventos"]["venus"])}</p></section>
 <section id="observar" class="ceu-sec" aria-labelledby="h-observar"><h2 id="h-observar" class="ff-h">Como observar</h2>
 <p>{e(d["observar"]["intro"])}</p><ol class="passos">{passos}</ol><p>{e(d["observar"]["mao"])}</p></section>
 <section id="direcoes" class="ceu-sec" aria-labelledby="h-direcoes"><h2 id="h-direcoes" class="ff-h">O céu de novembro e dezembro, direção por direção</h2>
 <p>{e(d["ceu"]["intro"])}</p><div class="regs">{lista_regioes()}</div><p>{e(d["ceu"]["nota"])}</p></section>
 {atlas(d["ceu"]["regioes"], e)}
-<section id="dezembro" class="ceu-sec" aria-labelledby="h-dezembro"><h2 id="h-dezembro" class="ff-h">Destaques de dezembro de 2026</h2>
-<p>{e(d["eventos"]["intro"])}</p><ul class="eventos">{eventos}</ul><p>{e(d["eventos"]["venus"])}</p></section>
 <section id="indigena" class="ceu-sec" aria-labelledby="h-indigena"><h2 id="h-indigena" class="ff-h">O céu indígena: o Homem Velho</h2>
 <p>{e(d["indigena"]["intro"])}</p><ul class="fatos">{indigena}</ul><p>{e(d["indigena"]["nota"])}</p></section>
 <section id="glossario" class="ceu-sec" aria-labelledby="h-glossario"><h2 id="h-glossario" class="ff-h">Glossário</h2>
