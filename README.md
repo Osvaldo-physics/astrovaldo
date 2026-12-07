@@ -9,25 +9,27 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado pelo GitH
 | `index.html` | Início: texto de abertura e a constelação do dia |
 | `modelos-astronomicos.html` | A evolução dos modelos astronômicos: simulações e aba Mídias |
 | `newsletter.html` | Notícias de astronomia e astrofísica |
-| `em-breve.html` | Seções ainda em construção (`#curiosidade`, `#trilhas`, `#simuladores`, `#ceu`) |
+| `ceu.html` | Céu & Glossário: guia de campo, constelações por direção, eventos do mês, céu indígena e glossário |
+| `em-breve.html` | Seções ainda em construção (`#curiosidade`, `#trilhas`, `#simuladores`) |
 
 ## Pastas
 
 - `assets/`: tudo o que as páginas compartilham.
   - `base.css`, `site.css`, `cursor.css/js`, `logo.svg`: base visual, cabeçalho/rodapé, cursor em estrela e logotipo. Carregados por todas as páginas.
-  - `home.css`, `newsletter.css`, `soon.css`, `modelos.css`: estilos de cada página.
+  - `home.css`, `newsletter.css`, `ceu.css`, `soon.css`, `modelos.css`: estilos de cada página.
   - `constelacoes.js`: dados das 33 constelações. `constelacao.js`: sorteio do dia e animação do canvas.
   - `modelos.js`: simulações e aba Mídias.
 - `data/noticias.json`: o texto das notícias (campos `chip`, `h`, `p`, `label`, `note`, `src`, `u`).
+- `data/ceu.json`: todo o conteúdo de Céu & Glossário (passos, constelações por região, eventos do mês, glossário, BNCC, fontes).
 - `midias/`: imagens e GIFs da aba Mídias, com `CREDITOS.txt`.
 - `tools/build_site.py`: gera as partes repetidas.
 
 ## Como editar
 
-Cabeçalho, rodapé, notícias e as páginas "em breve" **não se editam nos `.html`**: ficam entre marcadores `<!--nome:inicio-->` e `<!--nome:fim-->` e são gerados.
+Cabeçalho, rodapé, notícias, o conteúdo de Céu & Glossário e as páginas "em breve" **não se editam nos `.html`**: ficam entre marcadores `<!--nome:inicio-->` e `<!--nome:fim-->` e são gerados.
 
 - Menu ou créditos: edite `MENU` / `CREDITOS` em `tools/build_site.py`.
-- Notícia nova: acrescente um objeto em `data/noticias.json`.
+- Notícia nova: acrescente um objeto em `data/noticias.json`. Céu do mês seguinte: atualize `data/ceu.json` (regiões, eventos e a data nos títulos).
 - Depois, rode `python3 tools/build_site.py`. Com `--check` ele só confere se as páginas estão em dia (sai com código 1 se não estiverem).
 
 ## Constelação do dia

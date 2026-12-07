@@ -1,0 +1,546 @@
+{
+ "abertura": {
+  "titulo": "Céu & Glossário.",
+  "texto": "Olhe para cima com um mapa na mão. Aqui você encontra as constelações que estão no céu do Brasil neste mês, organizadas pela direção para onde olhar, os eventos que valem uma noite acordado e as palavras que a astronomia usa para descrever tudo isso."
+ },
+ "latitude": "As posições valem para o início da noite (por volta das 21h) no fim da primavera, em latitudes como a de Palmas (cerca de 10° S). Em cidades mais ao sul, as constelações do polo sul ficam mais altas; mais ao norte, as do norte sobem.",
+ "observar": {
+  "intro": "Não precisa de telescópio: todas as constelações deste guia aparecem a olho nu. Cinco passos bastam para a primeira noite.",
+  "passos": [
+   {
+    "t": "Ache os pontos cardeais.",
+    "d": "O Sol se põe no oeste. De costas para o poente, o leste fica à sua frente, o norte à esquerda e o sul à direita."
+   },
+   {
+    "t": "Fuja da luz.",
+    "d": "Um quintal sem postes ou um campo aberto revela muito mais estrelas que a calçada da cidade. Noites perto da Lua nova são as mais escuras."
+   },
+   {
+    "t": "Dê tempo aos olhos.",
+    "d": "A visão leva de 20 a 30 minutos para se adaptar ao escuro. Use a lanterna do celular com filtro vermelho, ou nada."
+   },
+   {
+    "t": "Comece pelas estrelas brilhantes.",
+    "d": "Rigel, Betelgeuse, Aldebaran, Canopus, Achernar e Fomalhaut são âncoras fáceis. Delas, salte para as constelações vizinhas."
+   },
+   {
+    "t": "Use o mapa da cúpula.",
+    "d": "No atlas, o centro do círculo é o ponto acima da cabeça (zênite) e a borda é o horizonte. O norte fica em cima e o leste à esquerda, como quem deita no chão com a cabeça para o norte e olha para cima."
+   }
+  ],
+  "mao": "Uma mão estendida ajuda a medir distâncias no céu: o dedo mínimo cobre cerca de 1°, o punho fechado cerca de 10° e o palmo aberto cerca de 20°."
+ },
+ "ceu": {
+  "intro": "As 33 constelações do atlas se dividem em sete regiões do céu. Pégaso marca o norte e é o símbolo da primavera; Órion sobe a leste anunciando o verão. Em dezembro, o mesmo céu aparece cerca de uma hora mais cedo a cada quinzena: Órion e Touro ficam mais altos, e o Cisne e a Águia se escondem no noroeste logo depois do anoitecer.",
+  "regioes": [
+   {
+    "nome": "Norte e nordeste",
+    "itens": [
+     {
+      "sigla": "Pegasus (Peg)",
+      "nome": "Pégaso, o Cavalo Alado",
+      "obs": "O Grande Quadrado, com três estrelas de Pégaso e uma de Andrômeda"
+     },
+     {
+      "sigla": "Andromeda (And)",
+      "nome": "Andrômeda, a Princesa",
+      "obs": "M31, a Galáxia de Andrômeda, uma mancha alongada em céu escuro"
+     },
+     {
+      "sigla": "Aries (Ari)",
+      "nome": "Áries, o Carneiro",
+      "obs": "Arco de três estrelas; Hamal é a mais brilhante"
+     },
+     {
+      "sigla": "Triangulum (Tri)",
+      "nome": "Triângulo",
+      "obs": "Pequena, entre Andrômeda e Áries; abriga a galáxia M33"
+     },
+     {
+      "sigla": "Cassiopeia (Cas)",
+      "nome": "Cassiopeia, a Rainha",
+      "obs": "O \"W\" (ou \"M\") rente ao horizonte norte"
+     }
+    ]
+   },
+   {
+    "nome": "Noroeste e oeste",
+    "itens": [
+     {
+      "sigla": "Cygnus (Cyg)",
+      "nome": "Cisne",
+      "obs": "A cruz de estrelas na Via Láctea, com Deneb no topo"
+     },
+     {
+      "sigla": "Aquila (Aql)",
+      "nome": "Águia",
+      "obs": "Altair, uma das estrelas mais brilhantes do céu"
+     },
+     {
+      "sigla": "Sagitta (Sge)",
+      "nome": "Flecha",
+      "obs": "Quatro estrelas entre a Águia e a Raposinha"
+     },
+     {
+      "sigla": "Delphinus (Del)",
+      "nome": "Golfinho",
+      "obs": "Um losango compacto de estrelas"
+     },
+     {
+      "sigla": "Vulpecula (Vul)",
+      "nome": "Raposinha",
+      "obs": "Estrelas fracas; a Nebulosa do Haltere (M27) com binóculo ou telescópio"
+     }
+    ]
+   },
+   {
+    "nome": "Oeste, meia altura",
+    "itens": [
+     {
+      "sigla": "Capricornus (Cap)",
+      "nome": "Capricórnio",
+      "obs": "Triângulo largo do zodíaco"
+     },
+     {
+      "sigla": "Grus (Gru)",
+      "nome": "Grou",
+      "obs": "O \"número 1\" de estrelas; Alnair é a mais brilhante"
+     },
+     {
+      "sigla": "Piscis Austrinus (PsA)",
+      "nome": "Peixe Austral",
+      "obs": "Fomalhaut, brilhante e isolada"
+     }
+    ]
+   },
+   {
+    "nome": "Alto e rumo ao sul",
+    "itens": [
+     {
+      "sigla": "Aquarius (Aqr)",
+      "nome": "Aquário",
+      "obs": "Estrelas fracas, altas a oeste"
+     },
+     {
+      "sigla": "Pisces (Psc)",
+      "nome": "Peixes",
+      "obs": "O pequeno anel chamado \"Círculo\""
+     },
+     {
+      "sigla": "Cetus (Cet)",
+      "nome": "Baleia",
+      "obs": "Mira, estrela variável que muda de brilho em cerca de 11 meses"
+     },
+     {
+      "sigla": "Eridanus (Eri)",
+      "nome": "Rio Erídano",
+      "obs": "O longo rio de estrelas que termina em Achernar"
+     },
+     {
+      "sigla": "Phoenix (Phe)",
+      "nome": "Fênix",
+      "obs": "Ankaa, a estrela principal"
+     },
+     {
+      "sigla": "Hydrus (Hyi)",
+      "nome": "Hidra Macho",
+      "obs": "Fica entre as duas Nuvens de Magalhães"
+     },
+     {
+      "sigla": "Tucana (Tuc)",
+      "nome": "Tucano",
+      "obs": "Pequena Nuvem de Magalhães e o aglomerado 47 Tucanae"
+     }
+    ]
+   },
+   {
+    "nome": "Sudoeste e polo sul",
+    "itens": [
+     {
+      "sigla": "Scorpius (Sco)",
+      "nome": "Escorpião",
+      "obs": "Só a cauda, baixa a sudoeste logo após o anoitecer; o coração, Antares, já se pôs"
+     },
+     {
+      "sigla": "Sagittarius (Sgr)",
+      "nome": "Sagitário",
+      "obs": "O \"bule\" de estrelas, na direção do centro da galáxia"
+     },
+     {
+      "sigla": "Ara (Ara)",
+      "nome": "Altar",
+      "obs": "Na borda da Via Láctea, ao sul do Sagitário"
+     },
+     {
+      "sigla": "Apus (Aps)",
+      "nome": "Ave do Paraíso",
+      "obs": "Estrelas fracas perto do polo sul celeste"
+     },
+     {
+      "sigla": "Octans (Oct)",
+      "nome": "Oitante",
+      "obs": "O polo sul celeste e σ Octantis, a fraquíssima estrela polar do sul"
+     },
+     {
+      "sigla": "Triangulum Australe (TrA)",
+      "nome": "Triângulo Austral",
+      "obs": "Três estrelas fáceis, usadas para orientação"
+     },
+     {
+      "sigla": "Pavo (Pav)",
+      "nome": "Pavão",
+      "obs": "A estrela Peacock"
+     }
+    ]
+   },
+   {
+    "nome": "Sudeste e leste",
+    "itens": [
+     {
+      "sigla": "Carina (Car)",
+      "nome": "Quilha do Navio",
+      "obs": "Canopus, a segunda estrela mais brilhante do céu noturno"
+     },
+     {
+      "sigla": "Orion (Ori)",
+      "nome": "Órion, o Caçador",
+      "obs": "As Três Marias, Betelgeuse avermelhada e Rigel azulada"
+     },
+     {
+      "sigla": "Lepus (Lep)",
+      "nome": "Lebre",
+      "obs": "Aos pés de Órion"
+     },
+     {
+      "sigla": "Columba (Col)",
+      "nome": "Pomba",
+      "obs": "Ao sul de Órion e da Lebre"
+     }
+    ]
+   },
+   {
+    "nome": "Horizonte nordeste",
+    "itens": [
+     {
+      "sigla": "Taurus (Tau)",
+      "nome": "Touro",
+      "obs": "Aldebaran, as Híades e as Plêiades"
+     },
+     {
+      "sigla": "Perseus (Per)",
+      "nome": "Perseu, o Herói",
+      "obs": "Algol, estrela que escurece a cada 2,9 dias"
+     }
+    ]
+   }
+  ],
+  "nota": "O Cruzeiro do Sul não está na lista: nas noites de novembro e dezembro ele fica baixo no horizonte sul, ou abaixo dele, e só volta a dominar o céu da noite no outono."
+ },
+ "eventos": {
+  "intro": "O grande evento do mês é a chuva de meteoros Geminídeas, na madrugada de 13 para 14 de dezembro, com pouca interferência da Lua. Horários no fuso de Brasília (o mesmo de Palmas).",
+  "itens": [
+   {
+    "data": "8 de dezembro (noite)",
+    "evento": "Lua nova",
+    "como": "As noites em torno desta data são as mais escuras do mês: boas para a Via Láctea, as Nuvens de Magalhães e a galáxia M31"
+   },
+   {
+    "data": "13 para 14 de dezembro",
+    "evento": "Pico das Geminídeas",
+    "como": "Da meia-noite ao amanhecer, olhando para o céu nordeste, onde fica a constelação de Gêmeos. No hemisfério sul a taxa é menor que no norte, mas meteoros brilhantes são comuns"
+   },
+   {
+    "data": "17 e 18 de dezembro",
+    "evento": "Lua perto de Saturno",
+    "como": "Ao anoitecer; Saturno é o planeta visível no começo da noite. Com telescópio pequeno, os anéis aparecem"
+   },
+   {
+    "data": "21 de dezembro, 17h50",
+    "evento": "Solstício de dezembro",
+    "como": "Começa o verão no hemisfério sul: é o dia mais longo e a noite mais curta do ano"
+   },
+   {
+    "data": "23 de dezembro, 22h28",
+    "evento": "Lua cheia (superlua)",
+    "como": "A Lua cheia mais próxima da Terra em 2026; nasce a leste ao pôr do Sol"
+   },
+   {
+    "data": "27 e 28 de dezembro",
+    "evento": "Lua perto de Júpiter e Marte",
+    "como": "Na madrugada, a leste"
+   }
+  ],
+  "venus": "Vênus brilha como \"estrela d'alva\" antes do nascer do Sol durante todo o mês, a leste e sudeste."
+ },
+ "indigena": {
+  "intro": "As constelações do atlas são as oficiais da União Astronômica Internacional, mas os povos indígenas do Brasil desenharam o mesmo céu de outro jeito. A constelação do Homem Velho (Tuivaé), da tradição Tupi-Guarani, reúne estrelas do Touro e de Órion, as mesmas que sobem a leste nas noites de dezembro.",
+  "itens": [
+   {
+    "t": "Quando ver",
+    "d": "surge a leste ao anoitecer na segunda quinzena de dezembro."
+   },
+   {
+    "t": "O que anuncia",
+    "d": "para os povos do sul, o começo do verão; para os do norte do país, o início da estação das chuvas."
+   },
+   {
+    "t": "Como reconhecer",
+    "d": "as Híades formam a cabeça do Homem Velho, com as Plêiades logo ao lado, como um penacho; Betelgeuse, a estrela avermelhada de Órion, marca a perna que ele perdeu na história contada pelos Tupi."
+   }
+  ],
+  "nota": "O mapeamento dessas constelações foi feito pelo astrônomo Germano Bruno Afonso (1950–2021), que identificou cerca de cem conjuntos estelares junto a povos Tupi-Guarani. Outras constelações indígenas importantes são a Ema, a Anta do Norte e o Cervo."
+ },
+ "glossario": {
+  "intro": "Os 36 termos abaixo aparecem neste guia e no atlas de constelações, em ordem alfabética.",
+  "termos": [
+   {
+    "t": "Aglomerado aberto",
+    "d": "Grupo de dezenas a milhares de estrelas jovens nascidas da mesma nuvem, como as Plêiades e as Híades"
+   },
+   {
+    "t": "Aglomerado globular",
+    "d": "Esfera compacta com centenas de milhares de estrelas antigas, como 47 Tucanae"
+   },
+   {
+    "t": "Altura",
+    "d": "Ângulo de um astro acima do horizonte: 0° no horizonte, 90° no zênite"
+   },
+   {
+    "t": "Ano-luz",
+    "d": "Distância que a luz percorre em um ano: cerca de 9,46 trilhões de quilômetros"
+   },
+   {
+    "t": "Asterismo",
+    "d": "Desenho de estrelas conhecido que não é uma constelação oficial, como as Três Marias ou o Grande Quadrado de Pégaso"
+   },
+   {
+    "t": "Céu profundo",
+    "d": "Objetos além do Sistema Solar e fora das estrelas isoladas: galáxias, nebulosas e aglomerados"
+   },
+   {
+    "t": "Chuva de meteoros",
+    "d": "Aumento de meteoros quando a Terra atravessa o rastro de poeira deixado por um cometa ou asteroide"
+   },
+   {
+    "t": "Constelação",
+    "d": "Cada uma das 88 regiões em que a União Astronômica Internacional (IAU) divide o céu; também o desenho de estrelas que dá nome a cada região"
+   },
+   {
+    "t": "Eclíptica",
+    "d": "Caminho que o Sol parece percorrer no céu ao longo do ano; a Lua e os planetas andam perto dela"
+   },
+   {
+    "t": "Equinócio",
+    "d": "Momento em que o Sol cruza o equador celeste e o dia e a noite têm duração quase igual; ocorre em março e setembro"
+   },
+   {
+    "t": "Esfera celeste",
+    "d": "Esfera imaginária ao redor da Terra onde parecem estar presos todos os astros; base dos mapas do céu"
+   },
+   {
+    "t": "Estrela binária",
+    "d": "Par de estrelas ligadas pela gravidade, girando uma em torno da outra; Algol é um exemplo"
+   },
+   {
+    "t": "Estrela d'alva",
+    "d": "Nome popular de Vênus quando aparece brilhante antes do nascer do Sol; não é uma estrela, é um planeta"
+   },
+   {
+    "t": "Estrela polar",
+    "d": "Estrela próxima de um polo celeste. A do norte é Polaris; a do sul é σ Octantis, fraca demais para orientar a olho nu"
+   },
+   {
+    "t": "Estrela variável",
+    "d": "Estrela cujo brilho muda com o tempo, como Mira, na Baleia"
+   },
+   {
+    "t": "Fases da Lua",
+    "d": "Mudança na parte iluminada da Lua vista da Terra ao longo de cerca de 29,5 dias: nova, crescente, cheia e minguante"
+   },
+   {
+    "t": "Galáxia",
+    "d": "Conjunto de bilhões de estrelas, gás e poeira unidos pela gravidade, como a Via Láctea e Andrômeda (M31)"
+   },
+   {
+    "t": "Horizonte",
+    "d": "Linha onde o céu parece encontrar o chão; a borda do mapa da cúpula"
+   },
+   {
+    "t": "Letra de Bayer",
+    "d": "Letra grega (α, β, γ…) que identifica uma estrela dentro da sua constelação, em geral da mais brilhante para a menos brilhante"
+   },
+   {
+    "t": "Magnitude",
+    "d": "Escala de brilho dos astros: quanto menor o número, mais brilhante. A olho nu, em céu escuro, se vê até a magnitude 6"
+   },
+   {
+    "t": "Meteorito",
+    "d": "Fragmento que sobrevive à passagem pela atmosfera e chega ao solo"
+   },
+   {
+    "t": "Meteoro",
+    "d": "Risco de luz no céu, a \"estrela cadente\": um grão de poeira espacial queimando na atmosfera"
+   },
+   {
+    "t": "Nebulosa",
+    "d": "Nuvem de gás e poeira no espaço, como a Nebulosa de Órion (M42) e a Nebulosa de Carina"
+   },
+   {
+    "t": "Nuvens de Magalhães",
+    "d": "Duas galáxias anãs vizinhas da Via Láctea, visíveis a olho nu no céu do sul como manchas claras"
+   },
+   {
+    "t": "Objeto Messier (M)",
+    "d": "Objeto de céu profundo do catálogo de Charles Messier, do século XVIII, como M31 e M42"
+   },
+   {
+    "t": "Planeta",
+    "d": "Corpo que orbita o Sol e brilha refletindo sua luz; a olho nu, costuma cintilar menos que as estrelas"
+   },
+   {
+    "t": "Polo celeste",
+    "d": "Ponto do céu em torno do qual todas as estrelas parecem girar durante a noite; o polo sul celeste fica em Octans"
+   },
+   {
+    "t": "Poluição luminosa",
+    "d": "Excesso de luz artificial que clareia o céu e apaga as estrelas mais fracas"
+   },
+   {
+    "t": "Pontos cardeais",
+    "d": "Norte, sul, leste e oeste; o Sol nasce do lado leste e se põe do lado oeste"
+   },
+   {
+    "t": "Radiante",
+    "d": "Ponto do céu de onde parecem sair os meteoros de uma chuva; o das Geminídeas fica em Gêmeos"
+   },
+   {
+    "t": "Solstício",
+    "d": "Momento em que o Sol atinge seu ponto mais ao norte ou mais ao sul no céu; marca o início do verão e do inverno"
+   },
+   {
+    "t": "Superlua",
+    "d": "Lua cheia que coincide com a Lua perto do ponto da órbita mais próximo da Terra (perigeu); parece um pouco maior e mais brilhante"
+   },
+   {
+    "t": "Unidade astronômica (UA)",
+    "d": "Distância média entre a Terra e o Sol: cerca de 150 milhões de quilômetros"
+   },
+   {
+    "t": "Via Láctea",
+    "d": "A nossa galáxia. No céu, aparece como uma faixa clara de estrelas; o centro dela fica na direção de Sagitário"
+   },
+   {
+    "t": "Zênite",
+    "d": "Ponto do céu exatamente acima da cabeça do observador; o centro do mapa da cúpula"
+   },
+   {
+    "t": "Zodíaco",
+    "d": "Faixa de constelações por onde passa a eclíptica, como Áries, Touro, Capricórnio, Aquário e Peixes"
+   }
+  ]
+ },
+ "bncc": {
+  "intro": "A seção atende sobretudo a unidade temática Terra e Universo, de Ciências da Natureza.",
+  "itens": [
+   {
+    "h": "EF05CI10: identificar constelações com mapas celestes e aplicativos, e os períodos do ano em que são visíveis no início da noite",
+    "etapa": "5º ano",
+    "onde": "Mapa da cúpula e tabela das 33 constelações por direção"
+   },
+   {
+    "h": "EF08CI12: justificar as fases da Lua e os eclipses",
+    "etapa": "8º ano",
+    "onde": "Calendário de dezembro (Lua nova, superlua) e glossário"
+   },
+   {
+    "h": "EF08CI13: representar os movimentos de rotação e translação e relacioná-los aos dias, noites e estações",
+    "etapa": "8º ano",
+    "onde": "Solstício de 21 de dezembro; mudança do céu ao longo do mês"
+   },
+   {
+    "h": "EF09CI15: relacionar diferentes leituras do céu às necessidades de distintas culturas",
+    "etapa": "9º ano",
+    "onde": "Constelação indígena do Homem Velho"
+   },
+   {
+    "h": "EM13CNT204: elaborar explicações, previsões e cálculos sobre os movimentos de objetos na Terra, no céu ou no Universo, com base nas interações gravitacionais",
+    "etapa": "Ensino Médio",
+    "onde": "Previsão de eventos do céu (meteoros, conjunções, solstício)"
+   }
+  ],
+  "nota": "O DCT (Documento Curricular do Tocantins) segue os códigos da BNCC; ao usar a seção em plano de aula, confira no DCT as observações regionais de cada habilidade. O Complemento de Computação não tem habilidade específica de astronomia; ele só entra se a turma usar o atlas digital ou aplicativos de céu como ferramenta de investigação."
+ },
+ "fontes": [
+  {
+   "links": [
+    {
+     "t": "Star Walk: Geminídeas 2026",
+     "u": "https://starwalk.space/pt/news/geminid-meteor-shower"
+    },
+    {
+     "t": "chuvas de meteoros de dezembro de 2026",
+     "u": "https://starwalk.space/pt/news/december-meteor-showers"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "links": [
+    {
+     "t": "Olhar Digital: Geminídeas vistas do Brasil",
+     "u": "https://olhardigital.com.br/curiosidades/?p=40582"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "links": [
+    {
+     "t": "NeoTeo: calendário da NASA para dezembro de 2026",
+     "u": "https://www.neoteo.com/en/december-2026-skywatching-geminids-solstice-and-moon"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "links": [
+    {
+     "t": "AstroBackyard: céu de dezembro de 2026",
+     "u": "https://astrobackyard.com/december-2026-astronomy/"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "links": [
+    {
+     "t": "Farmers' Almanac: guia de dezembro de 2026",
+     "u": "https://www.farmersalmanac.com/?p=445315"
+    }
+   ],
+   "nota": "(horários do solstício e da Lua cheia, convertidos para Brasília)"
+  },
+  {
+   "links": [
+    {
+     "t": "Canaltech: astronomia indígena",
+     "u": "https://canaltech.com.br/espaco/como-os-povos-indigenas-se-guiam-pela-astronomia/"
+    },
+    {
+     "t": "TecMundo: o trabalho de Germano Afonso",
+     "u": "https://www.tecmundo.com.br/ciencia/288772-astronomia-indigena-importancia-conhecimento-ancestral-brasil.htm"
+    }
+   ],
+   "nota": ""
+  },
+  {
+   "links": [
+    {
+     "t": "Olhar Digital: o Homem Velho no APOD da NASA",
+     "u": "https://olhardigital.com.br/2021/01/14/noticias/foto-brasileira-de-constelacao-tupi-e-destaque-em-site-da-nasa/"
+    }
+   ],
+   "nota": ""
+  }
+ ]
+}

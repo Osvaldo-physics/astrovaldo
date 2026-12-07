@@ -7,6 +7,7 @@
 O que é gerado, sempre entre marcadores <!--nome:inicio--> ... <!--nome:fim-->:
   shell-cabecalho / shell-rodape   em todas as páginas (menu, logotipo, créditos)
   noticias                         em newsletter.html, a partir de data/noticias.json
+  ceu                              em ceu.html, a partir de data/ceu.json
   em-breve                         em em-breve.html, a partir de EM_BREVE abaixo
 
 O resto de cada página (hero, simulações) é escrito à mão.
@@ -27,7 +28,7 @@ MENU = [
     ("modelos", "Modelos Astronômicos", "modelos-astronomicos.html"),
     ("trilhas", "Trilhas & Astrofísica", "em-breve.html#trilhas"),
     ("simuladores", "Simuladores & Prática", "em-breve.html#simuladores"),
-    ("ceu", "Céu & Glossário", "em-breve.html#ceu"),
+    ("ceu", "Céu & Glossário", "ceu.html"),
 ]
 
 # arquivo -> (item do menu em destaque, o rodapé traz os créditos?)
@@ -36,6 +37,7 @@ PAGINAS = {
     "index.html": (None, True),
     "em-breve.html": (None, True),
     "newsletter.html": ("newsletter", True),
+    "ceu.html": ("ceu", True),
     "modelos-astronomicos.html": ("modelos", False),
 }
 
@@ -48,7 +50,6 @@ EM_BREVE = [
     ("curiosidade", "Curiosidade do Dia", "Uma curiosidade nova sobre o universo a cada dia, curta e fácil de compartilhar."),
     ("trilhas", "Trilhas & Astrofísica", "Caminhos de estudo do básico à astrofísica, em ordem e com exercícios."),
     ("simuladores", "Simuladores & Prática", "Simulações interativas e atividades para testar o que você aprendeu."),
-    ("ceu", "Céu & Glossário", "O que observar no céu do Brasil e um glossário com os termos da astronomia."),
 ]
 
 
@@ -104,6 +105,68 @@ def noticias():
 </div></main>"""
 
 
+# ---- Céu & Glossário ---------------------------------------------------------
+def ceu():
+    d = json.loads((RAIZ / "data/ceu.json").read_text(encoding="utf-8"))
+    e = lambda t: esc(t, quote=False)
+
+    def lista_regioes():
+        return "".join(
+            f'<section class="reg" aria-labelledby="reg-{i}"><h3 id="reg-{i}">{e(r["nome"])}</h3><ul>'
+            + "".join(
+                f'<li><b>{e(c["nome"])}</b><span class="sig">{e(c["sigla"])}</span><p>{e(c["obs"])}</p></li>'
+                for c in r["itens"]
+            )
+            + "</ul></section>"
+            for i, r in enumerate(d["ceu"]["regioes"])
+        )
+
+    eventos = "".join(
+        f'<li><div class="ev-data">{e(x["data"])}</div><div><b>{e(x["evento"])}</b><p>{e(x["como"])}</p></div></li>'
+        for x in d["eventos"]["itens"]
+    )
+    passos = "".join(f'<li><b>{e(x["t"])}</b> {e(x["d"])}</li>' for x in d["observar"]["passos"])
+    indigena = "".join(f'<li><b>{e(x["t"])}:</b> {e(x["d"])}</li>' for x in d["indigena"]["itens"])
+    termos = "".join(f'<div><dt>{e(x["t"])}</dt><dd>{e(x["d"])}</dd></div>' for x in d["glossario"]["termos"])
+    bncc = "".join(
+        f'<tr><th scope="row">{e(x["h"])}</th><td>{e(x["etapa"])}</td><td>{e(x["onde"])}</td></tr>' for x in d["bncc"]["itens"]
+    )
+    fontes = "".join(
+        "<li>"
+        + " e ".join(
+            f'<a href="{esc(l["u"], quote=True)}" target="_blank" rel="noopener noreferrer">{e(l["t"])}</a>' for l in f["links"]
+        )
+        + (f" {e(f['nota'])}" if f.get("nota") else "")
+        + "</li>"
+        for f in d["fontes"]
+    )
+    return f"""<main id="conteudo" class="ceu-main"><div class="ceu-wrap">
+<header class="ceu-head">
+<p class="ceu-eyebrow">Guia de campo · 33 constelações · 36 termos</p>
+<h1 class="ceu-title ff-h">Céu <span>&amp; Glossário</span></h1>
+<p class="ceu-lead">{e(d["abertura"]["texto"])}</p>
+<p class="ceu-note">{e(d["latitude"])}</p>
+<nav class="ceu-toc" aria-label="Nesta página"><a href="#observar">Como observar</a><a href="#direcoes">Direção por direção</a><a href="#dezembro">Destaques do mês</a><a href="#indigena">Céu indígena</a><a href="#glossario">Glossário</a><a href="#professor">Para o professor</a></nav>
+</header>
+<section id="observar" class="ceu-sec" aria-labelledby="h-observar"><h2 id="h-observar" class="ff-h">Como observar</h2>
+<p>{e(d["observar"]["intro"])}</p><ol class="passos">{passos}</ol><p>{e(d["observar"]["mao"])}</p></section>
+<section id="direcoes" class="ceu-sec" aria-labelledby="h-direcoes"><h2 id="h-direcoes" class="ff-h">O céu de novembro e dezembro, direção por direção</h2>
+<p>{e(d["ceu"]["intro"])}</p><div class="regs">{lista_regioes()}</div><p>{e(d["ceu"]["nota"])}</p></section>
+<section id="dezembro" class="ceu-sec" aria-labelledby="h-dezembro"><h2 id="h-dezembro" class="ff-h">Destaques de dezembro de 2026</h2>
+<p>{e(d["eventos"]["intro"])}</p><ul class="eventos">{eventos}</ul><p>{e(d["eventos"]["venus"])}</p></section>
+<section id="indigena" class="ceu-sec" aria-labelledby="h-indigena"><h2 id="h-indigena" class="ff-h">O céu indígena: o Homem Velho</h2>
+<p>{e(d["indigena"]["intro"])}</p><ul class="fatos">{indigena}</ul><p>{e(d["indigena"]["nota"])}</p></section>
+<section id="glossario" class="ceu-sec" aria-labelledby="h-glossario"><h2 id="h-glossario" class="ff-h">Glossário</h2>
+<p>{e(d["glossario"]["intro"])}</p><dl class="glos">{termos}</dl></section>
+<section id="professor" class="ceu-sec" aria-labelledby="h-professor"><h2 id="h-professor" class="ff-h">Para o professor: vínculo com a BNCC</h2>
+<p>{e(d["bncc"]["intro"])}</p>
+<div class="tabela"><table><thead><tr><th scope="col">Habilidade</th><th scope="col">Etapa</th><th scope="col">Onde aparece nesta seção</th></tr></thead><tbody>{bncc}</tbody></table></div>
+<p>{e(d["bncc"]["nota"])}</p></section>
+<section class="ceu-sec" aria-labelledby="h-fontes"><h2 id="h-fontes" class="ff-h">Fontes</h2><ul class="fontes">{fontes}</ul>
+<p class="ceu-note">As imagens do atlas são de Eckhard Slawik / NOIRLab, CC BY 4.0.</p></section>
+</div></main>"""
+
+
 # ---- Em breve ----------------------------------------------------------------
 def em_breve():
     voltar = '<a class="cta" href="./">Voltar ao início</a> <a class="cta" href="modelos-astronomicos.html">Ver os Modelos Astronômicos</a>'
@@ -137,6 +200,8 @@ def main():
         novo = trocar(novo, "shell-rodape", rodape(creditos))
         if arquivo == "newsletter.html":
             novo = trocar(novo, "noticias", noticias())
+        if arquivo == "ceu.html":
+            novo = trocar(novo, "ceu", ceu())
         if arquivo == "em-breve.html":
             novo = trocar(novo, "em-breve", em_breve())
         if novo != antigo:
