@@ -16,3 +16,4 @@ a:hover{color:#F8F9FA}
 .cta:hover{background:rgba(76,201,240,.22);box-shadow:0 0 28px rgba(76,201,240,.35)}
 }
 @media (prefers-reduced-motion:reduce){.skip{transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

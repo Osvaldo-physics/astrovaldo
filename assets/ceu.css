@@ -60,3 +60,39 @@
 .ceu-toc a:hover{background:rgba(76,201,240,.12)}
 .fontes a:hover{color:#F8F9FA}
 }
+
+/* Atlas: foto da constelação com desenho opcional. Dados em data/atlas.json, script em ceu.js. */
+.ver{all:unset;box-sizing:border-box;cursor:pointer;color:#F8F9FA;border-bottom:1px dotted rgba(76,201,240,.6)}
+.ver:focus-visible{outline:2px solid #4CC9F0;outline-offset:3px;border-radius:2px}
+.atlas{scroll-margin-top:110px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:start}
+.atlas-fig{margin:0}
+.atlas-stage{position:relative;aspect-ratio:1;overflow:hidden;border:1px solid rgba(76,201,240,.25);border-radius:16px;background:#0d111d}
+.atlas-stage img,.a-ov,.a-ov svg{position:absolute;inset:0;width:100%;height:100%}
+.atlas-stage img{object-fit:cover}
+.a-lines,.a-ov{opacity:0;transition:opacity .35s ease}
+.lines .a-lines,.lines .a-ov{opacity:1}
+.a-ov svg{pointer-events:none}
+.a-ov .sl-g,.a-ov .sl-r{display:none}
+.a-ov .sl-l,.a-ov .sl-d,.a-ov .sl-c{font-family:Inter,system-ui,sans-serif;font-weight:400;stroke:#04060c;stroke-width:5px;stroke-linejoin:round;paint-order:stroke}
+.a-ov .sl-l{font-size:27px;fill:#f3efe6}
+.a-ov .sl-l.sl-off{font-size:24px;fill:#b9b4aa}
+.a-ov .sl-d{font-size:24px;font-style:italic;fill:#ffb3ab}
+.a-ov .sl-c{font-size:28px;fill:#9fd9ff;letter-spacing:11.8px;opacity:.92}
+.a-ov .sl-dr{fill:none;stroke:#ffb3ab;stroke-width:1.8;stroke-dasharray:6 5;opacity:.9}
+.a-ov .sl-x{fill:none;stroke:#ffb3ab;stroke-width:1.8;opacity:.9}
+.atlas-ctl label{display:block;margin-bottom:6px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#4CC9F0}
+.atlas-ctl select{width:100%;min-height:44px;padding:0 12px;border:1px solid rgba(76,201,240,.35);border-radius:12px;background:#10192b;color:#F8F9FA;font:inherit;font-size:16px}
+.atlas-ctl select:focus-visible,.btn-s:focus-visible{outline:2px solid #4CC9F0;outline-offset:2px}
+.atlas-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btn-s{min-height:44px;padding:0 16px;border:1px solid rgba(76,201,240,.35);border-radius:999px;background:transparent;color:#4CC9F0;font:inherit;font-size:15px;cursor:pointer}
+.atlas-tog{margin-left:auto}
+.atlas-tog[aria-pressed="true"]{background:#4CC9F0;border-color:#4CC9F0;color:#0B0D17}
+.atlas-cap{margin-top:20px}
+.atlas-cap h3{margin:0;font-size:28px;font-weight:500;line-height:1.15;color:#F8F9FA}
+.atlas-pt{margin:4px 0 12px;font-size:15px;color:#4CC9F0}
+.atlas-cap p:last-child{margin:0;font-size:16px;line-height:1.7;color:rgba(248,249,250,.82)}
+.atlas-cr{margin:20px 0 0;font-size:13px;line-height:1.65;color:rgba(248,249,250,.65)}
+.atlas-cr a{color:#4CC9F0}
+@media (max-width:760px){.atlas{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.a-lines,.a-ov{transition:none}}
+@media (hover:hover) and (pointer:fine){.ver:hover{color:#4CC9F0}.btn-s:hover{background:rgba(76,201,240,.12)}.atlas-tog[aria-pressed="true"]:hover{background:#7bd9f5}}

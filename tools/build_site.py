@@ -106,15 +106,94 @@ def noticias():
 
 
 # ---- Céu & Glossário ---------------------------------------------------------
+def sigla_curta(texto):
+    """'Pegasus (Peg)' -> 'Peg'."""
+    m = re.search(r"\(([^)]+)\)", texto)
+    return m.group(1) if m else texto
+
+
+def atlas(regioes, e):
+    """Visualizador das 33 constelações: foto + desenho opcional. Dados em data/atlas.json."""
+    itens = json.loads((RAIZ / "data/atlas.json").read_text(encoding="utf-8"))["itens"]
+    por_sigla = {i["sigla"]: i for i in itens}
+    grupos = []
+    for r in regioes:
+        ids = [por_sigla[sigla_curta(c["sigla"])] for c in r["itens"] if sigla_curta(c["sigla"]) in por_sigla]
+        if ids:
+            grupos.append((r["nome"], ids))
+    ordem = [i for _, ids in grupos for i in ids]
+    faltam = set(por_sigla) - {i["sigla"] for i in ordem}
+    if faltam:
+        raise SystemExit(f"constelações do atlas fora das regiões: {sorted(faltam)}")
+    ini = next(i for i in ordem if i["slug"] == "orion")
+    opcoes = "".join(
+        f'<optgroup label="{esc(nome)}">'
+        + "".join(
+            f'<option value="{i["slug"]}"{" selected" if i is ini else ""}>{e(i["pt"])}</option>' for i in ids
+        )
+        + "</optgroup>"
+        for nome, ids in grupos
+    )
+    dados = json.dumps(
+        [{k: i[k] for k in ("slug", "latim", "pt", "sigla", "nota", "fonte")} for i in ordem],
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).replace("</", "<\\/")
+    return f"""<section id="atlas" class="ceu-sec" aria-labelledby="h-atlas"><h2 id="h-atlas" class="ff-h">Veja como são as constelações</h2>
+<p>Fotografias reais do céu, uma por constelação. Escolha uma constelação na lista, ou toque no nome dela na seção anterior, e use o botão <b>Desenho</b> para ligar ou desligar a figura e o nome das estrelas. Sem o desenho, você vê o céu como ele aparece, e fica mais fácil perceber que a figura é uma convenção.</p>
+<div class="atlas" id="atlas-ui">
+<figure class="atlas-fig">
+<div class="atlas-stage lines" id="atlas-stage">
+<img id="atlas-foto" src="assets/atlas/{ini["slug"]}-clean.webp" width="960" height="960" alt="Fotografia do céu com a constelação {e(ini["latim"])} no centro">
+<img id="atlas-linhas" class="a-lines" src="assets/atlas/{ini["slug"]}-lines.webp" width="960" height="960" alt="">
+<div id="atlas-ov" class="a-ov" aria-hidden="true"></div>
+</div>
+</figure>
+<div class="atlas-side">
+<div class="atlas-ctl">
+<label for="atlas-sel">Constelação</label>
+<select id="atlas-sel">{opcoes}</select>
+<div class="atlas-btns">
+<button type="button" id="atlas-prev" class="btn-s">← Anterior</button>
+<button type="button" id="atlas-next" class="btn-s">Próxima →</button>
+<button type="button" id="atlas-tog" class="btn-s atlas-tog" aria-pressed="true">Desenho</button>
+</div>
+</div>
+<div class="atlas-cap" id="atlas-cap" aria-live="polite">
+<h3 class="ff-h" id="atlas-latim">{e(ini["latim"])}</h3>
+<p class="atlas-pt" id="atlas-pt">{e(ini["pt"])} · {e(ini["sigla"])}</p>
+<p id="atlas-nota">{e(ini["nota"])}</p>
+</div>
+<p class="atlas-cr">Fotografias: Eckhard Slawik / NOIRLab / NSF / AURA / M. Zamani, <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, via Wikimedia Commons. <a id="atlas-fonte" href="{esc(ini["fonte"], quote=True)}" target="_blank" rel="noopener noreferrer">Ver esta foto no Commons<span class="sr"> (abre em nova aba)</span></a>. O desenho foi recortado da versão anotada do NOIRLab e a foto de Altar (Ara) foi reconstruída. Os nomes das estrelas seguem a lista da União Astronômica Internacional, com posições do catálogo Hipparcos.</p>
+</div>
+</div>
+<script type="application/json" id="atlas-dados">{dados}</script>
+</section>"""
+
+
 def ceu():
     d = json.loads((RAIZ / "data/ceu.json").read_text(encoding="utf-8"))
     e = lambda t: esc(t, quote=False)
+    slugs = {
+        i["sigla"]: i["slug"] for i in json.loads((RAIZ / "data/atlas.json").read_text(encoding="utf-8"))["itens"]
+    }
+
+    def nome_constelacao(c, _):
+        slug = slugs.get(sigla_curta(c["sigla"]))
+        if not slug:
+            return f'<b>{e(c["nome"])}</b>'
+        return (
+            f'<button type="button" class="ver" data-s="{slug}"><b>{e(c["nome"])}</b>'
+            f'<span class="sr"> (ver a foto)</span></button>'
+        )
+
+    por_sigla = None
 
     def lista_regioes():
         return "".join(
             f'<section class="reg" aria-labelledby="reg-{i}"><h3 id="reg-{i}">{e(r["nome"])}</h3><ul>'
             + "".join(
-                f'<li><b>{e(c["nome"])}</b><span class="sig">{e(c["sigla"])}</span><p>{e(c["obs"])}</p></li>'
+                f'<li>{nome_constelacao(c, por_sigla)}<span class="sig">{e(c["sigla"])}</span><p>{e(c["obs"])}</p></li>'
                 for c in r["itens"]
             )
             + "</ul></section>"
@@ -146,12 +225,13 @@ def ceu():
 <h1 class="ceu-title ff-h">Céu <span>&amp; Glossário</span></h1>
 <p class="ceu-lead">{e(d["abertura"]["texto"])}</p>
 <p class="ceu-note">{e(d["latitude"])}</p>
-<nav class="ceu-toc" aria-label="Nesta página"><a href="#observar">Como observar</a><a href="#direcoes">Direção por direção</a><a href="#dezembro">Destaques do mês</a><a href="#indigena">Céu indígena</a><a href="#glossario">Glossário</a><a href="#professor">Para o professor</a></nav>
+<nav class="ceu-toc" aria-label="Nesta página"><a href="#observar">Como observar</a><a href="#direcoes">Direção por direção</a><a href="#atlas">Veja as constelações</a><a href="#dezembro">Destaques do mês</a><a href="#indigena">Céu indígena</a><a href="#glossario">Glossário</a><a href="#professor">Para o professor</a></nav>
 </header>
 <section id="observar" class="ceu-sec" aria-labelledby="h-observar"><h2 id="h-observar" class="ff-h">Como observar</h2>
 <p>{e(d["observar"]["intro"])}</p><ol class="passos">{passos}</ol><p>{e(d["observar"]["mao"])}</p></section>
 <section id="direcoes" class="ceu-sec" aria-labelledby="h-direcoes"><h2 id="h-direcoes" class="ff-h">O céu de novembro e dezembro, direção por direção</h2>
 <p>{e(d["ceu"]["intro"])}</p><div class="regs">{lista_regioes()}</div><p>{e(d["ceu"]["nota"])}</p></section>
+{atlas(d["ceu"]["regioes"], e)}
 <section id="dezembro" class="ceu-sec" aria-labelledby="h-dezembro"><h2 id="h-dezembro" class="ff-h">Destaques de dezembro de 2026</h2>
 <p>{e(d["eventos"]["intro"])}</p><ul class="eventos">{eventos}</ul><p>{e(d["eventos"]["venus"])}</p></section>
 <section id="indigena" class="ceu-sec" aria-labelledby="h-indigena"><h2 id="h-indigena" class="ff-h">O céu indígena: o Homem Velho</h2>

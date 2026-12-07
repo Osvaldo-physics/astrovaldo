@@ -1,0 +1,268 @@
+{
+ "itens": [
+  {
+   "slug": "pegasus",
+   "latim": "Pegasus",
+   "pt": "Pégaso, o Cavalo Alado",
+   "sigla": "Peg",
+   "nota": "Símbolo do céu de primavera. Procure o Grande Quadrado, formado por três estrelas de Pégaso e uma de Andrômeda.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Pegasus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(pegasus).jpg"
+  },
+  {
+   "slug": "andromeda",
+   "latim": "Andromeda",
+   "pt": "Andrômeda, a Princesa",
+   "sigla": "And",
+   "nota": "Perto do horizonte nor-nordeste. Abriga a Galáxia de Andrômeda (M31), visível a olho nu em céu escuro como uma mancha alongada.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Andromeda_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(andromeda).jpg"
+  },
+  {
+   "slug": "aries",
+   "latim": "Aries",
+   "pt": "Áries, o Carneiro",
+   "sigla": "Ari",
+   "nota": "A nordeste. Um pequeno arco de três estrelas; a mais brilhante é Hamal.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Aries_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(aries).jpg"
+  },
+  {
+   "slug": "triangulum",
+   "latim": "Triangulum",
+   "pt": "Triângulo",
+   "sigla": "Tri",
+   "nota": "Pequenina, a nordeste, entre Andrômeda e Áries. Contém a Galáxia do Triângulo (M33).",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Triangulum_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(triangulum).jpg"
+  },
+  {
+   "slug": "cassiopeia",
+   "latim": "Cassiopeia",
+   "pt": "Cassiopeia, a Rainha",
+   "sigla": "Cas",
+   "nota": "Ao norte de Pégaso e Andrômeda, rente ao horizonte. Seu desenho em forma de “W” (ou “M”) é inconfundível.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Cassiopeia_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(cassiopeia).jpg"
+  },
+  {
+   "slug": "cygnus",
+   "latim": "Cygnus",
+   "pt": "Cisne, o Grande Cruzeiro do Norte",
+   "sigla": "Cyg",
+   "nota": "A noroeste, em plena Via Láctea. A cruz de estrelas tem Deneb no topo.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Cygnus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(cygnus).jpg"
+  },
+  {
+   "slug": "aquila",
+   "latim": "Aquila",
+   "pt": "Águia",
+   "sigla": "Aql",
+   "nota": "Perto do horizonte oeste. Sua estrela principal, Altair, está entre as mais brilhantes do céu.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Aquila_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(aquila).jpg"
+  },
+  {
+   "slug": "sagitta",
+   "latim": "Sagitta",
+   "pt": "Flecha",
+   "sigla": "Sge",
+   "nota": "Uma das menores constelações do céu: quatro estrelas formam a flecha, entre a Águia e a Raposinha.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Sagitta_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(sagitta).jpg"
+  },
+  {
+   "slug": "delphinus",
+   "latim": "Delphinus",
+   "pt": "Golfinho",
+   "sigla": "Del",
+   "nota": "Pequena e compacta, com um losango de estrelas que lembra o golfinho saltando.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Delphinus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(delphinus).jpg"
+  },
+  {
+   "slug": "vulpecula",
+   "latim": "Vulpecula",
+   "pt": "Raposinha",
+   "sigla": "Vul",
+   "nota": "A pequena constelação de estrelas fracas onde fica a Nebulosa do Haltere (M27).",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Vulpecula_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(vulpecula).jpg"
+  },
+  {
+   "slug": "capricornus",
+   "latim": "Capricornus",
+   "pt": "Capricórnio",
+   "sigla": "Cap",
+   "nota": "À meia altura, para os lados do oeste. Constelação do zodíaco, com desenho em forma de triângulo largo.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Capricornus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(capricornus).jpg"
+  },
+  {
+   "slug": "grus",
+   "latim": "Grus",
+   "pt": "Grou",
+   "sigla": "Gru",
+   "nota": "A sudeste de Capricórnio. A parte principal desenha um “número 1”; Alnair é a estrela mais brilhante.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Grus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(grus).jpg"
+  },
+  {
+   "slug": "piscis-austrinus",
+   "latim": "Piscis Austrinus",
+   "pt": "Peixe Austral",
+   "sigla": "PsA",
+   "nota": "A leste de Capricórnio. Fomalhaut, sua estrela mais brilhante, fica bem isolada nesta região do céu.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Piscis_Austrinus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(piscis-austrinus).jpg"
+  },
+  {
+   "slug": "aquarius",
+   "latim": "Aquarius",
+   "pt": "Aquário",
+   "sigla": "Aqr",
+   "nota": "Alta no céu, a oeste. Formada por estrelas de fraco brilho, como o texto destaca.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Aquarius_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(aquarius).jpg"
+  },
+  {
+   "slug": "pisces",
+   "latim": "Pisces",
+   "pt": "Peixes",
+   "sigla": "Psc",
+   "nota": "Alta no céu, ao norte. Estrelas fracas; o pequeno anel chamado “Círculo” é a parte mais fácil de achar.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Pisces_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(pisces).jpg"
+  },
+  {
+   "slug": "cetus",
+   "latim": "Cetus",
+   "pt": "Baleia",
+   "sigla": "Cet",
+   "nota": "Alta no céu, a leste. Abriga Mira, uma estrela variável que muda muito de brilho em cerca de 11 meses.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Cetus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(cetus).jpg"
+  },
+  {
+   "slug": "eridanus",
+   "latim": "Eridanus",
+   "pt": "Rio Erídano",
+   "sigla": "Eri",
+   "nota": "Um longo rio de estrelas que desce da Baleia para o sul até Achernar, uma das estrelas mais brilhantes do céu.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Eridanus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(eridanus).jpg"
+  },
+  {
+   "slug": "phoenix",
+   "latim": "Phoenix",
+   "pt": "Fênix",
+   "sigla": "Phe",
+   "nota": "Ao sul da Baleia. Sua estrela mais brilhante é Ankaa.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Phoenix_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(phoenix).jpg"
+  },
+  {
+   "slug": "hydrus",
+   "latim": "Hydrus",
+   "pt": "Hidra Macho",
+   "sigla": "Hyi",
+   "nota": "Perto do polo sul celeste, entre as duas Nuvens de Magalhães.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Hydrus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(hydrus).jpg"
+  },
+  {
+   "slug": "tucana",
+   "latim": "Tucana",
+   "pt": "Tucano",
+   "sigla": "Tuc",
+   "nota": "Abriga a Pequena Nuvem de Magalhães e o grande aglomerado globular 47 Tucanae.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Tucana_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(tucana).jpg"
+  },
+  {
+   "slug": "scorpius",
+   "latim": "Scorpius",
+   "pt": "Escorpião",
+   "sigla": "Sco",
+   "nota": "Símbolo do inverno. Agora só a cauda aparece, baixa a sudoeste; o coração é a estrela vermelha Antares.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Scorpius_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(scorpius).jpg"
+  },
+  {
+   "slug": "sagittarius",
+   "latim": "Sagittarius",
+   "pt": "Sagitário",
+   "sigla": "Sgr",
+   "nota": "A sudoeste. Na direção desta constelação fica o centro da nossa galáxia; seu desenho principal lembra um bule.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Sagittarius_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(sagittarius).jpg"
+  },
+  {
+   "slug": "ara",
+   "latim": "Ara",
+   "pt": "Altar",
+   "sigla": "Ara",
+   "nota": "Ao sul do Sagitário, na borda da Via Láctea.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Ara_(Annotated)_(ara-ann).jpg"
+  },
+  {
+   "slug": "apus",
+   "latim": "Apus",
+   "pt": "Ave do Paraíso",
+   "sigla": "Aps",
+   "nota": "Perto do polo sul celeste. Estrelas fracas.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Apus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(apus).jpg"
+  },
+  {
+   "slug": "octans",
+   "latim": "Octans",
+   "pt": "Oitante",
+   "sigla": "Oct",
+   "nota": "Aqui fica o polo sul celeste e a estrela polar do sul, Polaris Australis (σ Octantis), muito fraca: fica a cerca de 1° do polo e mal se vê a olho nu.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Octans_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(octans).jpg"
+  },
+  {
+   "slug": "triangulum-australe",
+   "latim": "Triangulum Australe",
+   "pt": "Triângulo Austral",
+   "sigla": "TrA",
+   "nota": "Três estrelas fáceis de reconhecer, usadas para orientação noturna no campo.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Triangulum_Australe_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(triangulum-australe).jpg"
+  },
+  {
+   "slug": "pavo",
+   "latim": "Pavo",
+   "pt": "Pavão",
+   "sigla": "Pav",
+   "nota": "Ao sul, alta no céu. Sua estrela principal também se chama Peacock (Pavão).",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Pavo_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(pavo).jpg"
+  },
+  {
+   "slug": "carina",
+   "latim": "Carina",
+   "pt": "Quilha do Navio",
+   "sigla": "Car",
+   "nota": "Próxima ao horizonte sudeste. Abriga Canopus, a segunda estrela mais brilhante do céu noturno.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Carina_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(carina).jpg"
+  },
+  {
+   "slug": "orion",
+   "latim": "Orion",
+   "pt": "Órion, o Caçador",
+   "sigla": "Ori",
+   "nota": "A leste, associada ao verão. No centro brilham as Três Marias; nos cantos, Betelgeuse (avermelhada) e Rigel (azulada).",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Orion_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(orion).jpg"
+  },
+  {
+   "slug": "lepus",
+   "latim": "Lepus",
+   "pt": "Lebre",
+   "sigla": "Lep",
+   "nota": "Logo ao sul de Órion, aos pés do caçador.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Lepus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(lepus).jpg"
+  },
+  {
+   "slug": "columba",
+   "latim": "Columba",
+   "pt": "Pomba",
+   "sigla": "Col",
+   "nota": "Ao sul de Órion e da Lebre.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Columba_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(columba).jpg"
+  },
+  {
+   "slug": "taurus",
+   "latim": "Taurus",
+   "pt": "Touro",
+   "sigla": "Tau",
+   "nota": "Junto ao horizonte és-nordeste. Aldebaran marca o olho do Touro, no meio das Híades; as Plêiades ficam ao lado.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Taurus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(taurus).jpg"
+  },
+  {
+   "slug": "perseus",
+   "latim": "Perseus",
+   "pt": "Perseu, o Herói",
+   "sigla": "Per",
+   "nota": "A nordeste, de estrelas fracas. Abriga Algol, uma estrela binária que escurece a cada 2,9 dias.",
+   "fonte": "https://commons.wikimedia.org/wiki/File:Photo_of_the_constellation_Perseus_produced_by_NOIRLab_in_collaboration_with_Eckhard_Slawik,_a_German_astrophotographer_(perseus).jpg"
+  }
+ ]
+}

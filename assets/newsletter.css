@@ -13,5 +13,4 @@
 .news .caut b{color:#4CC9F0;font-weight:500}
 .nsrc{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;font-size:13.5px;color:rgba(248,249,250,.68);margin-top:6px}
 .nsrc a{display:inline-flex;align-items:center;min-height:44px;color:#4CC9F0}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (hover:hover) and (pointer:fine){.nsrc a:hover{color:#F8F9FA}}

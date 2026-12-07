@@ -20,6 +20,7 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado pelo GitH
   - `constelacoes.js`: dados das 33 constelações. `constelacao.js`: sorteio do dia e animação do canvas.
   - `modelos.js`: simulações e aba Mídias.
 - `data/noticias.json`: o texto das notícias (campos `chip`, `h`, `p`, `label`, `note`, `src`, `u`).
+- `data/atlas.json`: as 33 constelações do atlas (nome, sigla, nota, link da foto). `assets/atlas/` guarda as fotos (`<slug>-clean.webp` sem desenho, `<slug>-lines.webp` com desenho) e o `<slug>.svg` com os nomes das estrelas; `assets/ceu.js` troca a foto e liga/desliga o desenho.
 - `data/ceu.json`: todo o conteúdo de Céu & Glossário (passos, constelações por região, eventos do mês, glossário, BNCC, fontes).
 - `midias/`: imagens e GIFs da aba Mídias, com `CREDITOS.txt`.
 - `tools/build_site.py`: gera as partes repetidas.
