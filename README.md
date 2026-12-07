@@ -1,7 +1,37 @@
-# astrovaldo
-## Estrutura do site (branch `novo-design`)
+# Astrosvaldo
 
-- `index.html`: página inicial no novo design (menu, hero com a constelação do dia, rodapé).
-- `modelos-astronomicos.html`: A evolução dos modelos astronômicos (simulações e aba Mídias).
-- `em-breve.html`: páginas provisórias das seções ainda em construção (`#curiosidade`, `#newsletter`, `#trilhas`, `#simuladores`, `#ceu`).
-- `midias/`: imagens, GIFs e `todas-as-midias.zip`.
+Site estático de astronomia (HTML, CSS e JavaScript puros), publicado pelo GitHub Pages a partir da branch `main`. Não há dependências de execução: abrir `index.html` já basta.
+
+## Páginas
+
+| Arquivo | O que é |
+|---|---|
+| `index.html` | Início: texto de abertura e a constelação do dia |
+| `modelos-astronomicos.html` | A evolução dos modelos astronômicos: simulações e aba Mídias |
+| `newsletter.html` | Notícias de astronomia e astrofísica |
+| `em-breve.html` | Seções ainda em construção (`#curiosidade`, `#trilhas`, `#simuladores`, `#ceu`) |
+
+## Pastas
+
+- `assets/`: tudo o que as páginas compartilham.
+  - `base.css`, `site.css`, `cursor.css/js`, `logo.svg`: base visual, cabeçalho/rodapé, cursor em estrela e logotipo. Carregados por todas as páginas.
+  - `home.css`, `newsletter.css`, `soon.css`, `modelos.css`: estilos de cada página.
+  - `constelacoes.js`: dados das 33 constelações. `constelacao.js`: sorteio do dia e animação do canvas.
+  - `modelos.js`: simulações e aba Mídias.
+- `data/noticias.json`: o texto das notícias (campos `chip`, `h`, `p`, `label`, `note`, `src`, `u`).
+- `midias/`: imagens e GIFs da aba Mídias, com `CREDITOS.txt`.
+- `tools/build_site.py`: gera as partes repetidas.
+
+## Como editar
+
+Cabeçalho, rodapé, notícias e as páginas "em breve" **não se editam nos `.html`**: ficam entre marcadores `<!--nome:inicio-->` e `<!--nome:fim-->` e são gerados.
+
+- Menu ou créditos: edite `MENU` / `CREDITOS` em `tools/build_site.py`.
+- Notícia nova: acrescente um objeto em `data/noticias.json`.
+- Depois, rode `python3 tools/build_site.py`. Com `--check` ele só confere se as páginas estão em dia (sai com código 1 se não estiverem).
+
+## Constelação do dia
+
+`constelacao.js` escolhe `(dias desde 1970) % 33` e desenha a figura; `?c=N` (1 a 33) força uma constelação, útil para conferir. A escolha acontece ao carregar a página.
+
+Cada estrela em `constelacoes.js` é `[x, y, tamanho, nome, dx, dy, âncora]` no plano 1100×900 do canvas, com norte para cima e leste à esquerda, como no céu visto do hemisfério sul. Posições e linhas foram conferidas com catálogo estelar (d3-celestial e linhas do Stellarium); tamanho 5 para estrelas de magnitude até 3,65 e 3,6 para as demais. O texto de cada constelação indica a época do ano em que ela é bem vista ao anoitecer no Brasil.

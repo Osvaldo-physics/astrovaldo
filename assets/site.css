@@ -1,0 +1,27 @@
+/* Componentes compartilhados por todas as páginas: cabeçalho, rodapé e cursor.
+   Marcação gerada por tools/build_site.py a partir de partials/. */
+
+.sitehdr{position:sticky;top:0;z-index:50;background:rgba(27,38,59,.62);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(76,201,240,.2)}
+.sitehdr-in{max-width:1280px;margin:0 auto;padding:14px 40px 8px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.logo{display:flex;align-items:center;min-height:44px;color:#F8F9FA;text-decoration:none}
+.logo img{display:block;height:36px;width:auto}
+.sitenav{display:flex;align-items:center;justify-content:center;gap:4px 22px;flex-wrap:wrap}
+
+.nl{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:rgba(248,249,250,.8);font-size:14px;font-weight:400;text-decoration:none;transition:color .2s ease,text-shadow .2s ease}
+.fl{display:inline-flex;align-items:center;min-height:44px;color:rgba(248,249,250,.72);font-size:14px;font-weight:400;text-decoration:none;transition:color .2s ease}
+.nl[aria-current]{color:#4CC9F0}
+
+.sitefoot{border-top:1px solid rgba(76,201,240,.2);background:linear-gradient(180deg,rgba(27,38,59,.45),#10002B);color:#F8F9FA}
+.sitefoot-top{max-width:1280px;margin:0 auto;padding:56px 40px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px}
+.sitefoot-brand{display:flex;flex-direction:column;gap:14px;max-width:380px}
+.sitefoot-brand img{display:block;height:32px;width:auto;align-self:flex-start}
+.sitefoot-brand p{margin:0;font-size:14px;line-height:1.7;font-weight:400;text-wrap:pretty;color:rgba(248,249,250,.72)}
+.sitefoot-nav{display:flex;flex-wrap:wrap;gap:8px 40px;align-content:flex-start}
+.sitefoot-nav div{display:flex;flex-direction:column}
+.sitecopy{max-width:1280px;margin:0 auto;padding:0 40px 40px;font-size:13px;font-weight:400;line-height:1.6;color:rgba(248,249,250,.68)}
+.sitecopy p{margin:0}
+
+@media (hover:hover) and (pointer:fine){
+.nl:hover{color:#4CC9F0;text-shadow:0 0 18px rgba(76,201,240,.7)}
+.fl:hover{color:#4CC9F0}
+}

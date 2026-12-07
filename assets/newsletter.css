@@ -1,0 +1,17 @@
+/* Newsletter / Notícias. Conteúdo em data/noticias.json, página gerada por tools/build_site.py. */
+.news-main{background:radial-gradient(ellipse 60% 40% at 76% 10%,rgba(76,201,240,.1),transparent 65%)}
+.news-wrap{max-width:880px;margin:0 auto;padding:80px 24px 120px}
+.news-eyebrow{margin:0 0 8px;font-size:14px;color:rgba(248,249,250,.72)}
+.news-title{margin:0 0 16px;font-size:clamp(36px,5vw,56px);line-height:1.08;letter-spacing:-.03em;font-weight:500;color:#F8F9FA}
+.news-title span{color:#4CC9F0;text-shadow:0 0 40px rgba(76,201,240,.45)}
+.news-lead{margin:0 0 28px;max-width:620px;font-size:17px;line-height:1.7;color:rgba(248,249,250,.76)}
+.news{border:1px solid rgba(76,201,240,.22);border-radius:20px;background:rgba(27,38,59,.55);padding:28px 30px;margin-bottom:20px}
+.chip{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#4CC9F0;border:1px solid rgba(76,201,240,.4);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+.news h2{margin:0 0 14px;font-size:clamp(20px,2.4vw,26px);line-height:1.22;letter-spacing:-.02em;font-weight:500;color:#F8F9FA;text-wrap:balance}
+.news p{margin:0 0 14px;font-size:16px;line-height:1.7;color:rgba(248,249,250,.8);text-wrap:pretty}
+.news .caut{font-size:14.5px;color:rgba(248,249,250,.72);border-top:1px dashed rgba(76,201,240,.25);padding-top:14px}
+.news .caut b{color:#4CC9F0;font-weight:500}
+.nsrc{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center;font-size:13.5px;color:rgba(248,249,250,.68);margin-top:6px}
+.nsrc a{display:inline-flex;align-items:center;min-height:44px;color:#4CC9F0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.nsrc a:hover{color:#F8F9FA}}

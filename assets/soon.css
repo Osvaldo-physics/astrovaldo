@@ -1,0 +1,10 @@
+/* Páginas "em construção": mostra só a seção apontada pelo hash da URL. */
+.soon-main{max-width:1280px;margin:0 auto;padding:96px 40px 160px;min-height:560px;background:radial-gradient(ellipse 60% 70% at 76% 30%,rgba(76,201,240,.1),transparent 65%)}
+.soon{display:none;scroll-margin-top:140px}
+.soon:target{display:block}
+.soon-default{display:block}
+.soon:target~.soon-default{display:none}
+.soon-card{border:1px solid rgba(76,201,240,.25);border-radius:20px;background:rgba(27,38,59,.55);padding:40px;max-width:640px}
+.soon-tag{margin:0 0 8px;font-size:14px;color:rgba(248,249,250,.72)}
+.soon-card h1{margin:0 0 16px;font-size:clamp(32px,4.5vw,48px);line-height:1.1;letter-spacing:-.03em;font-weight:500;color:#F8F9FA}
+.soon-card p:not(.soon-tag){margin:0 0 28px;font-size:17px;line-height:1.7;color:rgba(248,249,250,.76)}
