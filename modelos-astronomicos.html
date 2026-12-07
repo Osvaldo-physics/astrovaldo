@@ -6,6 +6,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="description" content="Dez modelos astronômicos, de Aristóteles a Hubble, com simulações interativas e comparação entre cada modelo e o anterior.">
 <title>A evolução dos modelos astronômicos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
 <style>
 /* =====================================================================
    TEMA: espaço profundo. Contraste mínimo de 7:1 para texto comum.
@@ -13,15 +16,15 @@
    comparador → rodapé → responsividade.
    ===================================================================== */
 :root {
-  --bg: #050810;
-  --panel: #0c1322;
-  --panel2: #121c31;
-  --line: #1e2b45;
-  --line2: #2d3f65;
-  --text: #eaeff9;
-  --muted: #a0aec8;
-  --accent: #f2b56b;      /* dourado: destaque, tempo, termos-chave */
-  --accent2: #6cc4ff;     /* azul: ideias, controles ativos */
+  --bg: #0B0D17;
+  --panel: #111a2b;
+  --panel2: #1B263B;
+  --line: #243653;
+  --line2: #34507a;
+  --text: #F8F9FA;
+  --muted: #b3bed2;
+  --accent: #4CC9F0;      /* ciano do Astrosvaldo: destaque, tempo, termos-chave */
+  --accent2: #b79cff;     /* lilás (família do #10002B): ideias, controles ativos */
   --green: #7cffb2;       /* verde: observação, o que se ganhou */
   --red: #ff7a7a;         /* vermelho: problemas, retrógrado */
   --violet: #c6a2ff;
@@ -32,12 +35,13 @@ html { scroll-behavior: smooth; }
 html, body { margin: 0; }
 body {
   background:
-    radial-gradient(1200px 600px at 85% -10%, rgba(80,110,190,.20), transparent 60%),
-    radial-gradient(900px 500px at -10% 110%, rgba(190,120,70,.12), transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 0%, rgba(76,201,240,.12), transparent 65%),
+    radial-gradient(ellipse 70% 60% at 85% 20%, rgba(16,0,43,.9), transparent 75%),
+    radial-gradient(ellipse 50% 50% at 0% 100%, rgba(16,0,43,.85), transparent 70%),
     var(--bg);
   background-attachment: fixed;
   color: var(--text);
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Ubuntu, "Helvetica Neue", sans-serif;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   font-size: 16px;
   line-height: 1.55;
   min-height: 100vh;
@@ -45,10 +49,10 @@ body {
 }
 .wrap { max-width: 1360px; margin: 0 auto; padding: 18px 16px 40px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #1b1206; padding: 8px 12px; border-radius: 8px; z-index: 100; font-weight: 700; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--accent); color: #0B0D17; padding: 8px 12px; border-radius: 8px; z-index: 100; font-weight: 700; }
 .skip:focus { left: 8px; }
 :focus-visible { outline: 2px solid var(--accent2); outline-offset: 2px; }
-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .93em; color: #ffe2b8; background: rgba(255,226,184,.07); padding: 1px 5px; border-radius: 5px; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .93em; color: #bdeefb; background: rgba(76,201,240,.1); padding: 1px 5px; border-radius: 5px; }
 .kicker { color: var(--accent); font-weight: 800; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; }
 
 /* ---------- Cabeçalho ---------- */
@@ -66,13 +70,13 @@ kbd { font-family: inherit; font-size: 11.5px; border: 1px solid var(--line2); b
 .tl-group .gl { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding: 0 4px 6px; white-space: nowrap; }
 .tl-group .row { display: flex; gap: 6px; }
 .tl-rev { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 118px; padding: 0 6px; text-align: center; color: var(--accent); font-size: 10.5px; line-height: 1.25; font-weight: 700; }
-.tl-rev::after { content: ""; display: block; width: 44px; height: 2px; margin-top: 5px; background: linear-gradient(90deg, rgba(242,181,107,.2), var(--accent)); position: relative; }
+.tl-rev::after { content: ""; display: block; width: 44px; height: 2px; margin-top: 5px; background: linear-gradient(90deg, rgba(76,201,240,.2), var(--accent)); position: relative; }
 .chip { font: inherit; text-align: left; cursor: pointer; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 6px 9px; min-width: 112px; transition: border-color .15s, background .15s, transform .15s; }
 .chip:hover { border-color: var(--line2); transform: translateY(-1px); }
 .chip .y { display: block; font-size: 11px; color: var(--accent); font-weight: 700; }
 .chip .nm { display: block; font-size: 14px; font-weight: 700; line-height: 1.2; }
 .chip .tg { display: block; font-size: 11px; color: var(--muted); line-height: 1.25; margin-top: 1px; }
-.chip[aria-current="true"] { background: rgba(242,181,107,.15); border-color: var(--accent); }
+.chip[aria-current="true"] { background: rgba(76,201,240,.15); border-color: var(--accent); }
 .chip.seen .nm::after { content: " ✓"; color: var(--green); font-size: 11px; }
 .tl-progress { height: 3px; background: var(--line); border-radius: 3px; margin-top: 2px; }
 .tl-progress i { display: block; height: 100%; width: 0; border-radius: 3px; background: linear-gradient(90deg, var(--accent), var(--accent2)); transition: width .4s ease; }
@@ -85,7 +89,7 @@ kbd { font-family: inherit; font-size: 11.5px; border: 1px solid var(--line2); b
 .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 6px 20px; margin-bottom: 10px; }
 .head h2 { margin: 2px 0 0; font-size: clamp(28px, 4vw, 44px); line-height: 1.08; letter-spacing: -.02em; }
 .head .dates { color: var(--muted); font-size: 14px; }
-.thesis { margin: 0 0 16px; font-size: clamp(18px, 2.1vw, 23px); font-weight: 650; color: #fff3e0; border-left: 4px solid var(--accent); padding: 4px 0 4px 14px; max-width: 920px; line-height: 1.35; }
+.thesis { margin: 0 0 16px; font-size: clamp(18px, 2.1vw, 23px); font-weight: 650; color: #F8F9FA; border-left: 4px solid var(--accent); padding: 4px 0 4px 14px; max-width: 920px; line-height: 1.35; }
 
 /* "O que mudou": comparação com o modelo anterior */
 .delta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0 0 16px; }
@@ -110,7 +114,7 @@ table.diff .aft { color: var(--text); font-weight: 650; }
 .modebar { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--panel2); }
 .modebar button { font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; color: var(--muted); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; }
 .modebar button:hover { color: var(--text); border-color: var(--line2); }
-.modebar button[aria-selected="true"] { color: #1b1206; background: var(--accent); border-color: var(--accent); }
+.modebar button[aria-selected="true"] { color: #0B0D17; background: var(--accent); border-color: var(--accent); }
 .stage { position: relative; aspect-ratio: 4 / 3; background: #04060c; border-bottom: 1px solid var(--line); }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: manipulation; }
 
@@ -119,7 +123,7 @@ table.diff .aft { color: var(--text); font-weight: 650; }
 .ctl { font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text); background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 7px 12px; transition: border-color .15s, background .15s; }
 .ctl:hover { border-color: var(--line2); }
 .ctl:disabled { opacity: .4; cursor: default; }
-.ctl.primary { background: var(--accent); color: #1b1206; border-color: var(--accent); min-width: 112px; }
+.ctl.primary { background: var(--accent); color: #0B0D17; border-color: var(--accent); min-width: 112px; }
 .ctl[aria-pressed="true"] { border-color: var(--accent2); background: rgba(108,196,255,.15); color: #d9f0ff; }
 .rng { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); background: var(--panel2); border: 1px solid var(--line); border-radius: 10px; padding: 4px 10px; }
 .rng input { accent-color: var(--accent); width: 110px; }
@@ -159,7 +163,7 @@ table.diff .aft { color: var(--text); font-weight: 650; }
 .term { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 14px; color: var(--muted); }
 .term b { display: block; color: var(--text); font-size: 14.5px; margin-bottom: 2px; }
 .foot .kw h3 { color: var(--muted); margin-top: 0; }
-.next { background: linear-gradient(135deg, rgba(242,181,107,.12), rgba(108,196,255,.08)); border: 1px solid rgba(242,181,107,.38); border-radius: 16px; padding: 4px 16px 14px; font-size: 15px; }
+.next { background: linear-gradient(135deg, rgba(76,201,240,.12), rgba(108,196,255,.08)); border: 1px solid rgba(76,201,240,.38); border-radius: 16px; padding: 4px 16px 14px; font-size: 15px; }
 .next h3 { color: var(--accent); }
 .next p { margin: 0 0 10px; }
 details.math { margin-top: 16px; background: rgba(108,196,255,.06); border: 1px solid rgba(108,196,255,.2); border-radius: 12px; padding: 10px 14px; font-size: 14.5px; color: #cdd9ee; }
@@ -179,8 +183,8 @@ table.cmpt thead th { position: sticky; top: 0; background: var(--panel2); font-
 table.cmpt thead th small { display: block; color: var(--accent); font-weight: 700; }
 table.cmpt tbody th { position: sticky; left: 0; background: var(--panel2); color: var(--muted); font-weight: 700; min-width: 132px; z-index: 1; }
 table.cmpt thead th:first-child { left: 0; z-index: 2; }
-table.cmpt .cur { background: rgba(242,181,107,.10); }
-table.cmpt thead th.cur { background: rgba(242,181,107,.22); }
+table.cmpt .cur { background: rgba(76,201,240,.10); }
+table.cmpt thead th.cur { background: rgba(76,201,240,.22); }
 table.cmpt button { font: inherit; background: none; border: 0; color: inherit; cursor: pointer; text-align: left; padding: 0; font-weight: 700; }
 
 /* ---------- Fundamentação e rodapé ---------- */
@@ -250,17 +254,35 @@ body:not([data-view="midias"]) #media{display:none}
   .expo.active { animation: none; }
   .chip, .tl-progress i { transition: none; }
 }
-</style>
-<style>
-.sitenav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:0 20px;min-height:48px;background:#1B263B;border-bottom:1px solid rgba(76,201,240,.25);font:400 14px Inter,system-ui,sans-serif}
-.sitenav a{display:inline-flex;align-items:center;min-height:44px;color:#F8F9FA;text-decoration:none}
-.sitenav a:hover{color:#4CC9F0}
-.sitenav a:focus-visible{outline:2px solid #4CC9F0;outline-offset:2px;border-radius:6px}
-.sitenav b{font-weight:400;color:#4CC9F0}
+
+/* ---------- Cabeçalho e rodapé do Astrosvaldo ---------- */
+h1, h2, .top h1 { font-family: "Space Grotesk", "Inter", system-ui, sans-serif; font-weight: 500; letter-spacing: -.025em; }
+.sitehdr { position: relative; z-index: 50; background: rgba(27,38,59,.62); backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%); border-bottom: 1px solid rgba(76,201,240,.2); }
+@media (min-width: 900px) { .sitehdr { position: sticky; top: 0; } .tl { top: 117px; } }
+.sitehdr a, .sitefoot a { text-decoration: none; }
+.nl { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; color: rgba(248,249,250,.8); font-size: 14px; transition: color .2s ease, text-shadow .2s ease; }
+.fl { display: inline-flex; align-items: center; min-height: 44px; color: rgba(248,249,250,.72); font-size: 14px; transition: color .2s ease; }
+.nl[aria-current] { color: #4CC9F0; }
+@media (hover: hover) and (pointer: fine) { .nl:hover { color: #4CC9F0; text-shadow: 0 0 18px rgba(76,201,240,.7); } .fl:hover { color: #4CC9F0; } }
+.sitefoot { margin-top: 24px; border-top: 1px solid rgba(76,201,240,.2); background: linear-gradient(180deg, rgba(27,38,59,.45), #10002B); color: #F8F9FA; }
 </style>
 </head>
 <body>
-<nav class="sitenav" aria-label="Astrosvaldo"><a href="./">← Astrosvaldo</a><span><b>Modelos Astronômicos</b></span><a href="em-breve.html#trilhas">Trilhas &amp; Astrofísica</a></nav>
+<header class="sitehdr" style="background:rgba(27,38,59,0.62);backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);border-bottom:1px solid rgba(76,201,240,0.2)">
+<div style="max-width:1280px;margin:0 auto;padding:14px 40px 8px;display:flex;flex-direction:column;align-items:center;gap:6px">
+<a href="./" aria-label="Astrosvaldo — página inicial" style="display:flex;align-items:center;min-height:44px;color:#F8F9FA"><svg viewBox="222 690 1030 120" role="img" aria-label="Astrosvaldo" style="display:block;height:36px;width:auto" xmlns="http://www.w3.org/2000/svg"><defs><g/><clipPath id="h783b3c3e50"><path d="M 839.75 697.65625 L 975.5 697.65625 L 975.5 802.65625 L 839.75 802.65625 Z M 839.75 697.65625 " clip-rule="nonzero"/></clipPath><clipPath id="h4727aec259"><path d="M 952.371094 710.863281 L 978.621094 710.863281 L 978.621094 744.613281 L 952.371094 744.613281 Z M 952.371094 710.863281 " clip-rule="nonzero"/></clipPath></defs><g clip-path="url(#h783b3c3e50)"><path fill="#F8F9FA" d="M 963.496094 726.359375 L 904.597656 796.65625 L 958.066406 796.65625 L 939.207031 764.207031 L 963.527344 726.390625 C 964.574219 727.34375 964.734375 729.089844 965.972656 733.597656 C 968.386719 724.804688 966.671875 726.519531 975.464844 724.105469 C 966.671875 721.691406 968.386719 723.375 965.972656 714.613281 C 963.558594 723.375 965.242188 721.691406 956.449219 724.105469 C 960.605469 725.25 962.417969 725.46875 963.433594 726.296875 L 923.394531 736.964844 L 907.804688 741.125 L 905.457031 741.757812 L 907.421875 740.457031 L 920.503906 731.980469 L 900.566406 697.65625 L 843.0625 796.65625 L 839.761719 802.339844 L 849.699219 796.65625 L 866.71875 786.910156 L 963.464844 726.328125 C 963.496094 726.359375 963.496094 726.359375 963.496094 726.359375 Z M 963.496094 726.359375 " fill-opacity="1" fill-rule="evenodd"/></g><g clip-path="url(#h4727aec259)"><path fill="#4CC9F0" d="M 969.171875 726.175781 L 971.894531 730.417969 L 967.753906 727.761719 L 965.554688 744.875 L 963.359375 727.761719 L 959.21875 730.417969 L 961.941406 726.175781 L 952.371094 724.082031 L 961.941406 721.988281 L 959.21875 717.746094 L 963.464844 720.464844 L 965.554688 710.894531 L 967.648438 720.464844 L 971.894531 717.746094 L 969.171875 721.988281 L 978.742188 724.082031 Z M 969.171875 726.175781 " fill-opacity="1" fill-rule="nonzero"/></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(228.069388, 799.878007)"><g><path d="M 71.546875 -16.390625 L 35.921875 -16.390625 L 30.5 0 L 1.140625 0 L 37.765625 -100.484375 L 69.984375 -100.484375 L 106.46875 0 L 76.96875 0 Z M 64.5625 -37.765625 L 53.734375 -70.265625 L 43.046875 -37.765625 Z M 64.5625 -37.765625 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(329.269151, 799.878007)"><g><path d="M 45.890625 1 C 34.203125 1 24.601562 -1.773438 17.09375 -7.328125 C 9.59375 -12.890625 5.554688 -20.851562 4.984375 -31.21875 L 34.78125 -31.21875 C 35.0625 -27.695312 36.101562 -25.128906 37.90625 -23.515625 C 39.71875 -21.898438 42.046875 -21.09375 44.890625 -21.09375 C 47.460938 -21.09375 49.578125 -21.734375 51.234375 -23.015625 C 52.898438 -24.296875 53.734375 -26.078125 53.734375 -28.359375 C 53.734375 -31.304688 52.351562 -33.585938 49.59375 -35.203125 C 46.84375 -36.816406 42.378906 -38.625 36.203125 -40.625 C 29.648438 -42.8125 24.351562 -44.925781 20.3125 -46.96875 C 16.269531 -49.007812 12.753906 -52 9.765625 -55.9375 C 6.773438 -59.882812 5.28125 -65.039062 5.28125 -71.40625 C 5.28125 -77.863281 6.894531 -83.394531 10.125 -88 C 13.351562 -92.613281 17.816406 -96.109375 23.515625 -98.484375 C 29.210938 -100.859375 35.675781 -102.046875 42.90625 -102.046875 C 54.59375 -102.046875 63.925781 -99.3125 70.90625 -93.84375 C 77.894531 -88.382812 81.625 -80.71875 82.09375 -70.84375 L 51.734375 -70.84375 C 51.640625 -73.882812 50.710938 -76.160156 48.953125 -77.671875 C 47.203125 -79.191406 44.945312 -79.953125 42.1875 -79.953125 C 40.09375 -79.953125 38.378906 -79.332031 37.046875 -78.09375 C 35.722656 -76.863281 35.0625 -75.109375 35.0625 -72.828125 C 35.0625 -70.929688 35.796875 -69.289062 37.265625 -67.90625 C 38.742188 -66.53125 40.570312 -65.34375 42.75 -64.34375 C 44.9375 -63.351562 48.171875 -62.097656 52.453125 -60.578125 C 58.816406 -58.390625 64.066406 -56.226562 68.203125 -54.09375 C 72.335938 -51.957031 75.898438 -48.960938 78.890625 -45.109375 C 81.878906 -41.265625 83.375 -36.394531 83.375 -30.5 C 83.375 -24.507812 81.878906 -19.140625 78.890625 -14.390625 C 75.898438 -9.640625 71.578125 -5.882812 65.921875 -3.125 C 60.265625 -0.375 53.585938 1 45.890625 1 Z M 45.890625 1 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(411.226683, 799.878007)"><g><path d="M 83.671875 -100.484375 L 83.671875 -78.25 L 56.875 -78.25 L 56.875 0 L 28.9375 0 L 28.9375 -78.25 L 2.421875 -78.25 L 2.421875 -100.484375 Z M 83.671875 -100.484375 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(490.903647, 799.878007)"><g><path d="M 58.859375 0 L 38.90625 -37.0625 L 35.921875 -37.0625 L 35.921875 0 L 7.984375 0 L 7.984375 -100.484375 L 52.03125 -100.484375 C 60.101562 -100.484375 66.941406 -99.082031 72.546875 -96.28125 C 78.148438 -93.476562 82.378906 -89.628906 85.234375 -84.734375 C 88.085938 -79.835938 89.515625 -74.347656 89.515625 -68.265625 C 89.515625 -61.429688 87.632812 -55.421875 83.875 -50.234375 C 80.125 -45.054688 74.640625 -41.378906 67.421875 -39.203125 L 90.078125 0 Z M 35.921875 -56.15625 L 49.75 -56.15625 C 53.539062 -56.15625 56.382812 -57.054688 58.28125 -58.859375 C 60.1875 -60.671875 61.140625 -63.285156 61.140625 -66.703125 C 61.140625 -69.929688 60.164062 -72.472656 58.21875 -74.328125 C 56.269531 -76.179688 53.445312 -77.109375 49.75 -77.109375 L 35.921875 -77.109375 Z M 35.921875 -56.15625 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(578.705115, 799.878007)"><g><path d="M 56.15625 1 C 46.75 1 38.101562 -1.207031 30.21875 -5.625 C 22.332031 -10.039062 16.082031 -16.171875 11.46875 -24.015625 C 6.863281 -31.859375 4.5625 -40.71875 4.5625 -50.59375 C 4.5625 -60.476562 6.863281 -69.335938 11.46875 -77.171875 C 16.082031 -85.015625 22.332031 -91.117188 30.21875 -95.484375 C 38.101562 -99.859375 46.75 -102.046875 56.15625 -102.046875 C 65.65625 -102.046875 74.320312 -99.859375 82.15625 -95.484375 C 90 -91.117188 96.203125 -85.015625 100.765625 -77.171875 C 105.328125 -69.335938 107.609375 -60.476562 107.609375 -50.59375 C 107.609375 -40.71875 105.328125 -31.859375 100.765625 -24.015625 C 96.203125 -16.171875 89.976562 -10.039062 82.09375 -5.625 C 74.207031 -1.207031 65.5625 1 56.15625 1 Z M 56.15625 -24.9375 C 63.28125 -24.9375 68.910156 -27.265625 73.046875 -31.921875 C 77.179688 -36.578125 79.25 -42.800781 79.25 -50.59375 C 79.25 -58.582031 77.179688 -64.878906 73.046875 -69.484375 C 68.910156 -74.085938 63.28125 -76.390625 56.15625 -76.390625 C 48.9375 -76.390625 43.28125 -74.085938 39.1875 -69.484375 C 35.101562 -64.878906 33.0625 -58.582031 33.0625 -50.59375 C 33.0625 -42.707031 35.101562 -36.457031 39.1875 -31.84375 C 43.28125 -27.238281 48.9375 -24.9375 56.15625 -24.9375 Z M 56.15625 -24.9375 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(684.466001, 799.878007)"><g><path d="M 45.890625 1 C 34.203125 1 24.601562 -1.773438 17.09375 -7.328125 C 9.59375 -12.890625 5.554688 -20.851562 4.984375 -31.21875 L 34.78125 -31.21875 C 35.0625 -27.695312 36.101562 -25.128906 37.90625 -23.515625 C 39.71875 -21.898438 42.046875 -21.09375 44.890625 -21.09375 C 47.460938 -21.09375 49.578125 -21.734375 51.234375 -23.015625 C 52.898438 -24.296875 53.734375 -26.078125 53.734375 -28.359375 C 53.734375 -31.304688 52.351562 -33.585938 49.59375 -35.203125 C 46.84375 -36.816406 42.378906 -38.625 36.203125 -40.625 C 29.648438 -42.8125 24.351562 -44.925781 20.3125 -46.96875 C 16.269531 -49.007812 12.753906 -52 9.765625 -55.9375 C 6.773438 -59.882812 5.28125 -65.039062 5.28125 -71.40625 C 5.28125 -77.863281 6.894531 -83.394531 10.125 -88 C 13.351562 -92.613281 17.816406 -96.109375 23.515625 -98.484375 C 29.210938 -100.859375 35.675781 -102.046875 42.90625 -102.046875 C 54.59375 -102.046875 63.925781 -99.3125 70.90625 -93.84375 C 77.894531 -88.382812 81.625 -80.71875 82.09375 -70.84375 L 51.734375 -70.84375 C 51.640625 -73.882812 50.710938 -76.160156 48.953125 -77.671875 C 47.203125 -79.191406 44.945312 -79.953125 42.1875 -79.953125 C 40.09375 -79.953125 38.378906 -79.332031 37.046875 -78.09375 C 35.722656 -76.863281 35.0625 -75.109375 35.0625 -72.828125 C 35.0625 -70.929688 35.796875 -69.289062 37.265625 -67.90625 C 38.742188 -66.53125 40.570312 -65.34375 42.75 -64.34375 C 44.9375 -63.351562 48.171875 -62.097656 52.453125 -60.578125 C 58.816406 -58.390625 64.066406 -56.226562 68.203125 -54.09375 C 72.335938 -51.957031 75.898438 -48.960938 78.890625 -45.109375 C 81.878906 -41.265625 83.375 -36.394531 83.375 -30.5 C 83.375 -24.507812 81.878906 -19.140625 78.890625 -14.390625 C 75.898438 -9.640625 71.578125 -5.882812 65.921875 -3.125 C 60.265625 -0.375 53.585938 1 45.890625 1 Z M 45.890625 1 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(766.423543, 799.878007)"><g><path d="M 105.765625 -100.484375 L 71.125 0 L 35.34375 0 L 0.5625 -100.484375 L 30.5 -100.484375 L 53.3125 -27.9375 L 75.96875 -100.484375 Z M 105.765625 -100.484375 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(866.483396, 799.878007)"><g/></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(887.293376, 799.878007)"><g/></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(908.103357, 799.878007)"><g/></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(928.913337, 799.878007)"><g/></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(949.723317, 799.878007)"><g/></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(970.534172, 799.878007)"><g><path d="M 35.921875 -21.375 L 67.125 -21.375 L 67.125 0 L 7.984375 0 L 7.984375 -100.484375 L 35.921875 -100.484375 Z M 35.921875 -21.375 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(1034.104677, 799.878007)"><g><path d="M 47.75 -100.484375 C 58.289062 -100.484375 67.53125 -98.367188 75.46875 -94.140625 C 83.40625 -89.910156 89.507812 -83.992188 93.78125 -76.390625 C 98.0625 -68.796875 100.203125 -60.101562 100.203125 -50.3125 C 100.203125 -40.625 98.039062 -31.976562 93.71875 -24.375 C 89.394531 -16.769531 83.265625 -10.804688 75.328125 -6.484375 C 67.390625 -2.160156 58.195312 0 47.75 0 L 7.984375 0 L 7.984375 -100.484375 Z M 45.609375 -24.65625 C 53.785156 -24.65625 60.195312 -26.890625 64.84375 -31.359375 C 69.5 -35.828125 71.828125 -42.144531 71.828125 -50.3125 C 71.828125 -58.582031 69.5 -64.972656 64.84375 -69.484375 C 60.195312 -73.992188 53.785156 -76.25 45.609375 -76.25 L 35.921875 -76.25 L 35.921875 -24.65625 Z M 45.609375 -24.65625 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(1132.45374, 799.878007)"><g><path d="M 56.15625 1 C 46.75 1 38.101562 -1.207031 30.21875 -5.625 C 22.332031 -10.039062 16.082031 -16.171875 11.46875 -24.015625 C 6.863281 -31.859375 4.5625 -40.71875 4.5625 -50.59375 C 4.5625 -60.476562 6.863281 -69.335938 11.46875 -77.171875 C 16.082031 -85.015625 22.332031 -91.117188 30.21875 -95.484375 C 38.101562 -99.859375 46.75 -102.046875 56.15625 -102.046875 C 65.65625 -102.046875 74.320312 -99.859375 82.15625 -95.484375 C 90 -91.117188 96.203125 -85.015625 100.765625 -77.171875 C 105.328125 -69.335938 107.609375 -60.476562 107.609375 -50.59375 C 107.609375 -40.71875 105.328125 -31.859375 100.765625 -24.015625 C 96.203125 -16.171875 89.976562 -10.039062 82.09375 -5.625 C 74.207031 -1.207031 65.5625 1 56.15625 1 Z M 56.15625 -24.9375 C 63.28125 -24.9375 68.910156 -27.265625 73.046875 -31.921875 C 77.179688 -36.578125 79.25 -42.800781 79.25 -50.59375 C 79.25 -58.582031 77.179688 -64.878906 73.046875 -69.484375 C 68.910156 -74.085938 63.28125 -76.390625 56.15625 -76.390625 C 48.9375 -76.390625 43.28125 -74.085938 39.1875 -69.484375 C 35.101562 -64.878906 33.0625 -58.582031 33.0625 -50.59375 C 33.0625 -42.707031 35.101562 -36.457031 39.1875 -31.84375 C 43.28125 -27.238281 48.9375 -24.9375 56.15625 -24.9375 Z M 56.15625 -24.9375 "/></g></g></g></svg></a>
+<div style="display:flex;align-items:center;justify-content:center;gap:8px 32px;flex-wrap:wrap">
+<nav aria-label="Principal" style="display:flex;align-items:center;justify-content:center;gap:4px 22px;flex-wrap:wrap">
+<a class="nl" href="em-breve.html#curiosidade">Curiosidade do Dia</a>
+<a class="nl" href="em-breve.html#newsletter">Newsletter / Notícias</a>
+<a class="nl" href="modelos-astronomicos.html" aria-current="page">Modelos Astronômicos</a>
+<a class="nl" href="em-breve.html#trilhas">Trilhas &amp; Astrofísica</a>
+<a class="nl" href="em-breve.html#simuladores">Simuladores &amp; Prática</a>
+<a class="nl" href="em-breve.html#ceu">Céu &amp; Glossário</a>
+</nav>
+</div>
+</div>
+</header>
 <a class="skip" href="#expos">Pular para o conteúdo</a>
 <div class="wrap">
   <header class="top">
@@ -288,6 +310,17 @@ body:not([data-view="midias"]) #media{display:none}
     <p>Projeto desenvolvido por Osvaldo Bezerra. É proibida a cópia, reprodução ou uso não autorizado.</p>
   </div>
 </div>
+<footer class="sitefoot" style="border-top:1px solid rgba(76,201,240,0.2);background:linear-gradient(180deg,rgba(27,38,59,0.45),#10002B)">
+<div style="max-width:1280px;margin:0 auto;padding:56px 40px 40px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
+<div style="display:flex;flex-direction:column;gap:14px;max-width:380px">
+<div style="display:flex;align-items:center"><svg viewBox="222 690 1030 120" role="img" aria-label="Astrosvaldo" style="display:block;height:32px;width:auto" xmlns="http://www.w3.org/2000/svg"><defs><g/><clipPath id="f783b3c3e50"><path d="M 839.75 697.65625 L 975.5 697.65625 L 975.5 802.65625 L 839.75 802.65625 Z M 839.75 697.65625 " clip-rule="nonzero"/></clipPath><clipPath id="f4727aec259"><path d="M 952.371094 710.863281 L 978.621094 710.863281 L 978.621094 744.613281 L 952.371094 744.613281 Z M 952.371094 710.863281 " clip-rule="nonzero"/></clipPath></defs><g clip-path="url(#f783b3c3e50)"><path fill="#F8F9FA" d="M 963.496094 726.359375 L 904.597656 796.65625 L 958.066406 796.65625 L 939.207031 764.207031 L 963.527344 726.390625 C 964.574219 727.34375 964.734375 729.089844 965.972656 733.597656 C 968.386719 724.804688 966.671875 726.519531 975.464844 724.105469 C 966.671875 721.691406 968.386719 723.375 965.972656 714.613281 C 963.558594 723.375 965.242188 721.691406 956.449219 724.105469 C 960.605469 725.25 962.417969 725.46875 963.433594 726.296875 L 923.394531 736.964844 L 907.804688 741.125 L 905.457031 741.757812 L 907.421875 740.457031 L 920.503906 731.980469 L 900.566406 697.65625 L 843.0625 796.65625 L 839.761719 802.339844 L 849.699219 796.65625 L 866.71875 786.910156 L 963.464844 726.328125 C 963.496094 726.359375 963.496094 726.359375 963.496094 726.359375 Z M 963.496094 726.359375 " fill-opacity="1" fill-rule="evenodd"/></g><g clip-path="url(#f4727aec259)"><path fill="#4CC9F0" d="M 969.171875 726.175781 L 971.894531 730.417969 L 967.753906 727.761719 L 965.554688 744.875 L 963.359375 727.761719 L 959.21875 730.417969 L 961.941406 726.175781 L 952.371094 724.082031 L 961.941406 721.988281 L 959.21875 717.746094 L 963.464844 720.464844 L 965.554688 710.894531 L 967.648438 720.464844 L 971.894531 717.746094 L 969.171875 721.988281 L 978.742188 724.082031 Z M 969.171875 726.175781 " fill-opacity="1" fill-rule="nonzero"/></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(228.069388, 799.878007)"><g><path d="M 71.546875 -16.390625 L 35.921875 -16.390625 L 30.5 0 L 1.140625 0 L 37.765625 -100.484375 L 69.984375 -100.484375 L 106.46875 0 L 76.96875 0 Z M 64.5625 -37.765625 L 53.734375 -70.265625 L 43.046875 -37.765625 Z M 64.5625 -37.765625 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(329.269151, 799.878007)"><g><path d="M 45.890625 1 C 34.203125 1 24.601562 -1.773438 17.09375 -7.328125 C 9.59375 -12.890625 5.554688 -20.851562 4.984375 -31.21875 L 34.78125 -31.21875 C 35.0625 -27.695312 36.101562 -25.128906 37.90625 -23.515625 C 39.71875 -21.898438 42.046875 -21.09375 44.890625 -21.09375 C 47.460938 -21.09375 49.578125 -21.734375 51.234375 -23.015625 C 52.898438 -24.296875 53.734375 -26.078125 53.734375 -28.359375 C 53.734375 -31.304688 52.351562 -33.585938 49.59375 -35.203125 C 46.84375 -36.816406 42.378906 -38.625 36.203125 -40.625 C 29.648438 -42.8125 24.351562 -44.925781 20.3125 -46.96875 C 16.269531 -49.007812 12.753906 -52 9.765625 -55.9375 C 6.773438 -59.882812 5.28125 -65.039062 5.28125 -71.40625 C 5.28125 -77.863281 6.894531 -83.394531 10.125 -88 C 13.351562 -92.613281 17.816406 -96.109375 23.515625 -98.484375 C 29.210938 -100.859375 35.675781 -102.046875 42.90625 -102.046875 C 54.59375 -102.046875 63.925781 -99.3125 70.90625 -93.84375 C 77.894531 -88.382812 81.625 -80.71875 82.09375 -70.84375 L 51.734375 -70.84375 C 51.640625 -73.882812 50.710938 -76.160156 48.953125 -77.671875 C 47.203125 -79.191406 44.945312 -79.953125 42.1875 -79.953125 C 40.09375 -79.953125 38.378906 -79.332031 37.046875 -78.09375 C 35.722656 -76.863281 35.0625 -75.109375 35.0625 -72.828125 C 35.0625 -70.929688 35.796875 -69.289062 37.265625 -67.90625 C 38.742188 -66.53125 40.570312 -65.34375 42.75 -64.34375 C 44.9375 -63.351562 48.171875 -62.097656 52.453125 -60.578125 C 58.816406 -58.390625 64.066406 -56.226562 68.203125 -54.09375 C 72.335938 -51.957031 75.898438 -48.960938 78.890625 -45.109375 C 81.878906 -41.265625 83.375 -36.394531 83.375 -30.5 C 83.375 -24.507812 81.878906 -19.140625 78.890625 -14.390625 C 75.898438 -9.640625 71.578125 -5.882812 65.921875 -3.125 C 60.265625 -0.375 53.585938 1 45.890625 1 Z M 45.890625 1 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(411.226683, 799.878007)"><g><path d="M 83.671875 -100.484375 L 83.671875 -78.25 L 56.875 -78.25 L 56.875 0 L 28.9375 0 L 28.9375 -78.25 L 2.421875 -78.25 L 2.421875 -100.484375 Z M 83.671875 -100.484375 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(490.903647, 799.878007)"><g><path d="M 58.859375 0 L 38.90625 -37.0625 L 35.921875 -37.0625 L 35.921875 0 L 7.984375 0 L 7.984375 -100.484375 L 52.03125 -100.484375 C 60.101562 -100.484375 66.941406 -99.082031 72.546875 -96.28125 C 78.148438 -93.476562 82.378906 -89.628906 85.234375 -84.734375 C 88.085938 -79.835938 89.515625 -74.347656 89.515625 -68.265625 C 89.515625 -61.429688 87.632812 -55.421875 83.875 -50.234375 C 80.125 -45.054688 74.640625 -41.378906 67.421875 -39.203125 L 90.078125 0 Z M 35.921875 -56.15625 L 49.75 -56.15625 C 53.539062 -56.15625 56.382812 -57.054688 58.28125 -58.859375 C 60.1875 -60.671875 61.140625 -63.285156 61.140625 -66.703125 C 61.140625 -69.929688 60.164062 -72.472656 58.21875 -74.328125 C 56.269531 -76.179688 53.445312 -77.109375 49.75 -77.109375 L 35.921875 -77.109375 Z M 35.921875 -56.15625 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(578.705115, 799.878007)"><g><path d="M 56.15625 1 C 46.75 1 38.101562 -1.207031 30.21875 -5.625 C 22.332031 -10.039062 16.082031 -16.171875 11.46875 -24.015625 C 6.863281 -31.859375 4.5625 -40.71875 4.5625 -50.59375 C 4.5625 -60.476562 6.863281 -69.335938 11.46875 -77.171875 C 16.082031 -85.015625 22.332031 -91.117188 30.21875 -95.484375 C 38.101562 -99.859375 46.75 -102.046875 56.15625 -102.046875 C 65.65625 -102.046875 74.320312 -99.859375 82.15625 -95.484375 C 90 -91.117188 96.203125 -85.015625 100.765625 -77.171875 C 105.328125 -69.335938 107.609375 -60.476562 107.609375 -50.59375 C 107.609375 -40.71875 105.328125 -31.859375 100.765625 -24.015625 C 96.203125 -16.171875 89.976562 -10.039062 82.09375 -5.625 C 74.207031 -1.207031 65.5625 1 56.15625 1 Z M 56.15625 -24.9375 C 63.28125 -24.9375 68.910156 -27.265625 73.046875 -31.921875 C 77.179688 -36.578125 79.25 -42.800781 79.25 -50.59375 C 79.25 -58.582031 77.179688 -64.878906 73.046875 -69.484375 C 68.910156 -74.085938 63.28125 -76.390625 56.15625 -76.390625 C 48.9375 -76.390625 43.28125 -74.085938 39.1875 -69.484375 C 35.101562 -64.878906 33.0625 -58.582031 33.0625 -50.59375 C 33.0625 -42.707031 35.101562 -36.457031 39.1875 -31.84375 C 43.28125 -27.238281 48.9375 -24.9375 56.15625 -24.9375 Z M 56.15625 -24.9375 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(684.466001, 799.878007)"><g><path d="M 45.890625 1 C 34.203125 1 24.601562 -1.773438 17.09375 -7.328125 C 9.59375 -12.890625 5.554688 -20.851562 4.984375 -31.21875 L 34.78125 -31.21875 C 35.0625 -27.695312 36.101562 -25.128906 37.90625 -23.515625 C 39.71875 -21.898438 42.046875 -21.09375 44.890625 -21.09375 C 47.460938 -21.09375 49.578125 -21.734375 51.234375 -23.015625 C 52.898438 -24.296875 53.734375 -26.078125 53.734375 -28.359375 C 53.734375 -31.304688 52.351562 -33.585938 49.59375 -35.203125 C 46.84375 -36.816406 42.378906 -38.625 36.203125 -40.625 C 29.648438 -42.8125 24.351562 -44.925781 20.3125 -46.96875 C 16.269531 -49.007812 12.753906 -52 9.765625 -55.9375 C 6.773438 -59.882812 5.28125 -65.039062 5.28125 -71.40625 C 5.28125 -77.863281 6.894531 -83.394531 10.125 -88 C 13.351562 -92.613281 17.816406 -96.109375 23.515625 -98.484375 C 29.210938 -100.859375 35.675781 -102.046875 42.90625 -102.046875 C 54.59375 -102.046875 63.925781 -99.3125 70.90625 -93.84375 C 77.894531 -88.382812 81.625 -80.71875 82.09375 -70.84375 L 51.734375 -70.84375 C 51.640625 -73.882812 50.710938 -76.160156 48.953125 -77.671875 C 47.203125 -79.191406 44.945312 -79.953125 42.1875 -79.953125 C 40.09375 -79.953125 38.378906 -79.332031 37.046875 -78.09375 C 35.722656 -76.863281 35.0625 -75.109375 35.0625 -72.828125 C 35.0625 -70.929688 35.796875 -69.289062 37.265625 -67.90625 C 38.742188 -66.53125 40.570312 -65.34375 42.75 -64.34375 C 44.9375 -63.351562 48.171875 -62.097656 52.453125 -60.578125 C 58.816406 -58.390625 64.066406 -56.226562 68.203125 -54.09375 C 72.335938 -51.957031 75.898438 -48.960938 78.890625 -45.109375 C 81.878906 -41.265625 83.375 -36.394531 83.375 -30.5 C 83.375 -24.507812 81.878906 -19.140625 78.890625 -14.390625 C 75.898438 -9.640625 71.578125 -5.882812 65.921875 -3.125 C 60.265625 -0.375 53.585938 1 45.890625 1 Z M 45.890625 1 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(766.423543, 799.878007)"><g><path d="M 105.765625 -100.484375 L 71.125 0 L 35.34375 0 L 0.5625 -100.484375 L 30.5 -100.484375 L 53.3125 -27.9375 L 75.96875 -100.484375 Z M 105.765625 -100.484375 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(866.483396, 799.878007)"><g/></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(887.293376, 799.878007)"><g/></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(908.103357, 799.878007)"><g/></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(928.913337, 799.878007)"><g/></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(949.723317, 799.878007)"><g/></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(970.534172, 799.878007)"><g><path d="M 35.921875 -21.375 L 67.125 -21.375 L 67.125 0 L 7.984375 0 L 7.984375 -100.484375 L 35.921875 -100.484375 Z M 35.921875 -21.375 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(1034.104677, 799.878007)"><g><path d="M 47.75 -100.484375 C 58.289062 -100.484375 67.53125 -98.367188 75.46875 -94.140625 C 83.40625 -89.910156 89.507812 -83.992188 93.78125 -76.390625 C 98.0625 -68.796875 100.203125 -60.101562 100.203125 -50.3125 C 100.203125 -40.625 98.039062 -31.976562 93.71875 -24.375 C 89.394531 -16.769531 83.265625 -10.804688 75.328125 -6.484375 C 67.390625 -2.160156 58.195312 0 47.75 0 L 7.984375 0 L 7.984375 -100.484375 Z M 45.609375 -24.65625 C 53.785156 -24.65625 60.195312 -26.890625 64.84375 -31.359375 C 69.5 -35.828125 71.828125 -42.144531 71.828125 -50.3125 C 71.828125 -58.582031 69.5 -64.972656 64.84375 -69.484375 C 60.195312 -73.992188 53.785156 -76.25 45.609375 -76.25 L 35.921875 -76.25 L 35.921875 -24.65625 Z M 45.609375 -24.65625 "/></g></g></g><g fill="#F8F9FA" fill-opacity="1"><g transform="translate(1132.45374, 799.878007)"><g><path d="M 56.15625 1 C 46.75 1 38.101562 -1.207031 30.21875 -5.625 C 22.332031 -10.039062 16.082031 -16.171875 11.46875 -24.015625 C 6.863281 -31.859375 4.5625 -40.71875 4.5625 -50.59375 C 4.5625 -60.476562 6.863281 -69.335938 11.46875 -77.171875 C 16.082031 -85.015625 22.332031 -91.117188 30.21875 -95.484375 C 38.101562 -99.859375 46.75 -102.046875 56.15625 -102.046875 C 65.65625 -102.046875 74.320312 -99.859375 82.15625 -95.484375 C 90 -91.117188 96.203125 -85.015625 100.765625 -77.171875 C 105.328125 -69.335938 107.609375 -60.476562 107.609375 -50.59375 C 107.609375 -40.71875 105.328125 -31.859375 100.765625 -24.015625 C 96.203125 -16.171875 89.976562 -10.039062 82.09375 -5.625 C 74.207031 -1.207031 65.5625 1 56.15625 1 Z M 56.15625 -24.9375 C 63.28125 -24.9375 68.910156 -27.265625 73.046875 -31.921875 C 77.179688 -36.578125 79.25 -42.800781 79.25 -50.59375 C 79.25 -58.582031 77.179688 -64.878906 73.046875 -69.484375 C 68.910156 -74.085938 63.28125 -76.390625 56.15625 -76.390625 C 48.9375 -76.390625 43.28125 -74.085938 39.1875 -69.484375 C 35.101562 -64.878906 33.0625 -58.582031 33.0625 -50.59375 C 33.0625 -42.707031 35.101562 -36.457031 39.1875 -31.84375 C 43.28125 -27.238281 48.9375 -24.9375 56.15625 -24.9375 Z M 56.15625 -24.9375 "/></g></g></g></svg></div>
+<p style="margin:0;font-size:14px;line-height:1.7;font-weight:400;text-wrap:pretty;color:rgba(248,249,250,0.72)">Astronomia explicada para mentes curiosas, em todos os níveis. Artigos, trilhas, simuladores e observação do céu, em construção.</p>
+</div>
+<nav aria-label="Rodapé" style="display:flex;flex-wrap:wrap;gap:8px 40px;align-content:flex-start">
+<div style="display:flex;flex-direction:column"><a class="fl" href="em-breve.html#curiosidade">Curiosidade do Dia</a><a class="fl" href="em-breve.html#newsletter">Newsletter / Notícias</a><a class="fl" href="modelos-astronomicos.html">Modelos Astronômicos</a></div><div style="display:flex;flex-direction:column"><a class="fl" href="em-breve.html#trilhas">Trilhas &amp; Astrofísica</a><a class="fl" href="em-breve.html#simuladores">Simuladores &amp; Prática</a><a class="fl" href="em-breve.html#ceu">Céu &amp; Glossário</a></div></nav>
+</div>
+<div style="max-width:1280px;margin:0 auto;padding:0 40px 40px;font-size:13px;font-weight:400;color:rgba(248,249,250,0.68)">© 2026 Astrosvaldo. Ilustrações estilizadas e fora de escala.</div>
+</footer>
 <noscript><p style="padding:16px">Esta página usa JavaScript para as simulações interativas.</p></noscript>
 
 <script>
@@ -510,12 +543,12 @@ const Aristoteles = {
     // Esferas cristalinas, todas com o mesmo centro (homocêntricas)
     if (s.spheres) {
       for (let k = N - 1; k >= 0; k--) {
-        ctx.fillStyle = k % 2 ? "rgba(242,181,107,0.045)" : "rgba(108,196,255,0.04)";
+        ctx.fillStyle = k % 2 ? "rgba(76,201,240,0.045)" : "rgba(108,196,255,0.04)";
         ctx.beginPath(); ctx.arc(cx, cy, radius(k) + R * 0.055, 0, TAU); ctx.fill();
-        circle(ctx, cx, cy, radius(k), "rgba(242,181,107,0.30)", 1);
+        circle(ctx, cx, cy, radius(k), "rgba(76,201,240,0.30)", 1);
       }
     } else {
-      for (let k = 0; k < N; k++) circle(ctx, cx, cy, radius(k), "rgba(242,181,107,0.15)", 1, [2, 4]);
+      for (let k = 0; k < N; k++) circle(ctx, cx, cy, radius(k), "rgba(76,201,240,0.15)", 1, [2, 4]);
     }
     // Fronteira: o mundo sublunar termina na esfera da Lua
     const rb = radius(0) - R * 0.035;
@@ -539,7 +572,7 @@ const Aristoteles = {
     if (s.legend) {
       ctx.fillStyle = "rgba(124,255,178,.95)"; ctx.fillRect(12, h - 46, 9, 9);
       label(ctx, "mundo sublunar: 4 elementos, tudo muda", 27, h - 41, "#cfe9dc", "left", 11);
-      ctx.fillStyle = "rgba(242,181,107,.95)"; ctx.fillRect(12, h - 28, 9, 9);
+      ctx.fillStyle = "rgba(76,201,240,.95)"; ctx.fillRect(12, h - 28, 9, 9);
       label(ctx, "mundo supralunar: éter, perfeito e eterno", 27, h - 23, "#f6e3c6", "left", 11);
     }
     const hh = Math.floor((s.t % 1) * 24);
@@ -613,13 +646,13 @@ const Ptolomeu = {
     const p = this.pos(s, s.t), eps = s.e * this.Rd;
 
     circle(ctx, cx, cy, k, "rgba(255,207,90,0.25)", 1, [3, 5]);                   // trajeto do Sol
-    circle(ctx, X(p.C), Y(p.C), this.Rd * k, "rgba(242,181,107,0.55)", 1.4, [6, 5]); // deferente
+    circle(ctx, X(p.C), Y(p.C), this.Rd * k, "rgba(76,201,240,0.55)", 1.4, [6, 5]); // deferente
     circle(ctx, X(p.D), Y(p.D), this.re * k, "rgba(108,196,255,0.6)", 1.3);          // epiciclo
     if (s.showTrail) drawTrail(ctx, s.trail.map((q) => [cx + q[0] * k, cy - q[1] * k, q[2]]), null, 1.8, (q) => (q[2] ? "#ff6b6b" : "#f2b56b"));
 
     const ang = Math.atan2(p.P[1], p.P[0]);
     line(ctx, cx, cy, cx + Math.cos(ang) * 2000, cy - Math.sin(ang) * 2000, "rgba(255,255,255,0.13)", 1);
-    line(ctx, X(p.C), Y(p.C), X(p.D), Y(p.D), "rgba(242,181,107,0.85)", 1.4);       // raio do deferente
+    line(ctx, X(p.C), Y(p.C), X(p.D), Y(p.D), "rgba(76,201,240,0.85)", 1.4);       // raio do deferente
     line(ctx, X(p.D), Y(p.D), X(p.P), Y(p.P), "rgba(108,196,255,0.95)", 1.4);        // raio do epiciclo
     if (s.equant && eps > 0.004) line(ctx, X(p.Q), Y(p.Q), X(p.D), Y(p.D), "rgba(124,255,178,0.75)", 1.3, [4, 4]); // direção vista do equante
 
@@ -635,7 +668,7 @@ const Ptolomeu = {
     earth(ctx, cx, cy, 8);
     sphere(ctx, X(p.P), Y(p.P), 5, s.retro ? "#ff5a4a" : "#e0603a", 2);
     label(ctx, "Marte", X(p.P) + 8, Y(p.P) + 10, "#ffb4a2", "left", 11.5);
-    label(ctx, "deferente", X(p.C) + this.Rd * k * 0.71 + 6, Y(p.C) - this.Rd * k * 0.71, "rgba(242,181,107,.95)", "left", 10.5);
+    label(ctx, "deferente", X(p.C) + this.Rd * k * 0.71 + 6, Y(p.C) - this.Rd * k * 0.71, "rgba(76,201,240,.95)", "left", 10.5);
     label(ctx, "epiciclo", X(p.D), Y(p.D) - this.re * k - 8, "rgba(108,196,255,.95)", "center", 10.5);
 
     drawSky(ctx, w, oh + 6, strip, s.sky, s.lam, s.retro, "Céu visto da Terra (longitude de Marte) · leste →");
@@ -738,7 +771,7 @@ function makeSolar(cfg) {
         circle(ctx, sx, sy, p.a * k, p === P_MARS ? "rgba(224,96,58,0.5)" : "rgba(148,170,210,0.28)", 1, [3, 4]);
       }
       // Rastro de Marte no referencial atual (laços vermelhos = retrógrado)
-      if (s.showTrail) drawTrail(ctx, s.trail.map((q) => [cx + (q.m[0] - tau * q.e[0]) * k, cy - (q.m[1] - tau * q.e[1]) * k, q.r]), null, 1.6, (q) => (q[2] ? "#ff6b6b" : "rgba(242,181,107,0.9)"));
+      if (s.showTrail) drawTrail(ctx, s.trail.map((q) => [cx + (q.m[0] - tau * q.e[0]) * k, cy - (q.m[1] - tau * q.e[1]) * k, q.r]), null, 1.6, (q) => (q[2] ? "#ff6b6b" : "rgba(76,201,240,0.9)"));
 
       const ex = X(Eh), ey = Y(Eh), mx = X(mp.P), my = Y(mp.P);
       if (s.sight) {
@@ -937,10 +970,10 @@ const Galileu = {
     if (ptol) {
       circle(ctx, cx, cy, k, "rgba(255,207,90,0.35)", 1.2, [5, 5]);
       circle(ctx, X(v.C), Y(v.C), PT_r * k, "rgba(108,196,255,0.6)", 1.3);
-      circle(ctx, cx, cy, PT_R * k, "rgba(242,181,107,0.45)", 1.2, [6, 5]);
+      circle(ctx, cx, cy, PT_R * k, "rgba(76,201,240,0.45)", 1.2, [6, 5]);
       label(ctx, "epiciclo", X(v.C), Y(v.C) - PT_r * k - 8, "rgba(108,196,255,.95)", "center", 10.5);
       label(ctx, "órbita do Sol", cx - k * 0.71 - 4, cy + k * 0.71 + 8, "rgba(255,217,138,.95)", "right", 10.5);
-      line(ctx, cx, cy, X(v.C), Y(v.C), "rgba(242,181,107,0.6)", 1.2);
+      line(ctx, cx, cy, X(v.C), Y(v.C), "rgba(76,201,240,0.6)", 1.2);
     } else {
       circle(ctx, cx, cy, P_VENUS.a * k, "rgba(243,224,181,0.4)", 1.2, [4, 4]);
       circle(ctx, cx, cy, k, "rgba(90,160,255,0.45)", 1.2, [4, 4]);
@@ -1018,7 +1051,7 @@ const Kepler = {
     const k = Math.min(w * 0.44, (h - 24) * 0.44 / b), cxe = w / 2, cye = h / 2 + 8;
     const P = (E) => [cxe + k * Math.cos(E), cye - k * b * Math.sin(E)];
     const sx = cxe + k * e, sy = cye;
-    ctx.strokeStyle = "rgba(242,181,107,0.55)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.ellipse(cxe, cye, k, k * b, 0, 0, TAU); ctx.stroke();
+    ctx.strokeStyle = "rgba(76,201,240,0.55)"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.ellipse(cxe, cye, k, k * b, 0, 0, TAU); ctx.stroke();
     line(ctx, cxe - k, cye, cxe + k, cye, "rgba(255,255,255,0.12)", 1, [4, 4]);
     // Setores varridos em tempos iguais (T/8): todos têm 1/8 da área total da elipse
     const dM = TAU / 8;
@@ -1379,7 +1412,7 @@ const Einstein = {
     // rastro (rosácea) e linhas dos periélios
     for (const ph of s.peri) { const rp = this.P / (1 + this.E), a = pr(0, 0, zf(0, 0)), b = pr(rp * Math.cos(ph), rp * Math.sin(ph), zf(rp * Math.cos(ph), rp * Math.sin(ph))); line(ctx, a[0], a[1], b[0], b[1], "rgba(255,122,122,0.45)", 1, [3, 3]); }
     ctx.lineWidth = 1.8; ctx.lineCap = "round";
-    for (let i = 1; i < s.trail.length; i++) { const q0 = s.trail[i - 1], q = s.trail[i], a = pr(q0[0], q0[1], zf(q0[0], q0[1])), b = pr(q[0], q[1], zf(q[0], q[1])); ctx.strokeStyle = `rgba(242,181,107,${0.1 + 0.8 * i / s.trail.length})`; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    for (let i = 1; i < s.trail.length; i++) { const q0 = s.trail[i - 1], q = s.trail[i], a = pr(q0[0], q0[1], zf(q0[0], q0[1])), b = pr(q[0], q[1], zf(q[0], q[1])); ctx.strokeStyle = `rgba(76,201,240,${0.1 + 0.8 * i / s.trail.length})`; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
     const c = pr(0, 0, zf(0, 0)); sun(ctx, c[0], c[1] - 3, 9);
     const t = s.trail[s.trail.length - 1];
     if (t) { const p = pr(t[0], t[1], zf(t[0], t[1])); sphere(ctx, p[0], p[1] - 3, 5, "#b9b2a8", 2); label(ctx, "Mercúrio", p[0] + 9, p[1] - 10, "#e8eef9", "left", 11); }
