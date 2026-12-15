@@ -1,6 +1,6 @@
 # Astrosvaldo
 
-Site estático de astronomia (HTML, CSS e JavaScript puros), publicado pelo GitHub Pages a partir da branch `main`. Não há dependências de execução: abrir `index.html` já basta.
+Site estático de astronomia (HTML, CSS e JavaScript puros), publicado na Vercel a partir da branch `main`. Não há dependências de execução: abrir `index.html` já basta.
 
 ## Páginas
 
@@ -40,4 +40,4 @@ Cabeçalho, rodapé, notícias, o conteúdo de Céu & Glossário e as páginas "
 Cada estrela em `constelacoes.js` é `[x, y, tamanho, nome, dx, dy, âncora]` no plano 1100×900 do canvas, com norte para cima e leste à esquerda, como no céu visto do hemisfério sul. Posições e linhas foram conferidas com catálogo estelar (d3-celestial e linhas do Stellarium); tamanho 5 para estrelas de magnitude até 3,65 e 3,6 para as demais. O texto de cada constelação indica a época do ano em que ela é bem vista ao anoitecer no Brasil.
 
 ## Endereços sem `.html`
-O GitHub Pages serve `newsletter.html` também em `/newsletter`. Os links do site já usam o endereço curto, cada página declara o endereço canônico e um pequeno script no `<head>` leva quem abrir `.html` para o endereço curto (só no domínio astrosvaldo.com.br). Páginas novas seguem o mesmo padrão. Para testar localmente use um servidor que aceite endereço sem extensão; o `python -m http.server` não aceita.
+O site é publicado na Vercel. O arquivo `vercel.json` (`cleanUrls`) serve `newsletter.html` em `/newsletter` e redireciona `/newsletter.html` para `/newsletter`. Os links do site e o `<link rel="canonical">` de cada página já usam o endereço curto. Para testar localmente use `npx vercel dev` ou um servidor que aceite endereço sem extensão; o `python -m http.server` não aceita.
