@@ -23,12 +23,12 @@ esc = html.escape
 
 # ---- Menu (única fonte do cabeçalho e do rodapé) -----------------------------
 MENU = [
-    ("curiosidade", "Curiosidade do Dia", "em-breve.html#curiosidade"),
-    ("newsletter", "Newsletter / Notícias", "newsletter.html"),
-    ("modelos", "Modelos Astronômicos", "modelos-astronomicos.html"),
-    ("trilhas", "Trilhas & Astrofísica", "em-breve.html#trilhas"),
-    ("simuladores", "Simuladores & Prática", "em-breve.html#simuladores"),
-    ("ceu", "Céu & Glossário", "ceu.html"),
+    ("curiosidade", "Curiosidade do Dia", "em-breve#curiosidade"),
+    ("newsletter", "Newsletter / Notícias", "newsletter"),
+    ("modelos", "Modelos Astronômicos", "modelos-astronomicos"),
+    ("trilhas", "Trilhas & Astrofísica", "em-breve#trilhas"),
+    ("simuladores", "Simuladores & Prática", "em-breve#simuladores"),
+    ("ceu", "Céu & Glossário", "ceu"),
 ]
 
 # arquivo -> (item do menu em destaque, o rodapé traz os créditos?)
@@ -249,7 +249,7 @@ def ceu():
 
 # ---- Em breve ----------------------------------------------------------------
 def em_breve():
-    voltar = '<a class="cta" href="./">Voltar ao início</a> <a class="cta" href="modelos-astronomicos.html">Ver os Modelos Astronômicos</a>'
+    voltar = '<a class="cta" href="./">Voltar ao início</a> <a class="cta" href="modelos-astronomicos">Ver os Modelos Astronômicos</a>'
     secoes = "".join(
         f'<section id="{i}" class="soon" aria-labelledby="t-{i}"><div class="soon-card"><p class="soon-tag">Em construção</p>'
         f'<h1 id="t-{i}" class="ff-h">{esc(t)}</h1><p>{esc(d)}</p>{voltar}</div></section>'
@@ -258,7 +258,7 @@ def em_breve():
     padrao = (
         '<section id="geral" class="soon-default"><div class="soon-card"><p class="soon-tag">Em construção</p>'
         '<h1 class="ff-h">Esta seção chega em breve</h1><p>Estamos montando o conteúdo. Enquanto isso, explore os modelos astronômicos.</p>'
-        '<a class="cta" href="modelos-astronomicos.html">Ver os Modelos Astronômicos</a></div></section>'
+        '<a class="cta" href="modelos-astronomicos">Ver os Modelos Astronômicos</a></div></section>'
     )
     return f'<main id="conteudo"><div class="soon-main">{secoes}{padrao}</div></main>'
 

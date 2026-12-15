@@ -6,7 +6,7 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado pelo GitH
 
 | Arquivo | O que é |
 |---|---|
-| `index.html` | Início: texto de abertura e a constelação do dia |
+| `index.html` (endereço `/`) | Início: texto de abertura e a constelação do dia |
 | `modelos-astronomicos.html` | A evolução dos modelos astronômicos: simulações e aba Mídias |
 | `newsletter.html` | Notícias de astronomia e astrofísica |
 | `ceu.html` | Céu & Glossário: guia de campo, constelações por direção, eventos do mês, céu indígena e glossário |
@@ -38,3 +38,6 @@ Cabeçalho, rodapé, notícias, o conteúdo de Céu & Glossário e as páginas "
 `constelacao.js` escolhe `(dias desde 1970) % 33` e desenha a figura; `?c=N` (1 a 33) força uma constelação, útil para conferir. A escolha acontece ao carregar a página.
 
 Cada estrela em `constelacoes.js` é `[x, y, tamanho, nome, dx, dy, âncora]` no plano 1100×900 do canvas, com norte para cima e leste à esquerda, como no céu visto do hemisfério sul. Posições e linhas foram conferidas com catálogo estelar (d3-celestial e linhas do Stellarium); tamanho 5 para estrelas de magnitude até 3,65 e 3,6 para as demais. O texto de cada constelação indica a época do ano em que ela é bem vista ao anoitecer no Brasil.
+
+## Endereços sem `.html`
+O GitHub Pages serve `newsletter.html` também em `/newsletter`. Os links do site já usam o endereço curto, cada página declara o endereço canônico e um pequeno script no `<head>` leva quem abrir `.html` para o endereço curto (só no domínio astrosvaldo.com.br). Páginas novas seguem o mesmo padrão. Para testar localmente use um servidor que aceite endereço sem extensão; o `python -m http.server` não aceita.
