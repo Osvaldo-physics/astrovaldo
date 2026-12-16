@@ -9,6 +9,7 @@ O que é gerado, sempre entre marcadores <!--nome:inicio--> ... <!--nome:fim-->:
   noticias                         em newsletter.html, a partir de data/noticias.json
   ceu                              em ceu.html, a partir de data/ceu.json
   em-breve                         em em-breve.html, a partir de EM_BREVE abaixo
+  sitemap.xml e robots.txt         inteiros, a partir de PAGINAS (em-breve fica de fora)
 
 O resto de cada página (hero, simulações) é escrito à mão.
 """
@@ -270,6 +271,29 @@ def trocar(texto, nome, novo):
     return padrao.sub(lambda _: f"<!--{nome}:inicio-->\n{novo}\n<!--{nome}:fim-->", texto)
 
 
+DOMINIO = "https://www.astrosvaldo.com.br"
+
+
+def url_publica(arquivo):
+    """index.html -> '/', newsletter.html -> '/newsletter' (endereço canônico, sem .html)."""
+    nome = arquivo.removesuffix(".html")
+    return "/" if nome == "index" else f"/{nome}"
+
+
+def sitemap():
+    # em-breve só reúne seções ainda vazias: fica fora, para o Google não indexar páginas sem conteúdo
+    paginas = [a for a in PAGINAS if a != "em-breve.html"]
+    linhas = "".join(f"  <url><loc>{DOMINIO}{url_publica(a)}</loc></url>\n" for a in paginas)
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + linhas + "</urlset>\n"
+    )
+
+
+def robots():
+    return f"User-agent: *\nAllow: /\n\nSitemap: {DOMINIO}/sitemap.xml\n"
+
+
 def main():
     so_conferir = "--check" in sys.argv
     desatualizadas = []
@@ -288,6 +312,12 @@ def main():
             desatualizadas.append(arquivo)
             if not so_conferir:
                 caminho.write_text(novo, encoding="utf-8")
+    for nome, texto in (("sitemap.xml", sitemap()), ("robots.txt", robots())):
+        caminho = RAIZ / nome
+        if not caminho.exists() or caminho.read_text(encoding="utf-8") != texto:
+            desatualizadas.append(nome)
+            if not so_conferir:
+                caminho.write_text(texto, encoding="utf-8")
     if so_conferir:
         if desatualizadas:
             print("fora de dia:", ", ".join(desatualizadas))

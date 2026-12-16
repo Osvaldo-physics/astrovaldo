@@ -39,5 +39,8 @@ Cabeçalho, rodapé, notícias, o conteúdo de Céu & Glossário e as páginas "
 
 Cada estrela em `constelacoes.js` é `[x, y, tamanho, nome, dx, dy, âncora]` no plano 1100×900 do canvas, com norte para cima e leste à esquerda, como no céu visto do hemisfério sul. Posições e linhas foram conferidas com catálogo estelar (d3-celestial e linhas do Stellarium); tamanho 5 para estrelas de magnitude até 3,65 e 3,6 para as demais. O texto de cada constelação indica a época do ano em que ela é bem vista ao anoitecer no Brasil.
 
+## Sitemap e robots
+`sitemap.xml` e `robots.txt` são gerados por `tools/build_site.py` a partir da lista de páginas, então não se editam à mão. Ao criar uma página nova, acrescente-a em `PAGINAS` e rode o gerador. `em-breve` fica fora do sitemap enquanto só tiver seções vazias.
+
 ## Endereços sem `.html`
 O site é publicado na Vercel. O arquivo `vercel.json` (`cleanUrls`) serve `newsletter.html` em `/newsletter` e redireciona `/newsletter.html` para `/newsletter`. Os links do site e o `<link rel="canonical">` de cada página já usam o endereço curto. Para testar localmente use `npx vercel dev` ou um servidor que aceite endereço sem extensão; o `python -m http.server` não aceita.
