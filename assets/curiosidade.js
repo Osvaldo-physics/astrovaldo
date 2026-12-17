@@ -93,11 +93,16 @@
     secao.hidden = false;
   }
 
-  function compartilhar(it) {
+  function compartilhar(it, hoje) {
     var btn = document.getElementById('cur-compartilhar');
     var aviso = document.getElementById('cur-aviso');
     var msg = it.texto + '\n\nCuriosidade do Dia · Astrosvaldo\n' + location.origin + location.pathname;
     btn.hidden = false;
+    /* Com suporte, abre a janela que gera a imagem; sem suporte, segue compartilhando o texto. */
+    if (window.AstroCompartilhar && AstroCompartilhar.funciona) {
+      btn.onclick = function () { AstroCompartilhar.abrir(it.texto, hoje); };
+      return;
+    }
     btn.onclick = function () {
       if (navigator.share) {
         navigator.share({ title: 'Curiosidade do Dia · Astrosvaldo', text: msg }).catch(function () {});
@@ -117,7 +122,7 @@
       var it = noDia(dados, dia);
       mostraHoje(it, hoje);
       mostraAnteriores(dados, dia, hoje);
-      compartilhar(it);
+      compartilhar(it, hoje);
     })
     .catch(function () { /* mantém a curiosidade que já veio na página */ });
 })();

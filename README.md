@@ -21,6 +21,8 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado na Vercel
   - `constelacoes.js`: dados das 33 constelações. `constelacao.js`: sorteio do dia e animação do canvas.
   - `curiosidade.js`: escolhe a curiosidade pela data do aparelho (dia a dia, em ciclo de 310) e monta "Dias anteriores" e o botão Compartilhar.
   - `modelos.js`: simulações e aba Mídias.
+  - `compartilhar.js/css`: janela "Compartilhar" da Curiosidade do Dia. Desenha o card (Stories 9:16, Feed 4:5 ou Quadrado 1:1) num `<canvas>` no navegador, com a fase da Lua do dia, e oferece compartilhar, baixar o PNG ou copiar o texto. Margens, letras e posição da Lua de cada formato ficam no bloco `FORMATOS`, no começo do arquivo.
+  - `lua/00.webp` a `29.webp`: as 30 fases da Lua usadas no card (cada visita baixa só uma). Renderizadas com a textura e o relevo do CGI Moon Kit, da NASA (Scientific Visualization Studio, dados LRO): https://svs.gsfc.nasa.gov/4720/
 - `data/curiosidades.json`: `inicio` (data da primeira), `ordem` (índices já embaralhados, fixos) e `itens` (`n`, `texto`, `marca` opcional, `links` opcional: trechos do texto que viram link de fonte). Para ampliar, acrescente itens no fim de `itens` e de `ordem`; mudar `ordem` ou `inicio` muda a curiosidade de todos os dias.
 - `data/noticias.json`: o texto das notícias (campos `chip`, `h`, `p`, `label`, `note`, `src`, `u`).
 - `data/atlas.json`: as 33 constelações do atlas (nome, sigla, nota, link da foto). `assets/atlas/` guarda as fotos (`<slug>-clean.webp` sem desenho, `<slug>-lines.webp` com desenho) e o `<slug>.svg` com os nomes das estrelas; `assets/ceu.js` troca a foto e liga/desliga o desenho.
