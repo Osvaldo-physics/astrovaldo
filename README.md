@@ -11,7 +11,7 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado na Vercel
 | `curiosidade.html` | Curiosidade do Dia: uma das 310 curiosidades por dia, na ordem sorteada de `data/curiosidades.json` |
 | `newsletter.html` | Notícias de astronomia e astrofísica |
 | `ceu.html` | Céu & Glossário: guia de campo, constelações por direção, eventos do mês, céu indígena e glossário |
-| `em-breve.html` | Seções ainda em construção (`#trilhas`, `#simuladores`) |
+| `em-breve.html` | Seções ainda em construção (`#trilhas`, `#simuladores`). Oculta por enquanto: fora do menu (`OCULTOS` em `tools/build_site.py`) e redirecionada para `/` em `vercel.json` |
 
 ## Pastas
 

@@ -61,26 +61,31 @@ const dust = [];
 for (let i = 0; i < 315; i++) dust.push({ x: rand() * W, y: rand() * H, r: 0.3 + rand() * 0.9, ph: rand() * 6.283, z: 0.2 + rand() });
 let lastDraw = 0, hover = false, changeAt = 0, px = BASEX, py = BASEY, cx = BASEX, cy = BASEY, kh = 0, ks = 0, estouroAte = 0, calmaAte = 0, last = 0, dpr = 1, visible = true;
 const toWorld = function (e) { const r = canvas.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * W; py = (e.clientY - r.top) / r.height * H; };
-/* O toque não tem "passar por cima": no celular só o clique conta, para a rolagem não disparar o efeito.
+/* O toque não tem "passar por cima": no celular quem age é o estouro, logo ao encostar o dedo.
    Depois de um estouro, o mouse espera a figura se refazer antes de voltar a dispersá-la. */
 const onEnter = function (e) { if (e.pointerType === 'touch' || performance.now() < calmaAte) return; toWorld(e); if (!hover) { hover = true; changeAt = performance.now(); } };
 const onLeave = function () { if (hover) { hover = false; changeAt = performance.now(); } };
 const host = canvas.parentNode;
-/* Clique ou toque: tudo é lançado para longe do ponto tocado e depois volta ao lugar. */
+/* Clique ou toque: tudo é lançado para longe do ponto tocado e depois volta ao lugar.
+   Usa pointerdown porque o navegador cancela o click quando o dedo escorrega um pouco.
+   Com "Reduzir movimento" ligado o estouro continua (é a pessoa que o pede), só que mais curto. */
+const FORCA = reduce ? 0.5 : 1;
 const estoura = function (e) {
 const agora = performance.now();
 toWorld(e); cx = px; cy = py;
 hover = false; estouroAte = agora + 850; calmaAte = agora + 2600; changeAt = estouroAte;
-if (reduce) return;
 const lanca = function (o, x, y, forca) {
 const a = Math.atan2(y - py, x - px) + (Math.random() - 0.5) * 1.1;
-const v = forca * (0.35 + Math.random()) * (0.6 + 0.4 * Math.exp(-Math.hypot(x - px, y - py) / 260));
+const v = FORCA * forca * (0.35 + Math.random()) * (0.6 + 0.4 * Math.exp(-Math.hypot(x - px, y - py) / 260));
 o.vx += Math.cos(a) * v; o.vy += Math.sin(a) * v;
 };
 for (let i = 0; i < P.length; i++) lanca(P[i], P[i].x, P[i].y, 1150);
 for (let i = 0; i < stars.length; i++) lanca(stars[i], stars[i].x + stars[i].ox, stars[i].y + stars[i].oy, 620);
 };
-host.addEventListener('click', estoura);
+let ultimo = -1e4;
+host.addEventListener('pointerdown', function (e) { if (e.button > 0 || e.isPrimary === false) return; ultimo = performance.now(); estoura(e); });
+/* Reserva para navegadores ou leitores de tela que só enviam o click. */
+host.addEventListener('click', function (e) { if (performance.now() - ultimo > 1000) { ultimo = performance.now(); estoura(e); } });
 host.addEventListener('pointerenter', onEnter);
 host.addEventListener('pointermove', onEnter);
 host.addEventListener('pointerleave', onLeave);
@@ -104,7 +109,9 @@ if (!visible || document.hidden) { last = now; return; }
 const estouro = now < estouroAte, desfeita = hover || estouro;
 if (!desfeita && now > calmaAte && kh < 0.02 && now - lastDraw < 32) return;
 lastDraw = now;
-const dt = Math.min(0.033, Math.max(0.001, (now - (last || now)) / 1000)); last = now;
+/* Em aparelho lento os quadros demoram: a física anda em vários passos curtos para o movimento ter o mesmo alcance. */
+const dt = Math.min(0.2, Math.max(0.001, (now - (last || now)) / 1000)); last = now;
+const passos = Math.ceil(dt / 0.033), h = dt / passos;
 const t = now / 1000;
 if (!canvas.width) return;
 const sc = canvas.width / W;
@@ -137,9 +144,11 @@ ctx.globalCompositeOperation = 'lighter';
 const sa = 1 - ks;
 for (let i = 0; i < stars.length; i++) {
 const s = stars[i]; const pulse = 1 + 0.12 * Math.sin(t * 1.6 + i * 1.7);
-if (estouro) { const q = Math.exp(-2.6 * dt); s.vx *= q; s.vy *= q; }
-else { s.vx += (-s.ox * 22 - s.vx * 8) * dt; s.vy += (-s.oy * 22 - s.vy * 8) * dt; }
-s.ox += s.vx * dt; s.oy += s.vy * dt;
+for (let n = 0; n < passos; n++) {
+if (estouro) { const q = Math.exp(-2.6 * h); s.vx *= q; s.vy *= q; }
+else { s.vx += (-s.ox * 22 - s.vx * 8) * h; s.vy += (-s.oy * 22 - s.vy * 8) * h; }
+s.ox += s.vx * h; s.oy += s.vy * h;
+}
 const sx = s.x + s.ox, sy = s.y + s.oy;
 ctx.globalAlpha = 0.85 * sa; const gs = s.r * 9 * pulse; ctx.drawImage(sprites[1], sx - gs, sy - gs, gs * 2, gs * 2);
 ctx.globalAlpha = sa; const cs = s.r * 4; ctx.drawImage(sprites[0], sx - cs, sy - cs, cs * 2, cs * 2);
@@ -150,7 +159,7 @@ for (let i = 0; i < P.length; i++) {
 const p = P[i];
 if (!reduce && p.mode !== hover && now - changeAt > p.delay * 1000) p.mode = hover;
 p.ang += p.om * dt * (p.mode ? 1 : 0.2) * (reduce ? 0.25 : 1);
-const solta = !reduce && (estouro || (!hover && now < calmaAte && now - estouroAte < p.delay * 1000));
+const solta = estouro || (!hover && now < calmaAte && now - estouroAte < p.delay * 1000);
 let tx, ty;
 if (p.mode) {
 const rr = p.R * (1 + 0.07 * Math.sin(t * 1.2 + p.ph * 9));
@@ -159,11 +168,13 @@ tx = cx + ox * cT - oy * sT; ty = cy + ox * sT + oy * cT;
 } else {
 tx = p.hx + Math.sin(t * 0.6 + p.ph * 7) * 0.8 * ms; ty = p.hy + Math.cos(t * 0.5 + p.ph * 5) * 0.8 * ms;
 }
+for (let n = 0; n < passos; n++) {
 let ax = (tx - p.x) * p.k - p.vx * (p.mode ? p.d : p.d + 2.2);
 let ay = (ty - p.y) * p.k - p.vy * (p.mode ? p.d : p.d + 2.2);
 if (p.mode) { ax += Math.sin(t * 0.9 + p.ph * 6) * 11 * ms; ay += Math.cos(t * 1.1 + p.ph * 4) * 11 * ms; }
 if (solta) { ax = -2.6 * p.vx; ay = -2.6 * p.vy; }
-p.vx += ax * dt; p.vy += ay * dt; p.x += p.vx * dt; p.y += p.vy * dt;
+p.vx += ax * h; p.vy += ay * h; p.x += p.vx * h; p.y += p.vy * h;
+}
 const sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
 const tw = 0.78 + 0.22 * Math.sin(t * 2.1 + p.ph * 10);
 const a = (p.mode ? 0.62 : 0.5) * tw + Math.min(0.4, sp / 380) + (reduce ? 0.5 * kh : 0);

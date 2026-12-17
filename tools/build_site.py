@@ -23,7 +23,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 esc = html.escape
 
-# ---- Menu (única fonte do cabeçalho e do rodapé) -----------------------------
+# ---- Menu (única fonte do cabeçalho) -----------------------------------------
 MENU = [
     ("curiosidade", "Curiosidade do Dia", "curiosidade"),
     ("newsletter", "Newsletter / Notícias", "newsletter"),
@@ -32,6 +32,8 @@ MENU = [
     ("simuladores", "Simuladores & Prática", "em-breve#simuladores"),
     ("ceu", "Céu & Glossário", "ceu"),
 ]
+# Itens fora do ar por enquanto. Para mostrar de novo: tire daqui e apague o redirecionamento de /em-breve em vercel.json.
+OCULTOS = {"trilhas", "simuladores"}
 
 # arquivo -> (item do menu em destaque, o rodapé traz os créditos?)
 # Em modelos os créditos já ficam no fim do conteúdo, então não se repetem.
@@ -61,7 +63,7 @@ def link(classe, rotulo, href, atual=False):
 
 
 def cabecalho(atual):
-    itens = "\n".join(link("nl", r, h, k == atual) for k, r, h in MENU)
+    itens = "\n".join(link("nl", r, h, k == atual) for k, r, h in MENU if k not in OCULTOS)
     return f"""<header class="sitehdr">
 <div class="sitehdr-in">
 <a class="logo" href="./" aria-label="Astrosvaldo — página inicial"><img src="assets/logo.svg" alt="" width="309" height="36"></a>
