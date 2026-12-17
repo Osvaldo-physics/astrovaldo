@@ -6,6 +6,7 @@
 
 O que é gerado, sempre entre marcadores <!--nome:inicio--> ... <!--nome:fim-->:
   shell-cabecalho / shell-rodape   em todas as páginas (menu, logotipo, créditos)
+  curiosidade                      em curiosidade.html, a partir de data/curiosidades.json
   noticias                         em newsletter.html, a partir de data/noticias.json
   ceu                              em ceu.html, a partir de data/ceu.json
   em-breve                         em em-breve.html, a partir de EM_BREVE abaixo
@@ -24,7 +25,7 @@ esc = html.escape
 
 # ---- Menu (única fonte do cabeçalho e do rodapé) -----------------------------
 MENU = [
-    ("curiosidade", "Curiosidade do Dia", "em-breve#curiosidade"),
+    ("curiosidade", "Curiosidade do Dia", "curiosidade"),
     ("newsletter", "Newsletter / Notícias", "newsletter"),
     ("modelos", "Modelos Astronômicos", "modelos-astronomicos"),
     ("trilhas", "Trilhas & Astrofísica", "em-breve#trilhas"),
@@ -37,6 +38,7 @@ MENU = [
 PAGINAS = {
     "index.html": (None, True),
     "em-breve.html": (None, True),
+    "curiosidade.html": ("curiosidade", True),
     "newsletter.html": ("newsletter", True),
     "ceu.html": ("ceu", True),
     "modelos-astronomicos.html": ("modelos", False),
@@ -48,7 +50,6 @@ CREDITOS = (
 )
 
 EM_BREVE = [
-    ("curiosidade", "Curiosidade do Dia", "Uma curiosidade nova sobre o universo a cada dia, curta e fácil de compartilhar."),
     ("trilhas", "Trilhas & Astrofísica", "Caminhos de estudo do básico à astrofísica, em ordem e com exercícios."),
     ("simuladores", "Simuladores & Prática", "Simulações interativas e atividades para testar o que você aprendeu."),
 ]
@@ -102,6 +103,58 @@ def rodape(creditos):
 </div>
 {CREDITOS if creditos else ""}
 </footer>"""
+
+
+# ---- Curiosidade do Dia ------------------------------------------------------
+MARCAS = {
+    "atualizacao": ("Atualização", "Algo mudou desde a edição original do livro, de 2016."),
+    "correcao": ("Correção", "O livro traz um dado errado neste ponto; aqui vai a versão corrigida."),
+}
+NOTA_CALC = "† Cálculo ou comparação nossa, que não está no livro."
+DIAS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
+MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
+
+
+def texto_com_links(it):
+    """Texto da curiosidade, com cada trecho de fonte virando link (o mesmo trabalho que assets/curiosidade.js faz)."""
+    t = esc(it["texto"])
+    for l in it.get("links", []):
+        a = f'<a href="{esc(l["u"], quote=True)}" target="_blank" rel="noopener noreferrer">{esc(l["t"])}<span class="sr"> (abre em nova aba)</span></a>'
+        t = t.replace(esc(l["t"]), a, 1)
+    return t
+
+
+def curiosidade():
+    """A página já nasce com a curiosidade do primeiro dia; assets/curiosidade.js troca pela do dia de quem abre."""
+    from datetime import date
+    dados = json.loads((RAIZ / "data/curiosidades.json").read_text(encoding="utf-8"))
+    it = dados["itens"][dados["ordem"][0]]
+    ini = date.fromisoformat(dados["inicio"])
+    data = f"{DIAS[ini.weekday()]}, {ini.day} de {MESES[ini.month - 1]} de {ini.year}"
+    marca = ""
+    if it.get("marca"):
+        rotulo, nota = MARCAS[it["marca"]]
+        marca = f'<p class="cur-marca"><b>{rotulo}.</b> {nota}</p>'
+    calc = f'<p class="cur-nota">{NOTA_CALC}</p>' if it.get("calc") else ""
+    return f"""<main id="conteudo" class="cur-main"><div class="cur-wrap">
+<header class="cur-head">
+<p class="cur-eyebrow">Uma por dia · {len(dados["itens"])} curiosidades</p>
+<h1 class="cur-title ff-h">Curiosidade <span>do Dia</span></h1>
+<p class="cur-lead">Uma curiosidade nova sobre o universo a cada dia, curta e fácil de compartilhar. A ordem foi sorteada uma vez e segue a mesma para todo mundo: quem abre a página hoje lê a mesma curiosidade que você.</p>
+</header>
+<article id="cur-hoje" class="cur-card" aria-labelledby="cur-data">
+<p id="cur-data" class="cur-data"><time datetime="{dados["inicio"]}">{data}</time></p>
+<p class="cur-tema">{esc(it["tema"])}</p>
+<p class="cur-texto">{texto_com_links(it)}</p>
+{marca}{calc}
+<div class="cur-acoes"><button type="button" class="cta" id="cur-compartilhar" hidden>Compartilhar</button><span id="cur-aviso" class="cur-aviso" role="status"></span></div>
+</article>
+<noscript><p class="cur-nota">Para a curiosidade de cada dia, ative o JavaScript. Sem ele, esta página mostra sempre a primeira.</p></noscript>
+<section id="cur-anteriores" class="cur-ant" aria-labelledby="h-ant" hidden><h2 id="h-ant" class="ff-h">Dias anteriores</h2><ol id="cur-lista"></ol></section>
+<section class="cur-fontes" aria-labelledby="h-fontes"><h2 id="h-fontes" class="ff-h">De onde vêm</h2>
+<p>As curiosidades se inspiram nos 50 capítulos de <i>50 ideias de astronomia que você precisa conhecer</i>, de Giles Sparrow (tradução de Helena Londres, Planeta, 2018; original de 2016). Onde o livro envelheceu ou errou, a curiosidade traz a marca <b>Atualização</b> ou <b>Correção</b> e o link da fonte consultada em 16 de dezembro de 2026.</p>
+<p>{NOTA_CALC} Vale conferir em outra fonte antes de usar em prova ou publicação.</p></section>
+</div></main>"""
 
 
 # ---- Newsletter --------------------------------------------------------------
@@ -321,6 +374,8 @@ def main():
         antigo = caminho.read_text(encoding="utf-8")
         novo = trocar(antigo, "shell-cabecalho", cabecalho(atual))
         novo = trocar(novo, "shell-rodape", rodape(creditos))
+        if arquivo == "curiosidade.html":
+            novo = trocar(novo, "curiosidade", curiosidade())
         if arquivo == "newsletter.html":
             novo = trocar(novo, "noticias", noticias())
         if arquivo == "ceu.html":

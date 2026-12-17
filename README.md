@@ -8,17 +8,20 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado na Vercel
 |---|---|
 | `index.html` (endereço `/`) | Início: texto de abertura e a constelação do dia |
 | `modelos-astronomicos.html` | A evolução dos modelos astronômicos: simulações e aba Mídias |
+| `curiosidade.html` | Curiosidade do Dia: uma das 310 curiosidades por dia, na ordem sorteada de `data/curiosidades.json` |
 | `newsletter.html` | Notícias de astronomia e astrofísica |
 | `ceu.html` | Céu & Glossário: guia de campo, constelações por direção, eventos do mês, céu indígena e glossário |
-| `em-breve.html` | Seções ainda em construção (`#curiosidade`, `#trilhas`, `#simuladores`) |
+| `em-breve.html` | Seções ainda em construção (`#trilhas`, `#simuladores`) |
 
 ## Pastas
 
 - `assets/`: tudo o que as páginas compartilham.
   - `base.css`, `site.css`, `cursor.css/js`, `logo.svg`: base visual, cabeçalho/rodapé, cursor em estrela e logotipo. Carregados por todas as páginas.
-  - `home.css`, `newsletter.css`, `ceu.css`, `soon.css`, `modelos.css`: estilos de cada página.
+  - `home.css`, `newsletter.css`, `curiosidade.css`, `ceu.css`, `soon.css`, `modelos.css`: estilos de cada página.
   - `constelacoes.js`: dados das 33 constelações. `constelacao.js`: sorteio do dia e animação do canvas.
+  - `curiosidade.js`: escolhe a curiosidade pela data do aparelho (dia a dia, em ciclo de 310) e monta "Dias anteriores" e o botão Compartilhar.
   - `modelos.js`: simulações e aba Mídias.
+- `data/curiosidades.json`: `inicio` (data da primeira), `ordem` (índices já embaralhados, fixos) e `itens` (`n`, `tema`, `texto`, `marca`, `calc`, `links`). Para ampliar, acrescente itens no fim de `itens` e de `ordem`; mudar `ordem` ou `inicio` muda a curiosidade de todos os dias.
 - `data/noticias.json`: o texto das notícias (campos `chip`, `h`, `p`, `label`, `note`, `src`, `u`).
 - `data/atlas.json`: as 33 constelações do atlas (nome, sigla, nota, link da foto). `assets/atlas/` guarda as fotos (`<slug>-clean.webp` sem desenho, `<slug>-lines.webp` com desenho) e o `<slug>.svg` com os nomes das estrelas; `assets/ceu.js` troca a foto e liga/desliga o desenho.
 - `data/ceu.json`: todo o conteúdo de Céu & Glossário (passos, constelações por região, eventos do mês, glossário, BNCC, fontes).
