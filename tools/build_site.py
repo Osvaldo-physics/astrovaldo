@@ -148,9 +148,6 @@ def curiosidade():
 </article>
 <noscript><p class="cur-nota">Para a curiosidade de cada dia, ative o JavaScript. Sem ele, esta página mostra sempre a primeira.</p></noscript>
 <section id="cur-anteriores" class="cur-ant" aria-labelledby="h-ant" hidden><h2 id="h-ant" class="ff-h">Dias anteriores</h2><ol id="cur-lista"></ol></section>
-<section class="cur-fontes" aria-labelledby="h-fontes"><h2 id="h-fontes" class="ff-h">De onde vêm</h2>
-<p>As curiosidades se inspiram nos 50 capítulos de <i>50 ideias de astronomia que você precisa conhecer</i>, de Giles Sparrow (tradução de Helena Londres, Planeta, 2018; original de 2016). Onde o livro envelheceu ou errou, a curiosidade traz a marca <b>Atualização</b> ou <b>Correção</b> e o link da fonte consultada em 16 de dezembro de 2026.</p>
-</section>
 </div></main>"""
 
 
