@@ -1,6 +1,8 @@
 /* Cursor em forma de estrela (ver cursor.js). */
 body[data-star],body[data-star] *{cursor:none !important}
-#star-cursor{position:fixed;left:0;top:0;width:0;height:0;pointer-events:none;z-index:2000;opacity:0;transition:opacity .25s ease}
+#star-cursor{position:fixed;inset:auto;left:0;top:0;width:0;height:0;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none;z-index:2000;opacity:0;transition:opacity .25s ease}
+/* sem popover, a estrela ficaria atrás das janelas: nelas volta o cursor comum */
+@supports not selector(:popover-open){body[data-star] dialog,body[data-star] dialog *{cursor:auto !important}}
 #star-cursor-in{position:absolute;left:0;top:0;width:0;height:0;transition:transform .22s cubic-bezier(0.23,1,0.32,1)}
 .sc-glow{position:absolute;left:-30px;top:-30px;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle,rgba(248,249,250,.55) 0,rgba(76,201,240,.28) 26%,rgba(76,201,240,0) 70%);animation:sctw 3.2s ease-in-out infinite alternate}
 .sc-dot{position:absolute;left:-2.6px;top:-2.6px;width:5.2px;height:5.2px;border-radius:50%;background:#F8F9FA;box-shadow:0 0 8px 2px rgba(248,249,250,.8)}
