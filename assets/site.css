@@ -16,6 +16,9 @@
 .sitefoot-brand{display:flex;flex-direction:column;gap:14px;max-width:380px}
 .sitefoot-brand img{display:block;height:32px;width:auto;align-self:flex-start}
 .sitefoot-brand p{margin:0;font-size:14px;line-height:1.7;font-weight:400;text-wrap:pretty;color:rgba(248,249,250,.72)}
+.sitefoot-social{display:flex;gap:2px;margin:-8px 0 0 -10px}
+.sitefoot-social a{display:flex;padding:10px;color:#fff;opacity:.9;transition:opacity .15s,transform .15s}
+.sitefoot-social a:hover,.sitefoot-social a:focus-visible{opacity:1;transform:translateY(-2px)}
 .sitefoot-nav{display:flex;flex-wrap:wrap;gap:8px 40px;align-content:flex-start}
 .sitefoot-nav div{display:flex;flex-direction:column}
 .sitecopy{max-width:1280px;margin:0 auto;padding:0 40px 40px;font-size:13px;font-weight:400;line-height:1.6;color:rgba(248,249,250,.68)}
