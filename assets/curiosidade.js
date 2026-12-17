@@ -6,7 +6,6 @@
     atualizacao: ['Atualização', 'Algo mudou desde a edição original do livro, de 2016.'],
     correcao: ['Correção', 'O livro traz um dado errado neste ponto; aqui vai a versão corrigida.']
   };
-  var NOTA_CALC = '† Cálculo ou comparação nossa, que não está no livro.';
   var DIA_MS = 86400000;
 
   var card = document.getElementById('cur-hoje');
@@ -61,7 +60,6 @@
     var t = card.querySelector('time');
     t.textContent = dataLonga(hoje);
     t.setAttribute('datetime', iso(hoje));
-    card.querySelector('.cur-tema').textContent = it.tema;
     var texto = card.querySelector('.cur-texto');
     limpa(texto); texto.appendChild(paraNos(it));
     Array.prototype.forEach.call(card.querySelectorAll('.cur-marca,.cur-nota'), function (e) { e.remove(); });
@@ -72,7 +70,6 @@
       m.appendChild(document.createTextNode(' ' + MARCAS[it.marca][1]));
       card.insertBefore(m, acoes);
     }
-    if (it.calc) card.insertBefore(el('p', 'cur-nota', NOTA_CALC), acoes);
   }
 
   function mostraAnteriores(dados, dia, hoje) {

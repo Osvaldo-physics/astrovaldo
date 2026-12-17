@@ -110,7 +110,6 @@ MARCAS = {
     "atualizacao": ("Atualização", "Algo mudou desde a edição original do livro, de 2016."),
     "correcao": ("Correção", "O livro traz um dado errado neste ponto; aqui vai a versão corrigida."),
 }
-NOTA_CALC = "† Cálculo ou comparação nossa, que não está no livro."
 DIAS = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
 MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"]
 
@@ -135,7 +134,6 @@ def curiosidade():
     if it.get("marca"):
         rotulo, nota = MARCAS[it["marca"]]
         marca = f'<p class="cur-marca"><b>{rotulo}.</b> {nota}</p>'
-    calc = f'<p class="cur-nota">{NOTA_CALC}</p>' if it.get("calc") else ""
     return f"""<main id="conteudo" class="cur-main"><div class="cur-wrap">
 <header class="cur-head">
 <p class="cur-eyebrow">Uma por dia · {len(dados["itens"])} curiosidades</p>
@@ -144,16 +142,15 @@ def curiosidade():
 </header>
 <article id="cur-hoje" class="cur-card" aria-labelledby="cur-data">
 <p id="cur-data" class="cur-data"><time datetime="{dados["inicio"]}">{data}</time></p>
-<p class="cur-tema">{esc(it["tema"])}</p>
 <p class="cur-texto">{texto_com_links(it)}</p>
-{marca}{calc}
+{marca}
 <div class="cur-acoes"><button type="button" class="cta" id="cur-compartilhar" hidden>Compartilhar</button><span id="cur-aviso" class="cur-aviso" role="status"></span></div>
 </article>
 <noscript><p class="cur-nota">Para a curiosidade de cada dia, ative o JavaScript. Sem ele, esta página mostra sempre a primeira.</p></noscript>
 <section id="cur-anteriores" class="cur-ant" aria-labelledby="h-ant" hidden><h2 id="h-ant" class="ff-h">Dias anteriores</h2><ol id="cur-lista"></ol></section>
 <section class="cur-fontes" aria-labelledby="h-fontes"><h2 id="h-fontes" class="ff-h">De onde vêm</h2>
 <p>As curiosidades se inspiram nos 50 capítulos de <i>50 ideias de astronomia que você precisa conhecer</i>, de Giles Sparrow (tradução de Helena Londres, Planeta, 2018; original de 2016). Onde o livro envelheceu ou errou, a curiosidade traz a marca <b>Atualização</b> ou <b>Correção</b> e o link da fonte consultada em 16 de dezembro de 2026.</p>
-<p>{NOTA_CALC} Vale conferir em outra fonte antes de usar em prova ou publicação.</p></section>
+</section>
 </div></main>"""
 
 

@@ -21,7 +21,7 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado na Vercel
   - `constelacoes.js`: dados das 33 constelações. `constelacao.js`: sorteio do dia e animação do canvas.
   - `curiosidade.js`: escolhe a curiosidade pela data do aparelho (dia a dia, em ciclo de 310) e monta "Dias anteriores" e o botão Compartilhar.
   - `modelos.js`: simulações e aba Mídias.
-- `data/curiosidades.json`: `inicio` (data da primeira), `ordem` (índices já embaralhados, fixos) e `itens` (`n`, `tema`, `texto`, `marca`, `calc`, `links`). Para ampliar, acrescente itens no fim de `itens` e de `ordem`; mudar `ordem` ou `inicio` muda a curiosidade de todos os dias.
+- `data/curiosidades.json`: `inicio` (data da primeira), `ordem` (índices já embaralhados, fixos) e `itens` (`n`, `texto`, `marca` opcional, `links` opcional: trechos do texto que viram link de fonte). Para ampliar, acrescente itens no fim de `itens` e de `ordem`; mudar `ordem` ou `inicio` muda a curiosidade de todos os dias.
 - `data/noticias.json`: o texto das notícias (campos `chip`, `h`, `p`, `label`, `note`, `src`, `u`).
 - `data/atlas.json`: as 33 constelações do atlas (nome, sigla, nota, link da foto). `assets/atlas/` guarda as fotos (`<slug>-clean.webp` sem desenho, `<slug>-lines.webp` com desenho) e o `<slug>.svg` com os nomes das estrelas; `assets/ceu.js` troca a foto e liga/desliga o desenho.
 - `data/ceu.json`: todo o conteúdo de Céu & Glossário (passos, constelações por região, eventos do mês, glossário, BNCC, fontes).

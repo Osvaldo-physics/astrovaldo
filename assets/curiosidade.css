@@ -7,9 +7,8 @@
 .cur-lead{margin:0 0 36px;max-width:640px;font-size:17px;line-height:1.7;color:rgba(248,249,250,.8);text-wrap:pretty}
 
 .cur-card{border:1px solid rgba(76,201,240,.3);border-radius:20px;background:rgba(27,38,59,.55);padding:clamp(24px,4vw,44px)}
-.cur-data{margin:0 0 4px;font-size:14px;color:rgba(248,249,250,.72)}
+.cur-data{margin:0 0 20px;font-size:14px;color:rgba(248,249,250,.72)}
 .cur-data::first-letter,.cur-ant time::first-letter{text-transform:uppercase}
-.cur-tema{margin:0 0 22px;font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#4CC9F0}
 .cur-texto{margin:0;font-size:clamp(21px,2.8vw,28px);line-height:1.5;letter-spacing:-.01em;color:#F8F9FA;text-wrap:pretty}
 .cur-texto a{text-decoration:underline;text-decoration-color:rgba(76,201,240,.5);text-underline-offset:4px}
 .cur-marca,.cur-nota{margin:20px 0 0;max-width:620px;font-size:14.5px;line-height:1.65;color:rgba(248,249,250,.74)}
@@ -31,4 +30,4 @@
 .cur-fontes p{margin:0 0 14px;max-width:680px;font-size:15px;line-height:1.7;color:rgba(248,249,250,.76)}
 .cur-fontes b{font-weight:500;color:#F8F9FA}
 @media (max-width:560px){.cur-wrap{padding:56px 20px 96px}}
-.cur-pre{font-weight:500;color:#4CC9F0}
+.cur-pre{font-weight:500;color:#F8F9FA}
