@@ -24,13 +24,13 @@ texto('cons-kicker', escolha.hoje
 texto('cons-nome', C.n);
 texto('cons-nota', C.t);
 var ceu = document.getElementById('constellation-sky');
-if (ceu) ceu.setAttribute('aria-label', 'Constelação de ' + C.n.split(',')[0] + ', interativa. Passe o mouse para dispersá-la em poeira estelar.');
+if (ceu) ceu.setAttribute('aria-label', 'Constelação de ' + C.n.split(',')[0] + ', interativa. Passe o mouse ou clique para dispersá-la em poeira estelar.');
 
 const W = 1100, H = 900, BASEX = 550, BASEY = 445;
 const reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 let seed = 11;
 const rand = function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-const stars = C.st.map(function (s) { return { x: s[0], y: s[1], r: s[2], name: s[3], lx: s[4], ly: s[5], al: s[6] }; });
+const stars = C.st.map(function (s) { return { x: s[0], y: s[1], r: s[2], name: s[3], lx: s[4], ly: s[5], al: s[6], ox: 0, oy: 0, vx: 0, vy: 0 }; });
 const edges = C.e;
 const lens = edges.map(function (e) { return Math.hypot(stars[e[0]].x - stars[e[1]].x, stars[e[0]].y - stars[e[1]].y); });
 const tot = lens.reduce(function (a, b) { return a + b; }, 0);
@@ -59,11 +59,28 @@ P.push({ hx: hx, hy: hy, x: hx, y: hy, vx: 0, vy: 0, s: 0.8 + rand() * 1.7, c: r
 }
 const dust = [];
 for (let i = 0; i < 315; i++) dust.push({ x: rand() * W, y: rand() * H, r: 0.3 + rand() * 0.9, ph: rand() * 6.283, z: 0.2 + rand() });
-let lastDraw = 0, hover = false, changeAt = 0, px = BASEX, py = BASEY, cx = BASEX, cy = BASEY, kh = 0, last = 0, dpr = 1, visible = true;
+let lastDraw = 0, hover = false, changeAt = 0, px = BASEX, py = BASEY, cx = BASEX, cy = BASEY, kh = 0, ks = 0, estouroAte = 0, calmaAte = 0, last = 0, dpr = 1, visible = true;
 const toWorld = function (e) { const r = canvas.getBoundingClientRect(); px = (e.clientX - r.left) / r.width * W; py = (e.clientY - r.top) / r.height * H; };
-const onEnter = function (e) { toWorld(e); if (!hover) { hover = true; changeAt = performance.now(); } };
+/* O toque não tem "passar por cima": no celular só o clique conta, para a rolagem não disparar o efeito.
+   Depois de um estouro, o mouse espera a figura se refazer antes de voltar a dispersá-la. */
+const onEnter = function (e) { if (e.pointerType === 'touch' || performance.now() < calmaAte) return; toWorld(e); if (!hover) { hover = true; changeAt = performance.now(); } };
 const onLeave = function () { if (hover) { hover = false; changeAt = performance.now(); } };
 const host = canvas.parentNode;
+/* Clique ou toque: tudo é lançado para longe do ponto tocado e depois volta ao lugar. */
+const estoura = function (e) {
+const agora = performance.now();
+toWorld(e); cx = px; cy = py;
+hover = false; estouroAte = agora + 850; calmaAte = agora + 2600; changeAt = estouroAte;
+if (reduce) return;
+const lanca = function (o, x, y, forca) {
+const a = Math.atan2(y - py, x - px) + (Math.random() - 0.5) * 1.1;
+const v = forca * (0.35 + Math.random()) * (0.6 + 0.4 * Math.exp(-Math.hypot(x - px, y - py) / 260));
+o.vx += Math.cos(a) * v; o.vy += Math.sin(a) * v;
+};
+for (let i = 0; i < P.length; i++) lanca(P[i], P[i].x, P[i].y, 1150);
+for (let i = 0; i < stars.length; i++) lanca(stars[i], stars[i].x + stars[i].ox, stars[i].y + stars[i].oy, 620);
+};
+host.addEventListener('click', estoura);
 host.addEventListener('pointerenter', onEnter);
 host.addEventListener('pointermove', onEnter);
 host.addEventListener('pointerleave', onLeave);
@@ -84,7 +101,8 @@ ajustar();
 const frame = function (now) {
 requestAnimationFrame(frame);
 if (!visible || document.hidden) { last = now; return; }
-if (!hover && kh < 0.02 && now - lastDraw < 32) return;
+const estouro = now < estouroAte, desfeita = hover || estouro;
+if (!desfeita && now > calmaAte && kh < 0.02 && now - lastDraw < 32) return;
 lastDraw = now;
 const dt = Math.min(0.033, Math.max(0.001, (now - (last || now)) / 1000)); last = now;
 const t = now / 1000;
@@ -92,8 +110,9 @@ if (!canvas.width) return;
 const sc = canvas.width / W;
 ctx.setTransform(sc, 0, 0, sc, 0, 0);
 ctx.clearRect(0, 0, W, H);
-kh += ((hover ? 1 : 0) - kh) * (1 - Math.exp(-3.4 * dt));
-const tcx = hover ? BASEX + (px - BASEX) * 0.62 : BASEX, tcy = hover ? BASEY + (py - BASEY) * 0.62 : BASEY;
+kh += ((desfeita ? 1 : 0) - kh) * (1 - Math.exp(-(estouro ? 10 : 3.4) * dt));
+ks += ((hover ? 0.7 : estouro ? 0.2 : 0) - ks) * (1 - Math.exp(-3.4 * dt));
+const tcx = desfeita ? BASEX + (px - BASEX) * 0.62 : BASEX, tcy = desfeita ? BASEY + (py - BASEY) * 0.62 : BASEY;
 const f = 1 - Math.exp(-(hover ? 4.5 : 2.2) * dt);
 cx += (tcx - cx) * f; cy += (tcy - cy) * f;
 ctx.globalCompositeOperation = 'source-over';
@@ -115,11 +134,15 @@ for (let i = 0; i < edges.length; i++) { ctx.moveTo(stars[edges[i][0]].x, stars[
 ctx.stroke();
 }
 ctx.globalCompositeOperation = 'lighter';
-const sa = 1 - 0.7 * kh;
+const sa = 1 - ks;
 for (let i = 0; i < stars.length; i++) {
 const s = stars[i]; const pulse = 1 + 0.12 * Math.sin(t * 1.6 + i * 1.7);
-ctx.globalAlpha = 0.85 * sa; const gs = s.r * 9 * pulse; ctx.drawImage(sprites[1], s.x - gs, s.y - gs, gs * 2, gs * 2);
-ctx.globalAlpha = sa; const cs = s.r * 4; ctx.drawImage(sprites[0], s.x - cs, s.y - cs, cs * 2, cs * 2);
+if (estouro) { const q = Math.exp(-2.6 * dt); s.vx *= q; s.vy *= q; }
+else { s.vx += (-s.ox * 22 - s.vx * 8) * dt; s.vy += (-s.oy * 22 - s.vy * 8) * dt; }
+s.ox += s.vx * dt; s.oy += s.vy * dt;
+const sx = s.x + s.ox, sy = s.y + s.oy;
+ctx.globalAlpha = 0.85 * sa; const gs = s.r * 9 * pulse; ctx.drawImage(sprites[1], sx - gs, sy - gs, gs * 2, gs * 2);
+ctx.globalAlpha = sa; const cs = s.r * 4; ctx.drawImage(sprites[0], sx - cs, sy - cs, cs * 2, cs * 2);
 }
 const cT = Math.cos(-0.38), sT = Math.sin(-0.38);
 const ms = reduce ? 0 : 1;
@@ -127,6 +150,7 @@ for (let i = 0; i < P.length; i++) {
 const p = P[i];
 if (!reduce && p.mode !== hover && now - changeAt > p.delay * 1000) p.mode = hover;
 p.ang += p.om * dt * (p.mode ? 1 : 0.2) * (reduce ? 0.25 : 1);
+const solta = !reduce && (estouro || (!hover && now < calmaAte && now - estouroAte < p.delay * 1000));
 let tx, ty;
 if (p.mode) {
 const rr = p.R * (1 + 0.07 * Math.sin(t * 1.2 + p.ph * 9));
@@ -138,6 +162,7 @@ tx = p.hx + Math.sin(t * 0.6 + p.ph * 7) * 0.8 * ms; ty = p.hy + Math.cos(t * 0.
 let ax = (tx - p.x) * p.k - p.vx * (p.mode ? p.d : p.d + 2.2);
 let ay = (ty - p.y) * p.k - p.vy * (p.mode ? p.d : p.d + 2.2);
 if (p.mode) { ax += Math.sin(t * 0.9 + p.ph * 6) * 11 * ms; ay += Math.cos(t * 1.1 + p.ph * 4) * 11 * ms; }
+if (solta) { ax = -2.6 * p.vx; ay = -2.6 * p.vy; }
 p.vx += ax * dt; p.vy += ay * dt; p.x += p.vx * dt; p.y += p.vy * dt;
 const sp = Math.sqrt(p.vx * p.vx + p.vy * p.vy);
 const tw = 0.78 + 0.22 * Math.sin(t * 2.1 + p.ph * 10);

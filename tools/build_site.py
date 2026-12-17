@@ -91,7 +91,6 @@ def redes():
 
 
 def rodape(creditos):
-    col = lambda ms: "<div>" + "".join(link("fl", r, h) for _, r, h in ms) + "</div>"
     return f"""<footer class="sitefoot">
 <div class="sitefoot-top">
 <div class="sitefoot-brand">
@@ -99,7 +98,6 @@ def rodape(creditos):
 <p>Astronomia explicada para mentes curiosas, em todos os níveis. Artigos, trilhas, simuladores e observação do céu, em construção.</p>
 {redes()}
 </div>
-<nav class="sitefoot-nav" aria-label="Rodapé">{col(MENU[:3])}{col(MENU[3:])}</nav>
 </div>
 {CREDITOS if creditos else ""}
 </footer>"""

@@ -18,7 +18,7 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado na Vercel
 - `assets/`: tudo o que as páginas compartilham.
   - `base.css`, `site.css`, `cursor.css/js`, `logo.svg`: base visual, cabeçalho/rodapé, cursor em estrela e logotipo. Carregados por todas as páginas.
   - `home.css`, `newsletter.css`, `curiosidade.css`, `ceu.css`, `soon.css`, `modelos.css`: estilos de cada página.
-  - `constelacoes.js`: dados das 33 constelações. `constelacao.js`: sorteio do dia e animação do canvas.
+  - `constelacoes.js`: dados das 33 constelações. `constelacao.js`: sorteio do dia e animação do canvas (passar o mouse junta a figura numa nuvem de poeira; clicar ou tocar a estilhaça, e ela se refaz sozinha).
   - `curiosidade.js`: escolhe a curiosidade pela data do aparelho (dia a dia, em ciclo de 310) e monta "Dias anteriores" e o botão Compartilhar.
   - `modelos.js`: simulações e aba Mídias.
   - `compartilhar.js/css`: janela "Compartilhar" da Curiosidade do Dia. Desenha o card (Stories 9:16, Feed 4:5 ou Quadrado 1:1) num `<canvas>` no navegador, com a fase da Lua do dia, e oferece compartilhar, baixar o PNG ou copiar o texto. Margens, letras e posição da Lua de cada formato ficam no bloco `FORMATOS`, no começo do arquivo.
