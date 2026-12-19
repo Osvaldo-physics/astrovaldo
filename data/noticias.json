@@ -1,5 +1,23 @@
 [
  {
+  "chip": "Terra como exoplaneta",
+  "h": "Sonda OSIRIS-APEX vê o brilho do Sol refletido nos oceanos da Terra e ajuda a preparar a busca por mundos habitáveis",
+  "p": "Ao passar perto da Terra em 2025, a sonda OSIRIS-APEX da NASA observou nosso planeta como se ele fosse um exoplaneta, isto é, um planeta de outra estrela. Com um espectrômetro, instrumento que separa a luz em cores, e com câmeras, a equipe detectou o brilho do Sol refletido nos oceanos, como num espelho de água. Esse sinal seria um indício de habitabilidade em outro mundo. A Terra aparecia só como crescente, o ângulo ideal para ver o brilho. Os dados servirão para treinar a interpretação de futuras observações do Habitable Worlds Observatory, telescópio ainda em fase de projeto. O estudo saiu na Nature.",
+  "note": "A Terra é só um modelo de teste: os dados refinam simulações, não provam nada sobre planetas distantes. Duas passagens futuras, em 2027 e 2029, vão mostrar outras estações do ano.",
+  "label": "Contexto",
+  "src": "NASA · 16/12/2026",
+  "u": "https://science.nasa.gov/missions/osiris-apex/distant-view-of-earths-shining-oceans-aids-nasa-habitable-world-hunt/"
+ },
+ {
+  "chip": "Galáxias sem estrelas",
+  "h": "Galáxia que parou de formar estrelas há 12,5 bilhões de anos vivia em um pequeno grupo de galáxias, indica estudo com o Subaru",
+  "p": "Uma equipe liderada por Takumi Kakimoto, da Sokendai, no Japão, estudou a galáxia COSMOS-1047519, que já havia parado de formar estrelas quando o Universo tinha cerca de 1,3 bilhão de anos. Observações com o telescópio Subaru mostraram que ela fazia parte de um pequeno grupo de galáxias, o mais antigo conhecido com uma galáxia desse tipo. Em dados de vários telescópios, galáxias sem formação de estrelas apareceram com mais frequência em regiões de maior concentração de galáxias. Os autores sugerem que colisões e fusões podem encerrar rapidamente a formação de estrelas. O trabalho foi publicado no The Astrophysical Journal.",
+  "note": "A ligação entre grupos e fim da formação estelar é uma correlação; o mecanismo não está provado. Para a época de 12,5 bilhões de anos atrás, os dados não mostraram evidência forte.",
+  "label": "Cautela",
+  "src": "Universe Today · 18/12/2026",
+  "u": "https://www.universetoday.com/articles/galaxy-groups-seem-to-hasten-the-end-of-star-formation"
+ },
+ {
   "chip": "Via Láctea, fusão",
   "h": "Colisão com a galáxia Gaia-Sausage-Enceladus teria provocado um surto de formação de estrelas na Via Láctea há cerca de 11 bilhões de anos",
   "p": "Há cerca de 11 bilhões de anos, a Via Láctea ainda jovem colidiu com uma galáxia menor, a Gaia-Sausage-Enceladus. Ao comparar as idades de aglomerados globulares (grupos esféricos e muito antigos de estrelas) e de estrelas isoladas, dois astrônomos concluíram que o choque provocou um surto curto de formação de estrelas, de algumas centenas de milhões de anos, que eles chamaram de Tainá. Eles também propõem que Omega Centauri, o maior aglomerado globular da nossa galáxia, seja o núcleo sobrevivente da galáxia engolida. O estudo sugere ainda que o disco da Via Láctea começou a se formar antes da colisão.",
