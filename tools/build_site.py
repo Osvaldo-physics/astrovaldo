@@ -167,7 +167,7 @@ def cartao(n):
 def noticias():
     itens = json.loads((RAIZ / "data/noticias.json").read_text(encoding="utf-8"))
     return f"""<main id="conteudo" class="news-main"><div class="news-wrap">
-<p class="news-eyebrow">Astronomia e astrofísica · {len(itens)} notícias · atualizado em 19/12/2026</p>
+<p class="news-eyebrow">Astronomia e astrofísica · {len(itens)} notícias · atualizado em 20/12/2026</p>
 <h1 class="news-title ff-h">Newsletter <span>/ Notícias</span></h1>
 <p class="news-lead">O que saiu de mais interessante sobre o céu, explicado sem complicação. Cada resumo foi escrito a partir da matéria original, traz a ressalva que importa e leva à fonte.</p>
 <section aria-label="Notícias">{"".join(cartao(n) + chr(10) for n in itens)}</section>
