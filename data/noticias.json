@@ -1,5 +1,23 @@
 [
  {
+  "chip": "Planeta anão Haumea",
+  "h": "Luas de Haumea indicam que o planeta anão tem um núcleo rochoso denso coberto por uma camada rica em gelo",
+  "p": "Haumea é um planeta anão em forma de ovo que orbita além de Netuno. Ele tem cerca de 2.000 km em sua maior largura e gira uma vez a cada 3,9 horas. Para descobrir como é por dentro, astrônomos usaram cerca de 20 anos de medições do telescópio Hubble sobre suas duas luas, Hiʻiaka e Namaka. A gravidade de Haumea altera as órbitas delas, e isso revela como a massa se distribui. A conclusão é que Haumea é diferenciado, ou seja, separado em camadas: rocha densa no centro e material rico em gelo por fora.",
+  "note": "O interior é deduzido de modelos, não visto. Os dados ainda não fixam o tamanho do núcleo, a espessura do gelo nem o número de camadas. Um antigo oceano subterrâneo é apenas uma possibilidade.",
+  "label": "Cautela",
+  "src": "NASA · 21/12/2026",
+  "u": "https://science.nasa.gov/missions/hubble/nasas-hubble-data-helps-crack-egg-shaped-dwarf-planets-interior/"
+ },
+ {
+  "chip": "Estrela muito antiga",
+  "h": "Estrela quase sem ferro, mas rica em estrôncio e bário, desafia as explicações sobre as primeiras estrelas",
+  "p": "A estrela DESI 1917, na constelação de Peixes, tem menos de um milionésimo do ferro presente no Sol. Como o ferro se acumula no Universo ao longo de gerações de estrelas, tão pouco indica que ela é muito antiga, talvez com mais de 13 bilhões de anos. A surpresa veio da análise da luz com o Very Large Telescope, no Chile: em comparação com o ferro, ela tem muito estrôncio e bário, elementos mais pesados. Ela deve descender de uma das primeiras estrelas, mas os modelos atuais de supernovas (explosões de estrelas) não explicam essa mistura.",
+  "note": "A idade é uma estimativa indireta e incerta. As explicações para o estrôncio e o bário, como reações nucleares incomuns na estrela progenitora ou material vindo de uma companheira, ainda são hipóteses.",
+  "label": "Cautela",
+  "src": "ESO · 18/12/2026",
+  "u": "https://www.eso.org/public/news/eso2616/"
+ },
+ {
   "chip": "Primeiras estrelas",
   "h": "Webb encontra sinais de estrelas da primeira geração em “Hebe”, junto à galáxia GN-z11, a 440 milhões de anos do Big Bang",
   "p": "O telescópio Webb estudou “Hebe”, uma região perto da galáxia GN-z11, vista como era 440 milhões de anos após o Big Bang. Os espectros, que separam a luz em cores, mostram hidrogênio e hélio e nenhuma linha de metais, como oxigênio e neônio. Isso combina com a luz de estrelas de População III, a primeira geração, feita só de hidrogênio e hélio e conhecida até hoje apenas pela teoria. Segundo a equipe, esse modelo é o que melhor se ajusta aos dados, e as estrelas teriam em média mais de 100 massas solares. Três artigos científicos analisam o caso.",
