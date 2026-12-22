@@ -9,11 +9,11 @@
   var FUNDO = '#0B0D17', TEXTO = '#F8F9FA', CIANO = '#4CC9F0', APOIO = '#B9BEC9', FIO = '#2A3550';
   var L = 1080, MARGEM = 84, LARG = L - MARGEM * 2;
 
-  /* topo/base: respiro do card. Nos Stories, ficam fora da área dos botões do aplicativo.
+  /* topo/base: respiro do card. Nos Stories, o topo fica abaixo do nome do perfil e o rodapé vai no pé da imagem.
      lua / luaMing: [x, y, raio]. Na fase minguante o lado claro fica à direita, então a Lua
      entra inteira no quadro para ele não ser cortado. */
   var FORMATOS = {
-    stories:  { rotulo: 'Stories',  prop: '9:16', h: 1920, topo: 250, base: 340, logo: 400, titulo: 44, letra: [104, 48], vaoTexto: 36, vaoRodape: 72, vaoFio: 32, lua: [905, 665, 440], luaMing: [720, 640, 340] },
+    stories:  { rotulo: 'Stories',  prop: '9:16', h: 1920, topo: 250, base: 100, logo: 400, titulo: 44, letra: [104, 48], vaoTexto: 36, vaoRodape: 72, vaoFio: 32, lua: [890, 790, 530], luaMing: [690, 780, 400] },
     feed:     { rotulo: 'Feed',     prop: '4:5',  h: 1350, topo: 84,  base: 84,  logo: 360, titulo: 44, letra: [92, 46],  vaoTexto: 36, vaoRodape: 60, vaoFio: 32, lua: [915, 350, 400], luaMing: [735, 340, 320] },
     quadrado: { rotulo: 'Quadrado', prop: '1:1',  h: 1080, topo: 72,  base: 72,  logo: 350, titulo: 40, letra: [80, 42],  vaoTexto: 26, vaoRodape: 44, vaoFio: 26, lua: [905, 240, 325], luaMing: [785, 245, 265] }
   };
