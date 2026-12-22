@@ -1,0 +1,24 @@
+/* Botão "Compartilhar" das notícias (assets/noticias-compartilhar.js) */
+.news{scroll-margin-top:130px}
+.ncmp-acoes{position:relative;display:flex;align-items:center;gap:20px}
+.ncmp{position:relative}
+.ncmp-botao{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0;border:0;background:none;color:#4CC9F0;font:inherit;cursor:pointer}
+.ncmp-menu{position:absolute;left:-10px;top:100%;z-index:20;width:236px;padding:6px;border:1px solid rgba(76,201,240,.3);border-radius:14px;background:#131A2A;box-shadow:0 14px 34px rgba(5,6,12,.6)}
+.ncmp-menu[hidden]{display:none}
+.ncmp-menu.ncmp-acima{top:auto;bottom:100%}
+.ncmp-menu button{display:block;width:100%;min-height:48px;padding:9px 12px;border:0;border-radius:9px;background:none;color:#F8F9FA;font:400 15px/1.3 'Inter',system-ui,sans-serif;text-align:left;cursor:pointer}
+.ncmp-menu small{display:block;margin-top:2px;font-size:13px;color:rgba(248,249,250,.72)}
+.ncmp-botao:focus-visible,.ncmp-menu button:focus-visible{outline:2px solid #4CC9F0;outline-offset:2px;border-radius:9px}
+.ncmp-aviso{position:absolute;right:0;top:100%;margin-top:-6px;white-space:nowrap;color:rgba(248,249,250,.8)}
+@media (hover:hover) and (pointer:fine){
+.ncmp-botao:hover{color:#F8F9FA}
+.ncmp-menu button:hover{background:rgba(76,201,240,.12)}
+}
+/* celular: os dois botões na mesma linha; nos mais estreitos fica só o ícone */
+@media (max-width:429px){.ncmp-acoes{gap:12px}.ncmp-acoes>a{white-space:nowrap}}
+@media (max-width:384px){
+.ncmp-acoes{gap:4px}
+.ncmp-botao{justify-content:center;width:44px;margin-left:-13px}
+.ncmp-rotulo{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.ncmp-menu{left:-13px;width:min(236px,calc(100vw - 90px))}
+}
