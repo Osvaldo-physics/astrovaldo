@@ -149,7 +149,7 @@ def curiosidade():
 <div class="cur-acoes"><button type="button" class="cta" id="cur-compartilhar" hidden>Compartilhar</button><span id="cur-aviso" class="cur-aviso" role="status"></span></div>
 </article>
 <noscript><p class="cur-nota">Para a curiosidade de cada dia, ative o JavaScript. Sem ele, esta página mostra sempre a primeira.</p></noscript>
-<section id="cur-anteriores" class="cur-ant" aria-labelledby="h-ant" hidden><h2 id="h-ant" class="ff-h">Dias anteriores</h2><ol id="cur-lista"></ol></section>
+<section id="cur-ontem" class="cur-ant" aria-labelledby="h-ant" hidden><h2 id="h-ant" class="ff-h">Curiosidade de ontem</h2><div class="cur-item"><time></time><p></p></div></section>
 </div></main>"""
 
 

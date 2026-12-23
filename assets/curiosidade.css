@@ -21,9 +21,7 @@
 .cur-ant{margin-top:64px}
 .cur-ant[hidden]{display:none}
 .cur-ant h2{margin:0 0 16px;font-size:clamp(22px,2.6vw,28px);line-height:1.15;letter-spacing:-.02em;font-weight:500;color:#F8F9FA}
-.cur-ant ol{margin:0;padding:0;list-style:none}
-.cur-ant li{padding:18px 0;border-top:1px solid rgba(248,249,250,.1)}
-.cur-ant li:last-child{border-bottom:1px solid rgba(248,249,250,.1)}
+.cur-item{padding:18px 0;border:solid rgba(248,249,250,.1);border-width:1px 0}
 .cur-ant time{display:block;margin-bottom:4px;font-size:13px;color:rgba(248,249,250,.66)}
 .cur-ant p{margin:0;font-size:16px;line-height:1.65;color:rgba(248,249,250,.84);text-wrap:pretty}
 .cur-ant a{text-decoration:underline;text-decoration-color:rgba(76,201,240,.5);text-underline-offset:3px}

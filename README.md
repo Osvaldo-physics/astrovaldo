@@ -19,7 +19,7 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado na Vercel
   - `base.css`, `site.css`, `cursor.css/js`, `logo.svg`: base visual, cabeçalho/rodapé, cursor em estrela e logotipo. Carregados por todas as páginas.
   - `home.css`, `newsletter.css`, `curiosidade.css`, `ceu.css`, `soon.css`, `modelos.css`: estilos de cada página.
   - `constelacoes.js`: dados das 33 constelações. `constelacao.js`: sorteio do dia e animação do canvas (passar o mouse junta a figura numa nuvem de poeira; clicar ou tocar a estilhaça, e ela se refaz sozinha).
-  - `curiosidade.js`: escolhe a curiosidade pela data do aparelho (dia a dia, em ciclo de 310) e monta "Dias anteriores" e o botão Compartilhar.
+  - `curiosidade.js`: escolhe a curiosidade pela data do aparelho (dia a dia, em ciclo de 310) e mostra também só a de ontem, além de montar o botão Compartilhar.
   - `modelos.js`: simulações e aba Mídias.
   - `compartilhar.js/css`: janela "Compartilhar" da Curiosidade do Dia e das notícias. Desenha o card (Stories 9:16, Feed 4:5 ou Quadrado 1:1) num `<canvas>` no navegador, com a fase da Lua do dia, e oferece compartilhar, baixar o PNG ou copiar o texto. Margens, letras e posição da Lua de cada formato ficam no bloco `FORMATOS`, no começo do arquivo.
   - `noticias-compartilhar.js/css`: põe o botão Compartilhar em cada notícia, com duas opções: o link da notícia no site com uma síntese (as primeiras frases do resumo) e a imagem, feita por `compartilhar.js`. Lê os `article.news` da página, então vale sozinho para notícias novas; as linhas que o carregam ficam fora dos marcadores do `build_site.py`.

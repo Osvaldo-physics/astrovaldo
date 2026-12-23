@@ -72,24 +72,19 @@
     }
   }
 
-  function mostraAnteriores(dados, dia, hoje) {
-    var secao = document.getElementById('cur-anteriores');
-    var lista = document.getElementById('cur-lista');
-    var qtd = Math.min(dia, 7);
-    if (qtd < 1) return;
-    limpa(lista);
-    for (var k = 1; k <= qtd; k++) {
-      var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - k);
-      var li = el('li');
-      var t = el('time', '', dataLonga(d));
-      t.setAttribute('datetime', iso(d));
-      var p = el('p');
-      var ant = noDia(dados, dia - k);
-      if (ant.marca) p.appendChild(el('b', 'cur-pre', MARCAS[ant.marca][0] + '. '));
-      p.appendChild(paraNos(ant));
-      li.appendChild(t); li.appendChild(p);
-      lista.appendChild(li);
-    }
+  /* Só a de ontem, para a página não crescer sem fim. */
+  function mostraOntem(dados, dia, hoje) {
+    if (dia < 1) return;
+    var secao = document.getElementById('cur-ontem');
+    var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - 1);
+    var it = noDia(dados, dia - 1);
+    var t = secao.querySelector('time');
+    t.textContent = dataLonga(d);
+    t.setAttribute('datetime', iso(d));
+    var p = secao.querySelector('p');
+    limpa(p);
+    if (it.marca) p.appendChild(el('b', 'cur-pre', MARCAS[it.marca][0] + '. '));
+    p.appendChild(paraNos(it));
     secao.hidden = false;
   }
 
@@ -121,7 +116,7 @@
       var dia = Math.max(0, diasDesde(dados.inicio, hoje));
       var it = noDia(dados, dia);
       mostraHoje(it, hoje);
-      mostraAnteriores(dados, dia, hoje);
+      mostraOntem(dados, dia, hoje);
       compartilhar(it, hoje);
     })
     .catch(function () { /* mantém a curiosidade que já veio na página */ });
