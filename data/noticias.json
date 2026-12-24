@@ -1,5 +1,14 @@
 [
  {
+  "chip": "Exoplaneta e magnetismo",
+  "h": "Hubble vê hidrogênio da atmosfera de um exoplaneta do tamanho de Netuno caindo na direção da própria estrela, possivelmente guiado por campo magnético",
+  "p": "O telescópio Hubble observou DS Tucanae A b, um exoplaneta do tamanho de Netuno que orbita a cada oito dias uma estrela jovem parecida com o Sol, a cerca de 140 anos-luz. Em luz ultravioleta, a equipe detectou hidrogênio escapando da atmosfera do planeta. Em vez de ser empurrado para longe, o gás se move em direção à estrela, entre 100 e 400 km/s. A melhor explicação, obtida ao comparar os dados com modelos, é que o campo magnético da estrela captura esse gás e o conduz até ela. A perda estimada passa de quatro massas da Terra por bilhão de anos. O estudo saiu na Nature Astronomy.",
+  "note": "O gás caindo na estrela foi observado; o papel do campo magnético vem de modelos, e a perda de massa é estimativa. A ideia de que isso seja comum a outros planetas ainda é preliminar.",
+  "label": "Cautela",
+  "src": "NASA · 24/12/2026",
+  "u": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere"
+ },
+ {
   "chip": "Moon Base",
   "h": "NASA contrata a Voyager por cerca de US$ 160 milhões para levar à Lua um teste de sobrevivência à noite lunar, previsto até 2029",
   "p": "A NASA anunciou em 21 de dezembro um contrato de cerca de US$ 160 milhões com a Voyager Technologies para levar o LID-1 à superfície da Lua até 2029. O LID-1 é uma carga criada pela Northrop Grumman para testar sistemas de sobrevivência à noite lunar, em períodos de sombra que duram vários dias. Ele irá para a região do Polo Sul, na primeira fase do programa Moon Base. A agência também destinou cerca de US$ 13,5 milhões, somados, a Astrolab, Max Space e Vast para desenvolver sistemas de acoplamento, ou seja, de encaixe entre equipamentos na superfície, com testes em solo até 30 de setembro de 2027.",
