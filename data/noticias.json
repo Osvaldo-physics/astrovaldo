@@ -1,5 +1,32 @@
 [
  {
+  "chip": "Matéria escura",
+  "h": "Galáxia anã LEDA 4014647 tem cerca de 70% de matéria escura, ao contrário de vizinhas que quase não a possuem",
+  "p": "Astrônomos mediram o movimento das estrelas de LEDA 4014647, uma galáxia anã alinhada com outras do grupo de NGC 1052 que parecem ter pouquíssima matéria escura, a matéria invisível que só notamos pela gravidade. Quanto mais depressa as estrelas se movem, mais massa a galáxia precisa ter para mantê-las juntas. Com o espectrógrafo KCWI, do Observatório Keck, a equipe estimou que cerca de 70% da massa dentro da região central é matéria escura, o oposto das vizinhas. O achado intriga, porque essas galáxias podem ter nascido de uma colisão entre anãs, e agora se pergunta se esta participou dela.",
+  "label": "Cautela",
+  "note": "A galáxia pode ser remanescente da colisão proposta ou apenas estar alinhada por acaso; os autores pedem mais espectroscopia e simulações. A fração de matéria escura tem incerteza de cerca de 10 pontos percentuais.",
+  "src": "Universe Today · 24/12/2026",
+  "u": "https://www.universetoday.com/articles/a-dark-matter-dominated-galaxy-could-explain-why-those-around-it-have-little-to-none"
+ },
+ {
+  "chip": "Água em Ryugu",
+  "h": "Amostras do asteroide Ryugu indicam que a água de seu corpo de origem era fortemente básica e rica em hidrogênio",
+  "p": "Pesquisadores da Universidade de Tóquio e da Universidade de Kanazawa usaram raios X de um síncrotron, máquina que produz luz muito intensa, para descobrir como os elementos químicos estavam ligados em amostras do asteroide Ryugu. O sódio e o cloro da água do corpo de origem estariam presos a minerais de argila, e não dissolvidos como sal. Cálculos de equilíbrio químico sugerem uma água fortemente básica e redutora, isto é, com tendência a ceder elétrons, ambiente que pode favorecer a formação, sem participação de vida, de aminoácidos e de bases dos ácidos nucleicos.",
+  "label": "Contexto",
+  "note": "As condições foram reconstruídas por cálculos, não medidas diretamente. Água rica em hidrogênio e perda por sublimação do gelo são hipóteses sugeridas pelos autores; não há indício de vida.",
+  "src": "Universe Today · 23/12/2026",
+  "u": "https://www.universetoday.com/articles/asteroid-ryugu-once-harbored-an-underground-almost-freshwater-ocean-perfect-for-prebiotic-chemistry"
+ },
+ {
+  "chip": "Telescópio lunar",
+  "h": "Conceito de interferômetro na Lua avança para a fase II de estudo da NASA, ainda sem missão aprovada",
+  "p": "O programa NIAC, da NASA, que financia ideias avançadas, passou para a fase II o estudo do Artemis-enabled Stellar Imager (AeSI), um interferômetro de luz ultravioleta e visível para a Lua. Interferômetro é um conjunto de telescópios cuja luz é combinada para obter detalhes de um telescópio gigante. Sem atmosfera, a luz das estrelas se mantém coerente por mais tempo do que na Terra, o que favorece a técnica. O projeto-base tem 15 elementos, expansíveis a mais de 30, para estudar superfícies de estrelas e discos onde nascem planetas. Agora a equipe de Kenneth Carpenter, do Goddard, vai refinar o controle do instrumento e o combate à poeira lunar.",
+  "label": "Cautela",
+  "note": "É um estudo de viabilidade, não uma missão aprovada. O artigo estima construção só no fim da década de 2030, na melhor hipótese, e aponta a poeira lunar como grande obstáculo.",
+  "src": "Universe Today · 23/12/2026",
+  "u": "https://www.universetoday.com/articles/nasa-moves-forward-on-phase-ii-design-for-a-kilometer-wide-super-telescope-on-the-moon"
+ },
+ {
   "chip": "Exoplaneta e magnetismo",
   "h": "Hubble vê hidrogênio da atmosfera de um exoplaneta do tamanho de Netuno caindo na direção da própria estrela, possivelmente guiado por campo magnético",
   "p": "O telescópio Hubble observou DS Tucanae A b, um exoplaneta do tamanho de Netuno que orbita a cada oito dias uma estrela jovem parecida com o Sol, a cerca de 140 anos-luz. Em luz ultravioleta, a equipe detectou hidrogênio escapando da atmosfera do planeta. Em vez de ser empurrado para longe, o gás se move em direção à estrela, entre 100 e 400 km/s. A melhor explicação, obtida ao comparar os dados com modelos, é que o campo magnético da estrela captura esse gás e o conduz até ela. A perda estimada passa de quatro massas da Terra por bilhão de anos. O estudo saiu na Nature Astronomy.",
