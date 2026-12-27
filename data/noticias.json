@@ -1,5 +1,23 @@
 [
  {
+  "chip": "Vênus · Amostras",
+  "h": "NASA financia estudo de conceito para trazer à Terra amostras das nuvens ácidas de Vênus",
+  "p": "A NASA concedeu à equipe de Christopher Carr, da Georgia Tech, uma verba da fase II do programa NIAC, de até US$ 750 mil, para detalhar uma missão que coletaria gases e gotículas das nuvens de Vênus, feitas de ácido sulfúrico, e as traria à Terra para análise em laboratório. O plano prevê uma sonda na camada de nuvens e um veículo lançado de um balão flutuante até uma nave em órbita, que passaria a cápsula a outra nave para o retorno. O estudo é só de conceito: busca projetar a missão de ponta a ponta, incluindo energia durante o dia e a noite venusianos e o controle de contaminação.",
+  "note": "A verba não garante que a missão voará: seriam necessários anos e muito mais recursos. O maior desafio apontado é lançar o veículo de uma plataforma que balança num balão. A NASA anunciou o prêmio em 18/12; a reportagem é de 27/12.",
+  "label": "Cautela",
+  "src": "Universe Today · 27/12/2026",
+  "u": "https://www.universetoday.com/articles/nasa-just-funded-a-bold-plan-to-scoop-up-venuss-acid-clouds-and-bring-them-back-to-earth"
+ },
+ {
+  "chip": "Titã · Química orgânica",
+  "h": "ALMA detecta metanimina na atmosfera de Titã, possível etapa rumo a aminoácidos",
+  "p": "Astrônomos usando o conjunto de antenas ALMA identificaram metanimina (CH₂NH) na atmosfera de Titã, a maior lua de Saturno. É a primeira imina estável confirmada ali, tipo de molécula com carbono e nitrogênio unidos por ligação dupla. A identificação se apoia em três linhas espectrais, as “impressões digitais” que cada molécula deixa na luz de rádio, vistas em observações feitas entre 2024 e 2026. A abundância estimada fica entre 0,1 e 1 parte por bilhão na mesosfera, a camada média da atmosfera. A molécula pode participar de reações que levam à glicina e à adenina, mas o estudo não detectou nenhuma das duas.",
+  "note": "Não é indício de vida. Modelos em que raios cósmicos produzem a molécula na estratosfera ajustaram-se mal aos dados, e a abundância é uma estimativa. O ALMA divulgou o resultado em 15/12; a reportagem é de 26/12.",
+  "label": "Cautela",
+  "src": "Universe Today · 26/12/2026",
+  "u": "https://www.universetoday.com/articles/a-crucial-building-block-for-life-just-turned-up-in-titans-clouds"
+ },
+ {
   "chip": "Matéria escura",
   "h": "Galáxia anã LEDA 4014647 tem cerca de 70% de matéria escura, ao contrário de vizinhas que quase não a possuem",
   "p": "Astrônomos mediram o movimento das estrelas de LEDA 4014647, uma galáxia anã alinhada com outras do grupo de NGC 1052 que parecem ter pouquíssima matéria escura, a matéria invisível que só notamos pela gravidade. Quanto mais depressa as estrelas se movem, mais massa a galáxia precisa ter para mantê-las juntas. Com o espectrógrafo KCWI, do Observatório Keck, a equipe estimou que cerca de 70% da massa dentro da região central é matéria escura, o oposto das vizinhas. O achado intriga, porque essas galáxias podem ter nascido de uma colisão entre anãs, e agora se pergunta se esta participou dela.",
