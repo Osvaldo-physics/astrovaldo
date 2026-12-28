@@ -1,5 +1,23 @@
 [
  {
+  "chip": "Anéis e luas",
+  "h": "Simulações indicam que luas e anéis gelados de exoplanetas podem brilhar mais que o próprio planeta no Habitable Worlds Observatory",
+  "p": "Uma exolua é uma lua de planeta fora do Sistema Solar; um exoanel é um anel como o de Saturno. Pesquisadores da Universidade de Michigan calcularam, por modelos de computador, quanta luz infravermelha refletida luas e anéis gelados enviariam ao futuro telescópio espacial Habitable Worlds Observatory (HWO), da NASA. Concluíram que anéis parecidos com os de Saturno podem ser as fontes de luz mais brilhantes de muitos sistemas e ser detectados até 100 parsecs, ou cerca de 326 anos-luz. Como o HWO não separará planeta, lua e anel na imagem, será preciso distinguir esses sinais para não confundi-los.",
+  "note": "São resultados de simulação: até agora não há exolua nem exoanel confirmados, apenas candidatos, e o HWO ainda levará mais de uma década para ser lançado.",
+  "label": "Cautela",
+  "src": "Universe Today · 28/12/2026",
+  "u": "https://www.universetoday.com/articles/alien-rings-could-be-brighter-than-their-own-planets"
+ },
+ {
+  "chip": "Sistema PDS 70",
+  "h": "Estudo sugere que o jovem sistema PDS 70 lembra o Sistema Solar em seus primeiros milhões de anos",
+  "p": "PDS 70 é uma estrela de cerca de 5,4 milhões de anos, a 370 anos-luz, com dois planetas gigantes em formação, PDS 70b e PDS 70c, e um anel de poeira interno observado pelo ALMA. Pesquisadores do Southwest Research Institute simularam colisões entre corpos rochosos crescendo no disco e viram que esse processo pode produzir poeira continuamente, o que ajudaria a explicar o anel. A ideia é que o Sistema Solar jovem, quando Terra, Vênus, Marte e Mercúrio se formavam, tenha sido parecido com PDS 70. Os autores destacam que o sistema não é um gêmeo exato do nosso.",
+  "note": "Os planetas rochosos em PDS 70 não foram observados: a ligação vem de simulações. O estudo saiu no The Astrophysical Journal Letters e a imprensa do SwRI divulgou-o em 7/12.",
+  "label": "Cautela",
+  "src": "Universe Today · 27/12/2026",
+  "u": "https://www.universetoday.com/articles/young-star-system-pds-70-mirrors-our-early-solar-system"
+ },
+ {
   "chip": "Vênus · Amostras",
   "h": "NASA financia estudo de conceito para trazer à Terra amostras das nuvens ácidas de Vênus",
   "p": "A NASA concedeu à equipe de Christopher Carr, da Georgia Tech, uma verba da fase II do programa NIAC, de até US$ 750 mil, para detalhar uma missão que coletaria gases e gotículas das nuvens de Vênus, feitas de ácido sulfúrico, e as traria à Terra para análise em laboratório. O plano prevê uma sonda na camada de nuvens e um veículo lançado de um balão flutuante até uma nave em órbita, que passaria a cápsula a outra nave para o retorno. O estudo é só de conceito: busca projetar a missão de ponta a ponta, incluindo energia durante o dia e a noite venusianos e o controle de contaminação.",
