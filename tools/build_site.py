@@ -269,10 +269,28 @@ def ceu():
             for i, r in enumerate(d["ceu"]["regioes"])
         )
 
+    def evento(x):
+        alerta = f'<p class="ev-alerta"><b>Atenção.</b> {e(x["alerta"])}</p>' if x.get("alerta") else ""
+        return (
+            f'<li><div class="ev-data">{e(x["data"])}</div><div><b>{e(x["evento"])}</b><p>{e(x["como"])}</p>{alerta}</div></li>'
+        )
+
     eventos = "".join(
-        f'<li><div class="ev-data">{e(x["data"])}</div><div><b>{e(x["evento"])}</b><p>{e(x["como"])}</p></div></li>'
-        for x in d["eventos"]["itens"]
+        f'<h3 class="ev-mes">{e(m["nome"])}</h3><ul class="eventos">{"".join(evento(x) for x in m["itens"])}</ul>'
+        for m in d["eventos"]["meses"]
     )
+    # Tabela opcional de eclipse solar por capital: só existe nos meses em que há um visível no Brasil.
+    ecl = d["eventos"].get("eclipse")
+    if ecl:
+        linhas = "".join(
+            f'<tr><th scope="row">{e(c["cidade"])}</th><td>{e(c["inicio"])}</td><td>{e(c["max"])}</td><td>{e(c["fim"])}</td><td>{e(c["sol"])}</td></tr>'
+            for c in ecl["capitais"]
+        )
+        eventos += (
+            f'<details class="ev-capitais"><summary>{e(ecl["titulo"])}</summary><p>{e(ecl["nota"])}</p>'
+            '<div class="tabela" tabindex="0" role="region" aria-label="Horários do eclipse nas capitais"><table><thead><tr><th scope="col">Capital</th><th scope="col">Começo</th>'
+            f'<th scope="col">Máximo</th><th scope="col">Fim</th><th scope="col">Sol coberto</th></tr></thead><tbody>{linhas}</tbody></table></div></details>'
+        )
     passos = "".join(f'<li><b>{e(x["t"])}</b> {e(x["d"])}</li>' for x in d["observar"]["passos"])
     indigena = "".join(f'<li><b>{e(x["t"])}:</b> {e(x["d"])}</li>' for x in d["indigena"]["itens"])
     termos = "".join(f'<div><dt>{e(x["t"])}</dt><dd>{e(x["d"])}</dd></div>' for x in d["glossario"]["termos"])
@@ -294,10 +312,10 @@ def ceu():
 <h1 class="ceu-title ff-h">Céu <span>&amp; Glossário</span></h1>
 <p class="ceu-lead">{e(d["abertura"]["texto"])}</p>
 <p class="ceu-note">{e(d["latitude"])}</p>
-<nav class="ceu-toc" aria-label="Nesta página"><a class="em-alta" href="#eventos">Eventos do mês</a><a href="#observar">Como observar</a><a href="#direcoes">Direção por direção</a><a href="#atlas">Veja as constelações</a><a href="#indigena">Céu indígena</a><a href="#glossario">Glossário</a><a href="#professor">Para o professor</a></nav>
+<nav class="ceu-toc" aria-label="Nesta página"><a class="em-alta" href="#eventos">Eventos do céu</a><a href="#observar">Como observar</a><a href="#direcoes">Direção por direção</a><a href="#atlas">Veja as constelações</a><a href="#indigena">Céu indígena</a><a href="#glossario">Glossário</a><a href="#professor">Para o professor</a></nav>
 </header>
-<section id="eventos" class="ceu-sec" aria-labelledby="h-eventos"><h2 id="h-eventos" class="ff-h">Eventos do mês: dezembro de 2026</h2>
-<p>{e(d["eventos"]["intro"])}</p><ul class="eventos">{eventos}</ul><p>{e(d["eventos"]["venus"])}</p></section>
+<section id="eventos" class="ceu-sec" aria-labelledby="h-eventos"><h2 id="h-eventos" class="ff-h">{e(d["eventos"]["titulo"])}</h2>
+<p>{e(d["eventos"]["intro"])}</p>{eventos}<p>{e(d["eventos"]["planetas"])}</p></section>
 <section id="observar" class="ceu-sec" aria-labelledby="h-observar"><h2 id="h-observar" class="ff-h">Como observar</h2>
 <p>{e(d["observar"]["intro"])}</p><ol class="passos">{passos}</ol><p>{e(d["observar"]["mao"])}</p></section>
 <section id="direcoes" class="ceu-sec" aria-labelledby="h-direcoes"><h2 id="h-direcoes" class="ff-h">O céu de novembro e dezembro, direção por direção</h2>
@@ -312,6 +330,7 @@ def ceu():
 <div class="tabela"><table><thead><tr><th scope="col">Habilidade</th><th scope="col">Etapa</th><th scope="col">Onde aparece nesta seção</th></tr></thead><tbody>{bncc}</tbody></table></div>
 <p>{e(d["bncc"]["nota"])}</p></section>
 <section class="ceu-sec" aria-labelledby="h-fontes"><h2 id="h-fontes" class="ff-h">Fontes</h2><ul class="fontes">{fontes}</ul>
+<p class="ceu-note">{e(d["fontes_nota"])}</p>
 <p class="ceu-note">As imagens do atlas são de Eckhard Slawik / NOIRLab, CC BY 4.0.</p></section>
 </div></main>"""
 

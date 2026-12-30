@@ -10,7 +10,7 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado na Vercel
 | `modelos-astronomicos.html` | A evolução dos modelos astronômicos: simulações e aba Mídias |
 | `curiosidade.html` | Curiosidade do Dia: uma das 310 curiosidades por dia, na ordem sorteada de `data/curiosidades.json` |
 | `newsletter.html` | Notícias de astronomia e astrofísica |
-| `ceu.html` | Céu & Glossário: guia de campo, constelações por direção, eventos do mês, céu indígena e glossário |
+| `ceu.html` | Céu & Glossário: guia de campo, constelações por direção, eventos do bimestre, céu indígena e glossário |
 | `em-breve.html` | Seções ainda em construção (`#trilhas`, `#simuladores`). Oculta por enquanto: fora do menu (`OCULTOS` em `tools/build_site.py`) e redirecionada para `/` em `vercel.json` |
 
 ## Pastas
@@ -28,7 +28,7 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado na Vercel
 - `data/curiosidades.json`: `inicio` (data da primeira), `ordem` (índices já embaralhados, fixos) e `itens` (`n`, `texto`, `marca` opcional, `links` opcional: trechos do texto que viram link de fonte). Para ampliar, acrescente itens no fim de `itens` e de `ordem`; mudar `ordem` ou `inicio` muda a curiosidade de todos os dias.
 - `data/noticias.json`: o texto das notícias (campos `chip`, `h`, `p`, `label`, `note`, `src`, `u`).
 - `data/atlas.json`: as 33 constelações do atlas (nome, sigla, nota, link da foto). `assets/atlas/` guarda as fotos (`<slug>-clean.webp` sem desenho, `<slug>-lines.webp` com desenho) e o `<slug>.svg` com os nomes das estrelas; `assets/ceu.js` troca a foto e liga/desliga o desenho.
-- `data/ceu.json`: todo o conteúdo de Céu & Glossário (passos, constelações por região, eventos do mês, glossário, BNCC, fontes).
+- `data/ceu.json`: todo o conteúdo de Céu & Glossário (passos, constelações por região, eventos do bimestre, glossário, BNCC, fontes).
 - `midias/`: imagens e GIFs da aba Mídias, com `CREDITOS.txt`.
 - `tools/build_site.py`: gera as partes repetidas.
 
@@ -37,7 +37,7 @@ Site estático de astronomia (HTML, CSS e JavaScript puros), publicado na Vercel
 Cabeçalho, rodapé, notícias, o conteúdo de Céu & Glossário e as páginas "em breve" **não se editam nos `.html`**: ficam entre marcadores `<!--nome:inicio-->` e `<!--nome:fim-->` e são gerados.
 
 - Menu ou créditos: edite `MENU` / `CREDITOS` em `tools/build_site.py`.
-- Notícia nova: acrescente um objeto em `data/noticias.json`. Céu do mês seguinte: atualize `data/ceu.json` (regiões, eventos e a data nos títulos).
+- Notícia nova: acrescente um objeto em `data/noticias.json`. Eventos do céu: em todo mês ímpar, atualize `eventos` em `data/ceu.json` com o mês atual e o seguinte (`titulo`, `intro`, `meses`, `planetas`, e `eclipse` só quando houver eclipse do Sol visível no Brasil), além de `fontes`, `fontes_nota` e das linhas de `bncc` que citam eventos. As constelações por direção ficam em `ceu.regioes`.
 - Depois, rode `python3 tools/build_site.py`. Com `--check` ele só confere se as páginas estão em dia (sai com código 1 se não estiverem).
 
 ## Constelação do dia

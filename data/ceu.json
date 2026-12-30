@@ -237,40 +237,302 @@
   "nota": "O Cruzeiro do Sul não está na lista: nas noites de novembro e dezembro ele fica baixo no horizonte sul, ou abaixo dele, e só volta a dominar o céu da noite no outono."
  },
  "eventos": {
-  "intro": "O grande evento do mês é a chuva de meteoros Geminídeas, na madrugada de 13 para 14 de dezembro, com pouca interferência da Lua. Horários no fuso de Brasília (o mesmo de Palmas).",
-  "itens": [
+  "titulo": "Eventos de janeiro e fevereiro de 2027",
+  "intro": "O grande evento do bimestre é o eclipse do Sol de 6 de fevereiro, parcial em quase todo o Brasil e anular no extremo sul do Rio Grande do Sul. Salvo aviso, os horários são os de Brasília (o mesmo de Palmas). No Amazonas, Mato Grosso, Mato Grosso do Sul, Rondônia e Roraima, subtraia 1 hora; no Acre e no extremo oeste do Amazonas, 2 horas; em Fernando de Noronha, some 1 hora.",
+  "meses": [
    {
-    "data": "8 de dezembro (noite)",
-    "evento": "Lua nova",
-    "como": "As noites em torno desta data são as mais escuras do mês: boas para a Via Láctea, as Nuvens de Magalhães e a galáxia M31"
+    "nome": "Janeiro",
+    "itens": [
+     {
+      "data": "3 de janeiro (madrugada)",
+      "evento": "Vênus no maior afastamento do Sol",
+      "como": "O planeta fica a 47° do Sol no céu e nasce cerca de 3 horas antes dele, a leste. A Lua minguante aparece a uns 8° ou 9°"
+     },
+     {
+      "data": "4 de janeiro (madrugada)",
+      "evento": "Pico das Quadrantídeas",
+      "como": "Chuva forte no hemisfério norte e fraca no Brasil, porque o radiante quase não sobe no nosso céu. A chance é maior no Norte e no Nordeste, na última hora escura antes do amanhecer, olhando para o norte e o nordeste. No Sul, praticamente não se vê"
+     },
+     {
+      "data": "7 de janeiro, 17h24",
+      "evento": "Lua nova",
+      "como": "As noites em torno desta data são as mais escuras do mês: boas para as Nuvens de Magalhães e para a Nebulosa de Órion"
+     },
+     {
+      "data": "14 de janeiro (noite)",
+      "evento": "Lua perto de Saturno",
+      "como": "Ao anoitecer, a oeste, a uns 8° ou 9° um do outro. Saturno é o ponto de luz amarelado e firme perto da Lua"
+     },
+     {
+      "data": "22 de janeiro, 9h17",
+      "evento": "Lua cheia (superlua)",
+      "como": "A Lua cheia mais próxima da Terra em 2027, a cerca de 357,6 mil km. Na hora exata é dia no Brasil: aprecie nas noites de 21 e 22, a leste, depois do pôr do Sol"
+     },
+     {
+      "data": "23 de janeiro (noite)",
+      "evento": "Lua, Júpiter e Régulo juntos",
+      "como": "Por volta das 22h, a leste e nordeste: a Lua fica a menos de 3° de Júpiter e perto de Régulo, a estrela mais brilhante de Leão"
+     },
+     {
+      "data": "24 de janeiro (noite)",
+      "evento": "Lua perto de Marte",
+      "como": "Por volta das 22h, a leste e nordeste, a cerca de 5° ou 6°. Marte é o ponto alaranjado"
+     }
+    ]
    },
    {
-    "data": "13 para 14 de dezembro",
-    "evento": "Pico das Geminídeas",
-    "como": "Da meia-noite ao amanhecer, olhando para o céu nordeste, onde fica a constelação de Gêmeos. No hemisfério sul a taxa é menor que no norte, mas meteoros brilhantes são comuns"
-   },
-   {
-    "data": "17 e 18 de dezembro",
-    "evento": "Lua perto de Saturno",
-    "como": "Ao anoitecer; Saturno é o planeta visível no começo da noite. Com telescópio pequeno, os anéis aparecem"
-   },
-   {
-    "data": "21 de dezembro, 17h50",
-    "evento": "Solstício de dezembro",
-    "como": "Começa o verão no hemisfério sul: é o dia mais longo e a noite mais curta do ano"
-   },
-   {
-    "data": "23 de dezembro, 22h28",
-    "evento": "Lua cheia (superlua)",
-    "como": "A Lua cheia mais próxima da Terra em 2026; nasce a leste ao pôr do Sol"
-   },
-   {
-    "data": "27 e 28 de dezembro",
-    "evento": "Lua perto de Júpiter e Marte",
-    "como": "Na madrugada, a leste"
+    "nome": "Fevereiro",
+    "itens": [
+     {
+      "data": "27 de janeiro a 5 de fevereiro",
+      "evento": "Mercúrio ao anoitecer",
+      "como": "A melhor época do bimestre para ver o planeta: ele chega ao maior afastamento do Sol (18°) em 3 de fevereiro. Procure cerca de 30 minutos depois do pôr do Sol, bem baixo a oeste, com o horizonte livre. No Norte e no Nordeste ele fica um pouco mais alto que no Sul"
+     },
+     {
+      "data": "2 de fevereiro (madrugada)",
+      "evento": "Lua perto de Vênus",
+      "como": "A Lua minguante fica a cerca de 7° da \"estrela d'alva\", a leste, antes do amanhecer"
+     },
+     {
+      "data": "6 de fevereiro (sábado de Carnaval)",
+      "evento": "Eclipse do Sol",
+      "como": "A Lua passa na frente do Sol e cobre parte dele, entre o fim da manhã e o meio da tarde na maior parte do país. Só no extremo sul do Rio Grande do Sul (Chuí e Santa Vitória do Palmar) o eclipse é anular: por volta das 12h44, sobra um anel de luz em volta da Lua por cerca de 2 a 4 minutos. O eclipse não é visto no extremo noroeste do Amazonas nem no extremo norte de Roraima. Veja abaixo o horário na sua capital",
+      "alerta": "Nunca olhe para o Sol sem proteção, nem durante o anel. Use óculos próprios para eclipse (norma ISO 12312-2). Óculos escuros, chapa de raio X e vidro fumê não protegem, e os óculos de eclipse não servem para olhar por binóculo ou telescópio. Sem óculos, fique de costas para o Sol e projete a luz por um furinho feito em um papelão sobre uma folha branca."
+     },
+     {
+      "data": "8 de fevereiro (madrugada)",
+      "evento": "Pico das Alfa-Centaurídeas",
+      "como": "Chuva fraca, de cerca de 6 meteoros por hora em céu ideal, mas própria do hemisfério sul e sem a luz da Lua. Melhor das 2h ao amanhecer, olhando para o sul e o sudeste, longe das luzes"
+     },
+     {
+      "data": "10 de fevereiro",
+      "evento": "Júpiter em oposição",
+      "como": "A Terra fica entre o Sol e Júpiter, e o planeta aparece a noite inteira, no auge do brilho do ano. Com binóculo bem apoiado dá para notar as quatro maiores luas. Na mesma noite, logo após o anoitecer, a Lua crescente fica a cerca de 7° de Saturno, a oeste"
+     },
+     {
+      "data": "14 de fevereiro (noite)",
+      "evento": "Lua perto das Plêiades",
+      "como": "No começo da noite, o quarto crescente fica a cerca de 4° ou 5° do aglomerado, a noroeste. Com binóculo, veja o aglomerado sozinho e depois a Lua"
+     },
+     {
+      "data": "19 de fevereiro",
+      "evento": "Marte em oposição",
+      "como": "É a melhor época para ver Marte desde janeiro de 2025. Ele nasce ao anoitecer, a leste, alaranjado e mais brilhante que todas as estrelas da noite, exceto Sirius. Fica a cerca de 101 milhões de km da Terra: a olho nu é só um ponto, nunca do tamanho da Lua"
+     },
+     {
+      "data": "19 para 20 de fevereiro",
+      "evento": "Lua ao lado de Júpiter",
+      "como": "A noite toda. A maior aproximação é por volta das 3h do dia 20, quando a Lua fica a cerca de 1° do planeta, o equivalente a duas Luas cheias lado a lado"
+     },
+     {
+      "data": "20 de fevereiro, 20h23",
+      "evento": "Lua cheia e eclipse penumbral",
+      "como": "A Lua atravessa a parte clara da sombra da Terra das 18h12 às 22h13, com o máximo às 20h13. É um eclipse discreto: perto do máximo, um lado da Lua escurece só um pouco. Não é a \"Lua de sangue\". Régulo e Marte aparecem perto dela, e olhar é seguro, sem proteção"
+     },
+     {
+      "data": "28 de fevereiro (madrugada)",
+      "evento": "A Lua encobre Antares",
+      "como": "O quarto minguante passa na frente da estrela vermelha de Escorpião, a leste e sudeste. Hora local aproximada em que ela some e reaparece: Porto Alegre, 1h57 e 3h04; Florianópolis, 1h58 e 2h59; Curitiba, 1h56 e 2h53; São Paulo, 2h00 e 2h46; Rio de Janeiro, 2h11 e 2h39; Campo Grande, 0h49 e 1h38; Cuiabá, 0h50 e 1h23; Porto Velho, 0h49 e 1h07; Rio Branco, 23h41 do dia 27 e 0h18. A estrela reaparece de repente no lado escuro da Lua. Nas outras capitais ela não some, mas passa perto da borda. Um binóculo ajuda"
+     }
+    ]
    }
   ],
-  "venus": "Vênus brilha como \"estrela d'alva\" antes do nascer do Sol durante todo o mês, a leste e sudeste."
+  "eclipse": {
+   "titulo": "Eclipse de 6 de fevereiro: horários nas capitais",
+   "nota": "Hora local de cada capital, com margem de cerca de 1 minuto. A última coluna é a parte do disco do Sol coberta pela Lua no máximo do eclipse.",
+   "capitais": [
+    {
+     "cidade": "Aracaju (SE)",
+     "inicio": "12h26",
+     "max": "14h08",
+     "fim": "15h34",
+     "sol": "73%"
+    },
+    {
+     "cidade": "Belém (PA)",
+     "inicio": "12h45",
+     "max": "14h12",
+     "fim": "15h28",
+     "sol": "26%"
+    },
+    {
+     "cidade": "Belo Horizonte (MG)",
+     "inicio": "11h47",
+     "max": "13h36",
+     "fim": "15h11",
+     "sol": "76%"
+    },
+    {
+     "cidade": "Boa Vista (RR)",
+     "inicio": "12h29",
+     "max": "12h59",
+     "fim": "13h27",
+     "sol": "menos de 1%"
+    },
+    {
+     "cidade": "Brasília (DF)",
+     "inicio": "11h51",
+     "max": "13h39",
+     "fim": "15h13",
+     "sol": "58%"
+    },
+    {
+     "cidade": "Campo Grande (MS)",
+     "inicio": "10h23",
+     "max": "12h12",
+     "fim": "13h51",
+     "sol": "52%"
+    },
+    {
+     "cidade": "Cuiabá (MT)",
+     "inicio": "10h37",
+     "max": "12h22",
+     "fim": "13h55",
+     "sol": "38%"
+    },
+    {
+     "cidade": "Curitiba (PR)",
+     "inicio": "11h21",
+     "max": "13h12",
+     "fim": "14h51",
+     "sol": "76%"
+    },
+    {
+     "cidade": "Florianópolis (SC)",
+     "inicio": "11h18",
+     "max": "13h08",
+     "fim": "14h48",
+     "sol": "83%"
+    },
+    {
+     "cidade": "Fortaleza (CE)",
+     "inicio": "12h46",
+     "max": "14h21",
+     "fim": "15h42",
+     "sol": "53%"
+    },
+    {
+     "cidade": "Goiânia (GO)",
+     "inicio": "11h46",
+     "max": "13h34",
+     "fim": "15h09",
+     "sol": "56%"
+    },
+    {
+     "cidade": "João Pessoa (PB)",
+     "inicio": "12h41",
+     "max": "14h19",
+     "fim": "15h42",
+     "sol": "69%"
+    },
+    {
+     "cidade": "Macapá (AP)",
+     "inicio": "12h51",
+     "max": "14h12",
+     "fim": "15h22",
+     "sol": "18%"
+    },
+    {
+     "cidade": "Maceió (AL)",
+     "inicio": "12h32",
+     "max": "14h12",
+     "fim": "15h37",
+     "sol": "73%"
+    },
+    {
+     "cidade": "Manaus (AM)",
+     "inicio": "11h38",
+     "max": "12h45",
+     "fim": "13h47",
+     "sol": "8%"
+    },
+    {
+     "cidade": "Natal (RN)",
+     "inicio": "12h44",
+     "max": "14h21",
+     "fim": "15h43",
+     "sol": "65%"
+    },
+    {
+     "cidade": "Palmas (TO)",
+     "inicio": "12h10",
+     "max": "13h52",
+     "fim": "15h20",
+     "sol": "44%"
+    },
+    {
+     "cidade": "Porto Alegre (RS)",
+     "inicio": "11h08",
+     "max": "12h57",
+     "fim": "14h38",
+     "sol": "83%"
+    },
+    {
+     "cidade": "Porto Velho (RO)",
+     "inicio": "11h02",
+     "max": "12h19",
+     "fim": "13h30",
+     "sol": "10%"
+    },
+    {
+     "cidade": "Recife (PE)",
+     "inicio": "12h38",
+     "max": "14h17",
+     "fim": "15h40",
+     "sol": "71%"
+    },
+    {
+     "cidade": "Rio Branco (AC)",
+     "inicio": "9h53",
+     "max": "11h01",
+     "fim": "12h08",
+     "sol": "7%"
+    },
+    {
+     "cidade": "Rio de Janeiro (RJ)",
+     "inicio": "11h41",
+     "max": "13h30",
+     "fim": "15h05",
+     "sol": "84%"
+    },
+    {
+     "cidade": "Salvador (BA)",
+     "inicio": "12h18",
+     "max": "14h01",
+     "fim": "15h29",
+     "sol": "74%"
+    },
+    {
+     "cidade": "São Luís (MA)",
+     "inicio": "12h44",
+     "max": "14h16",
+     "fim": "15h36",
+     "sol": "37%"
+    },
+    {
+     "cidade": "São Paulo (SP)",
+     "inicio": "11h31",
+     "max": "13h22",
+     "fim": "14h59",
+     "sol": "78%"
+    },
+    {
+     "cidade": "Teresina (PI)",
+     "inicio": "12h36",
+     "max": "14h13",
+     "fim": "15h36",
+     "sol": "46%"
+    },
+    {
+     "cidade": "Vitória (ES)",
+     "inicio": "11h54",
+     "max": "13h41",
+     "fim": "15h14",
+     "sol": "85%"
+    }
+   ]
+  },
+  "planetas": "Vênus brilha como \"estrela d'alva\" antes do nascer do Sol durante os dois meses, a leste. Saturno aparece no começo da noite, a oeste, cada vez mais baixo. Júpiter e Marte, os dois em Leão, nascem a leste cada vez mais cedo: entre 21h e 23h no começo de janeiro e perto do pôr do Sol em meados de fevereiro."
  },
  "indigena": {
   "intro": "As constelações do atlas são as oficiais da União Astronômica Internacional, mas os povos indígenas do Brasil desenharam o mesmo céu de outro jeito. A constelação do Homem Velho (Tuivaé), da tradição Tupi-Guarani, reúne estrelas do Touro e de Órion, as mesmas que sobem a leste nas noites de dezembro.",
@@ -450,12 +712,12 @@
    {
     "h": "EF08CI12: justificar as fases da Lua e os eclipses",
     "etapa": "8º ano",
-    "onde": "Calendário de dezembro (Lua nova, superlua) e glossário"
+    "onde": "Calendário de eventos (fases da Lua, superlua, eclipses de 6 e 20 de fevereiro) e glossário"
    },
    {
     "h": "EF08CI13: representar os movimentos de rotação e translação e relacioná-los aos dias, noites e estações",
     "etapa": "8º ano",
-    "onde": "Solstício de 21 de dezembro; mudança do céu ao longo do mês"
+    "onde": "Mudança do céu ao longo dos meses; solstício e equinócio no glossário"
    },
    {
     "h": "EF09CI15: relacionar diferentes leituras do céu às necessidades de distintas culturas",
@@ -465,7 +727,7 @@
    {
     "h": "EM13CNT204: elaborar explicações, previsões e cálculos sobre os movimentos de objetos na Terra, no céu ou no Universo, com base nas interações gravitacionais",
     "etapa": "Ensino Médio",
-    "onde": "Previsão de eventos do céu (meteoros, conjunções, solstício)"
+    "onde": "Previsão de eventos do céu (eclipses, oposições, meteoros, conjunções)"
    }
   ],
   "nota": "O DCT (Documento Curricular do Tocantins) segue os códigos da BNCC; ao usar a seção em plano de aula, confira no DCT as observações regionais de cada habilidade. O Complemento de Computação não tem habilidade específica de astronomia; ele só entra se a turma usar o atlas digital ou aplicativos de céu como ferramenta de investigação."
@@ -474,51 +736,47 @@
   {
    "links": [
     {
-     "t": "Star Walk: Geminídeas 2026",
-     "u": "https://starwalk.space/pt/news/geminid-meteor-shower"
-    },
-    {
-     "t": "chuvas de meteoros de dezembro de 2026",
-     "u": "https://starwalk.space/pt/news/december-meteor-showers"
+     "t": "Star Walk: calendário astronômico de 2027",
+     "u": "https://starwalk.space/en/news/astronomical-events-calendar-2027"
     }
    ],
-   "nota": ""
+   "nota": "(em inglês; fases da Lua, aproximações e eclipse penumbral)"
   },
   {
    "links": [
     {
-     "t": "Olhar Digital: Geminídeas vistas do Brasil",
-     "u": "https://olhardigital.com.br/curiosidades/?p=40582"
+     "t": "NASA: trajeto do eclipse anular de 6 de fevereiro de 2027",
+     "u": "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Feb06Apath.html"
     }
    ],
-   "nota": ""
+   "nota": "(em inglês)"
   },
   {
    "links": [
     {
-     "t": "NeoTeo: calendário da NASA para dezembro de 2026",
-     "u": "https://www.neoteo.com/en/december-2026-skywatching-geminids-solstice-and-moon"
+     "t": "Absolute Eclipse: eclipses solares no Brasil",
+     "u": "https://absoluteeclipse.eu/pt/pages/solar-eclipses-in/brazil"
     }
    ],
-   "nota": ""
+   "nota": "(horários por cidade)"
   },
   {
    "links": [
     {
-     "t": "AstroBackyard: céu de dezembro de 2026",
-     "u": "https://astrobackyard.com/december-2026-astronomy/"
+     "t": "Organização Internacional de Meteoros: calendário de 2027",
+     "u": "https://imo.net/files/meteor-shower/cal2027.pdf"
     }
    ],
-   "nota": ""
+   "nota": "(em inglês, PDF)"
   },
   {
    "links": [
     {
-     "t": "Farmers' Almanac: guia de dezembro de 2026",
-     "u": "https://www.farmersalmanac.com/?p=445315"
+     "t": "Universidade de Cambridge: calendário de 2027",
+     "u": "https://www.cambridge.org/turnleft/pages/whats_up_tonight/calendar2027"
     }
    ],
-   "nota": "(horários do solstício e da Lua cheia, convertidos para Brasília)"
+   "nota": "(em inglês; oposições e elongações)"
   },
   {
    "links": [
@@ -542,5 +800,6 @@
    ],
    "nota": ""
   }
- ]
+ ],
+ "fontes_nota": "Posições, horários por cidade e a ocultação de Antares foram calculados com as efemérides DE421 do JPL/NASA e conferidos com um segundo programa."
 }
