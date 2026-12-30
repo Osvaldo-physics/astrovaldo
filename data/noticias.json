@@ -1,5 +1,14 @@
 [
  {
+  "chip": "Planeta em formação",
+  "h": "Medidas do GRAVITY+ sugerem órbita alongada para o planeta em formação WISPIT 2b, mas com grande incerteza",
+  "p": "O WISPIT 2b é um planeta ainda em formação, com cerca de 5 milhões de anos, situado numa falha (região quase sem poeira) do disco de matéria que envolve sua estrela. Com o instrumento GRAVITY+, do interferômetro do VLT, no Chile, astrônomos mediram sua posição e concluíram que a órbita provavelmente é excêntrica, ou seja, alongada como um ovo: a excentricidade fica em torno de 0,5, com distância média de cerca de 75 unidades astronômicas (1 UA é a distância entre a Terra e o Sol). A luz do objeto indica temperatura entre 900 K e 1.300 K.",
+  "label": "Cautela",
+  "note": "Os dados vêm de uma única noite, com condições ruins de observação, e as incertezas são grandes; os autores pedem cuidado ao interpretar a órbita. O estudo está no arXiv, sem revisão por pares confirmada.",
+  "src": "Universe Today · 30/12/2026",
+  "u": "https://www.universetoday.com/articles/forming-planet-wispit-2b-shows-moderately-eccentric-orbit"
+ },
+ {
   "chip": "Candidatas a exoluas",
   "h": "Webb encontra sinais de três possíveis luas em volta do planeta gigante STORM 58, na Nebulosa de Órion",
   "p": "Uma exolua é uma lua que orbita um planeta fora do Sistema Solar, e nenhuma foi confirmada até hoje. Astrônomos de Harvard e da Universidade de Michigan analisaram dados do telescópio espacial James Webb sobre STORM 58, objeto com cerca de 8 massas de Júpiter, a aproximadamente 1.500 anos-luz. O brilho infravermelho dele diminuiu algumas vezes, como se corpos passassem à frente. Os pesquisadores interpretam isso como três candidatas a lua, com períodos orbitais de cerca de 0,82, 1,5 e 3 dias.",
