@@ -1,5 +1,23 @@
 [
  {
+  "chip": "Fusão estelar",
+  "h": "V838 Monocerotis, remanescente de uma fusão de estrelas, escureceu em 2025 e 2026, e astrônomos atribuem o efeito a poeira e a uma onda de pulsação",
+  "p": "A V838 Monocerotis é o resultado de uma fusão de estrelas ocorrida em 2002, hoje com aspecto de supergigante vermelha. Astrônomos, liderados por pesquisador do Centro Astronômico Nicolau Copérnico, na Polônia, analisaram o brilho e os espectros (a luz separada por cor) do astro durante o escurecimento de 2025 e 2026. As cores combinam com poeira recém-formada ao redor da estrela, que atenuou cerca de 1,3 magnitude de luz, com mudança de temperatura de no máximo cerca de 200 K. Linhas espectrais indicam uma onda de choque de pulsação, isto é, uma onda causada pelas expansões e contrações da estrela, que lançou gás para fora a cerca de 90 km/s.",
+  "label": "Cautela",
+  "note": "A explicação é uma interpretação dos autores, ainda não confirmada por modelos completos da estrela. A previsão de novo escurecimento ainda em 2026 é extrapolação e pode não se cumprir.",
+  "src": "Universe Today · 31/12/2026",
+  "u": "https://www.universetoday.com/articles/a-puzzling-luminous-red-nova-remnant-is-dimming-once-again"
+ },
+ {
+  "chip": "Química de Titã",
+  "h": "Experimento de laboratório mostra que luz ultravioleta transforma cristais de benzeno, como os das nuvens de Titã, em moléculas orgânicas maiores",
+  "p": "Titã, a maior lua de Saturno, tem nuvens de gelo na estratosfera sul que contêm benzeno, um hidrocarboneto em forma de anel. Pesquisadores da Universidade do Havaí em Mānoa deixaram cristais de gelo de benzeno suspensos por levitação ultrassônica, em baixa temperatura, e os expuseram à luz ultravioleta. Os cristais produziram moléculas aromáticas maiores, como o naftaleno, e liberaram hidrocarbonetos menores, como acetileno e vinilacetileno, para o gás ao redor. Os autores sugerem que o gelo funcione como pequena fábrica química e ajude a formar compostos orgânicos complexos na atmosfera de Titã.",
+  "label": "Cautela",
+  "note": "O resultado vem de simulação em laboratório, não de medidas feitas em Titã. A ligação com química prebiótica e com a missão Dragonfly é uma possibilidade, não algo demonstrado.",
+  "src": "Universe Today · 31/12/2026",
+  "u": "https://www.universetoday.com/articles/uv-light-turns-titans-icy-clouds-into-organic-factories"
+ },
+ {
   "chip": "Planeta em formação",
   "h": "Medidas do GRAVITY+ sugerem órbita alongada para o planeta em formação WISPIT 2b, mas com grande incerteza",
   "p": "O WISPIT 2b é um planeta ainda em formação, com cerca de 5 milhões de anos, situado numa falha (região quase sem poeira) do disco de matéria que envolve sua estrela. Com o instrumento GRAVITY+, do interferômetro do VLT, no Chile, astrônomos mediram sua posição e concluíram que a órbita provavelmente é excêntrica, ou seja, alongada como um ovo: a excentricidade fica em torno de 0,5, com distância média de cerca de 75 unidades astronômicas (1 UA é a distância entre a Terra e o Sol). A luz do objeto indica temperatura entre 900 K e 1.300 K.",
